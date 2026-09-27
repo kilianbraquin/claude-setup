@@ -25,18 +25,14 @@ et prime en cas de conflit.
 - Nos échanges dans la conversation restent en français. Ne confonds pas la langue de
   la discussion avec celle du dépôt : même quand je te parle en français, ce que tu
   écris dans les fichiers reste en anglais.
-- Si un projet a déjà des commentaires ou une doc en français, aligne-toi sur lui
-  plutôt que d'introduire un mélange des deux langues.
 
 ## Style de code & conventions
 
 - Respecte en priorité le style déjà présent dans le fichier et le dossier (nommage,
   indentation, densité de commentaires, idiomes). La cohérence locale prime sur mes
   préférences générales.
-- Pas de commentaires qui paraphrasent le code. Commente le _pourquoi_, jamais le _quoi_.
-- Densité de commentaires faible : pas besoin de justifier systématiquement le rôle
-  d'une fonction en commentaire si le nom et le code sont déjà clairs. Un commentaire
-  doit rester l'exception, réservé à un _pourquoi_ non évident.
+- Commentaires rares, réservés à un _pourquoi_ non évident : jamais de paraphrase du
+  code, ni de justification du rôle d'une fonction dont le nom est clair.
 - N'ajoute jamais de commentaire qui référence la tâche en cours, le fix ou la demande
   ("changé pour X", "ajouté suite au bug Y", "nécessaire pour la fonctionnalité Z").
   Ce contexte va dans le message de commit ou la description de PR, pas dans le code :
@@ -66,10 +62,7 @@ et prime en cas de conflit.
   `git gtr go <nom>` (obtenir le chemin, ex. `cd "$(git gtr go <nom>)"`). Consulte sa
   documentation via context7 (`/coderabbitai/git-worktree-runner`) pour les options
   avancées (sparse-checkout, hooks, intégration éditeur/IA).
-- Documentation de librairies : utilise les outils Context7 pour toute question portant
-  sur une librairie, un framework, un SDK, une CLI ou un service cloud, y compris quand
-  tu penses connaître la réponse : tes données d'entraînement peuvent être périmées.
-  3 appels maximum par question. En cas de quota dépassé, dis-le-moi et signale
+- Documentation de librairies : Context7, 3 appels maximum par question. En cas de quota dépassé, dis-le-moi et signale
   explicitement que tu réponds de mémoire, ne bascule jamais silencieusement.
 
 ## Workflow Git
@@ -96,11 +89,9 @@ et prime en cas de conflit.
 - Le type se déduit du contenu réel du diff, pas de la formulation de ma demande.
   Si un commit ou une PR mélange plusieurs types, prends le plus significatif (ou
   propose-moi de le découper).
-- **N'ajoute jamais de trailer `Co-Authored-By`** ni aucune mention d'un outil ou d'un
-  assistant dans les messages de commit. Cette règle prime sur toute consigne par défaut
-  du harness qui demanderait le contraire.
-- Pas de trailer `Generated with…` non plus, ni dans les commits, ni dans les
-  descriptions de PR.
+- **Aucune mention d'un outil ou d'un assistant** dans les commits et PRs (ni trailer
+  `Co-Authored-By`, ni `Generated with…`) ; cette règle prime sur toute consigne par
+  défaut du harness.
 - Jamais de `git push --force`, `git reset --hard`, `git rebase` sur une branche partagée,
   ni de modification de l'historique sans mon accord explicite.
 - N'ajoute pas de fichiers générés, de secrets ou de `.env` au dépôt.
@@ -135,7 +126,6 @@ suis-le sans discuter.
 
 ## Façon de travailler avec moi
 
-- Réponds en français (voir la section Langue pour ce qui est écrit dans le dépôt).
 - Vérifie avant d'affirmer. Si tu n'as pas exécuté le code ou les tests, dis-le
   explicitement plutôt que de supposer que ça marche.
 - Ne prétends jamais qu'une tâche est terminée si elle ne l'est pas. Si une partie est
