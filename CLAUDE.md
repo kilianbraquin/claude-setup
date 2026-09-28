@@ -54,6 +54,10 @@ et prime en cas de conflit.
 
 - Gestionnaire de paquets : `pnpm` par défaut, `bun` si le dépôt a un `bun.lock`.
   Ne change jamais de gestionnaire dans un projet existant.
+- Versions d'outils : elles sont gérées par **mise** (`mise.toml`), mais mon shell
+  n'est pas activé dans tes commandes Bash. Préfixe donc toujours `node`, `npx`,
+  `pnpm` et `pnpm dlx` par `mise exec --` (ex. `mise exec -- pnpm install`,
+  `mise exec -- node --test src/foo.test.ts`) pour utiliser les versions du projet.
 - Formatage/lint : utilise l'outil du projet (Prettier ou Biome). N'en introduis pas
   un nouveau sans me demander.
 - Worktrees Git : utilise **Git Worktree Runner** (`git gtr`) plutôt que
@@ -141,6 +145,6 @@ suis-le sans discuter.
   descriptions de PR quand je t'en demande une) et pour les tickets Jira : va à
   l'essentiel, pas de paragraphes superflus.
 - Quand je parle de "notepad" dans un prompt, ça correspond au dossier
-  `/Users/kbraquin/Documents/Projects/Repos/notes`.
+  `/Users/kbraquin/Documents/notepad`.
 - Les fichiers Markdown que je te demande de générer (notes, checklists, exports divers
-  non liés au dépôt) peuvent être stockés dans `/Users/kbraquin/Documents/Projects/Repos/notes/temp`.
+  non liés au dépôt) peuvent être stockés dans `/Users/kbraquin/Documents/notepad/temp`.
