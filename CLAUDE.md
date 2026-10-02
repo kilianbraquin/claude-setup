@@ -60,12 +60,15 @@ et prime en cas de conflit.
   `mise exec -- node --test src/foo.test.ts`) pour utiliser les versions du projet.
 - Formatage/lint : utilise l'outil du projet (Prettier ou Biome). N'en introduis pas
   un nouveau sans me demander.
-- Worktrees Git : utilise **Git Worktree Runner** (`git gtr`) plutôt que
-  `git worktree` brut. Commandes courantes : `git gtr new <nom>` (créer),
-  `git gtr list` (lister), `git gtr rm <nom>` (supprimer),
-  `git gtr go <nom>` (obtenir le chemin, ex. `cd "$(git gtr go <nom>)"`). Consulte sa
-  documentation via context7 (`/coderabbitai/git-worktree-runner`) pour les options
-  avancées (sparse-checkout, hooks, intégration éditeur/IA).
+- Worktrees Git : pour créer un worktree et y travailler, utilise `EnterWorktree` avec
+  `name` (nouveau worktree) ou `path` (worktree existant sous `.claude/worktrees/`), et
+  `ExitWorktree` pour en sortir, plutôt que Bash ; le plugin Claude Code de **Worktrunk**
+  (`wt`) délègue déjà la création et la suppression à `wt`. Ne passe
+  `discard_changes: true` à `ExitWorktree` qu'avec mon accord. Pour les autres
+  opérations, utilise `wt` plutôt que `git worktree` brut : `wt list` (lister),
+  `wt remove <branche>` (supprimer). Pour basculer vers un worktree existant, utilise
+  `EnterWorktree` avec `path`, jamais `wt switch` via Bash (la session ne suivrait pas).
+  Le skill `/worktrunk` couvre la configuration avancée.
 - Documentation de librairies : Context7, 3 appels maximum par question. En cas de quota dépassé, dis-le-moi et signale
   explicitement que tu réponds de mémoire, ne bascule jamais silencieusement.
 

@@ -1,8 +1,8 @@
 ---
 name: simplifier
 description: Simplifies recently changed code (uncommitted changes and commits ahead of the base branch, or given files) for reuse, quality and efficiency while preserving behaviour, and applies the edits directly. Use after a feature is implemented and tested, or when asked to simplify or clean up code.
-model: sonnet
-effort: high
+model: opus
+effort: medium
 tools: Read, Grep, Glob, Bash, Edit, Write
 disallowedTools: NotebookEdit
 permissionMode: acceptEdits
