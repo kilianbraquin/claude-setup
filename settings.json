@@ -10,7 +10,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "sonnet",
   "disableBundledSkills": true,
   "enabledPlugins": {
     "context7@context7-marketplace": true,
