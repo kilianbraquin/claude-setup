@@ -1,6 +1,6 @@
 ---
 name: simplify
-description: Simplify recently changed code with the simplifier subagent (Sonnet, high effort), preserving behaviour and applying edits directly, on given files or the current changes.
+description: Simplify recently changed code with the simplifier subagent, preserving behaviour and applying edits directly, on given files or the current changes.
 context: fork
 agent: simplifier
 disable-model-invocation: true

@@ -5,7 +5,7 @@ function proofread --description 'Proofread the clipboard text with the proofrea
         return 1
     end
 
-    set -l corrected (string join \n -- $original | command claude --agent proofread -p --effort medium --strict-mcp-config --disable-slash-commands --no-session-persistence)
+    set -l corrected (string join \n -- $original | command claude --agent proofread -p --strict-mcp-config --disable-slash-commands --no-session-persistence)
     set -l claude_status $status
     if test $claude_status -ne 0
         echo "proofread: claude exited with status $claude_status, clipboard left unchanged" >&2

@@ -28,7 +28,7 @@ cd evals && mise exec -- pnpm typecheck            # tsc --noEmit on the eval ru
 ## Evals
 
 - `evals/run.ts` evaluates the agent from `claude/agents/<agent>.md`, not the installed one: it parses the frontmatter and injects it with `claude --agents <json> --agent <agent>`, which overrides an installed agent of the same name. Only `description`, `model`, `tools`, `disallowedTools` and `maxTurns` are forwarded.
-- Effort is passed with `--effort` (default `medium`) instead of the frontmatter, because `modelSettings` in `claude/settings.json` sets a per-model effort that takes precedence over an agent's `effort` when it runs through `--agent`. The fish wrappers pass `--effort` for the same reason.
+- Agents do not set `effort` in their frontmatter: `modelSettings` in `claude/settings.json` sets a per-model effort that takes precedence over an agent's `effort`, so the frontmatter value would be ignored. Effort comes from `modelSettings` unless `--effort` is passed, which wins over both.
 - The runner uses the same flags as the fish wrappers (`--strict-mcp-config --disable-slash-commands --no-session-persistence`); keep them in sync with `fish/functions/*.fish` so evals measure real usage.
 - Cases live in `evals/<agent>/cases.ts` and export `cases: EvalCase[]`. Checks are deterministic helpers from `evals/checks.ts`; every case runs several times because model output varies, and the report gives a pass rate per check. Each run is a real Sonnet call on the user's subscription.
 - Node 26 runs the `.ts` files directly (type stripping): imports use `.ts` extensions and only erasable TypeScript syntax is allowed (no enums, no parameter properties).

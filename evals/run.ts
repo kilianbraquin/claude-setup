@@ -16,7 +16,7 @@ const { values: options, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     runs: { type: "string", default: "3" },
-    effort: { type: "string", default: "medium" },
+    effort: { type: "string" },
     concurrency: { type: "string", default: "3" },
     case: { type: "string" },
   },
@@ -83,7 +83,7 @@ function runAgent(agentsJson: string, input: string, workingDirectory: string): 
       "--agents", agentsJson,
       "--agent", agentName,
       "-p",
-      "--effort", options.effort,
+      ...(options.effort === undefined ? [] : ["--effort", options.effort]),
       "--strict-mcp-config",
       "--disable-slash-commands",
       "--no-session-persistence",
@@ -137,7 +137,7 @@ const agentsJson = JSON.stringify({ [agentName]: await loadAgentDefinition(agent
 const cases = await loadCases(agentName);
 const workingDirectory = await mkdtemp(path.join(tmpdir(), "claude-eval-"));
 
-console.log(`Evaluating ${agentName}: ${cases.length} cases x ${runCount} runs, effort ${options.effort}\n`);
+console.log(`Evaluating ${agentName}: ${cases.length} cases x ${runCount} runs, effort ${options.effort ?? "from settings"}\n`);
 
 let failedCheckCount = 0;
 try {
