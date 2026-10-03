@@ -1,3 +1,6 @@
+[tools]
+node = "26"
+
 [tasks.install]
 description = "Copy the Claude Code and fish config files from this repo into ~/.claude and ~/.config/fish"
 run = '''
@@ -9,3 +12,7 @@ cp -R claude/. "$claude_target/"
 cp -R fish/. "$fish_target/"
 echo "Installed into $claude_target and $fish_target"
 '''
+
+[tasks.eval]
+description = "Run the eval cases of an agent from this repo (usage: mise run eval <agent> [--runs N] [--effort LEVEL] [--concurrency N] [--case NAME])"
+run = "node evals/run.ts"

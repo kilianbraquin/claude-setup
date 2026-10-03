@@ -1,0 +1,12 @@
+{
+  "name": "claude-setup-evals",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  }
+}
