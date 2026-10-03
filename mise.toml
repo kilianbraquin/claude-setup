@@ -1,11 +1,11 @@
 [tasks.install]
-description = "Copy the Claude Code config files from this repo into ~/.claude"
+description = "Copy the Claude Code and fish config files from this repo into ~/.claude and ~/.config/fish"
 run = '''
 set -euo pipefail
-target="$HOME/.claude"
-mkdir -p "$target/agents" "$target/skills"
-cp CLAUDE.md settings.json "$target/"
-cp agents/*.md "$target/agents/"
-cp -R skills/. "$target/skills/"
-echo "Installed into $target"
+claude_target="$HOME/.claude"
+fish_target="$HOME/.config/fish"
+mkdir -p "$claude_target" "$fish_target"
+cp -R claude/. "$claude_target/"
+cp -R fish/. "$fish_target/"
+echo "Installed into $claude_target and $fish_target"
 '''
