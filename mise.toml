@@ -1,6 +1,11 @@
 [tools]
 node = "26"
 
+[env]
+PROMPTFOO_DISABLE_TELEMETRY = "1"
+PROMPTFOO_DISABLE_UPDATE = "1"
+PROMPTFOO_DISABLE_SHARING = "1"
+
 [tasks.install]
 description = "Copy the Claude Code and fish config files from this repo into ~/.claude and ~/.config/fish"
 run = '''
@@ -14,5 +19,15 @@ echo "Installed into $claude_target and $fish_target"
 '''
 
 [tasks.eval]
-description = "Run the eval cases of an agent from this repo (usage: mise run eval <agent> [--runs N] [--effort LEVEL] [--concurrency N] [--case NAME])"
-run = "node evals/run.ts"
+description = "Run the promptfoo eval of an agent from this repo"
+dir = "evals"
+usage = '''
+arg "<agent>" help="Agent to evaluate (folder name in evals/)"
+arg "[promptfoo_args]..." var=#true double_dash="automatic" help="Extra flags for promptfoo eval, such as --repeat 1 or --filter-pattern Ligatures"
+'''
+run = 'pnpm exec promptfoo eval -c "$usage_agent/promptfooconfig.yaml" $usage_promptfoo_args'
+
+[tasks.eval-view]
+description = "Open the promptfoo web viewer with the eval history"
+dir = "evals"
+run = "pnpm exec promptfoo view"

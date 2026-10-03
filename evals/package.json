@@ -4,6 +4,7 @@
   "type": "module",
   "devDependencies": {
     "@types/node": "^26.6.4",
+    "promptfoo": "^0.123.1",
     "typescript": "^7.0.2"
   },
   "scripts": {

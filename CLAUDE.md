@@ -15,10 +15,10 @@ Source of truth for a personal Claude Code setup. Each top-level directory mirro
 
 ```sh
 mise run install                                   # copy claude/ and fish/ into $HOME
-mise run eval proofread                            # run every eval case of an agent (3 runs each)
-mise run eval proofread --case ligatures-are-expanded --runs 1
-mise run eval proofread --effort low               # compare effort levels
-cd evals && mise exec -- pnpm typecheck            # tsc --noEmit on the eval runner
+mise run eval proofread                            # promptfoo eval of an agent (evals/proofread/promptfooconfig.yaml)
+mise run eval proofread --repeat 1 --filter-pattern Ligatures   # extra flags go to promptfoo eval
+mise run eval-view                                 # web viewer with the eval history
+cd evals && mise exec -- pnpm typecheck            # tsc --noEmit on the provider
 ```
 
 ## Install is a one-way copy
@@ -27,8 +27,9 @@ cd evals && mise exec -- pnpm typecheck            # tsc --noEmit on the eval ru
 
 ## Evals
 
-- `evals/run.ts` evaluates the agent from `claude/agents/<agent>.md`, not the installed one: it parses the frontmatter and injects it with `claude --agents <json> --agent <agent>`, which overrides an installed agent of the same name. Only `description`, `model`, `tools`, `disallowedTools` and `maxTurns` are forwarded.
-- Agents do not set `effort` in their frontmatter: `modelSettings` in `claude/settings.json` sets a per-model effort that takes precedence over an agent's `effort`, so the frontmatter value would be ignored. Effort comes from `modelSettings` unless `--effort` is passed, which wins over both.
-- The runner uses the same flags as the fish wrappers (`--strict-mcp-config --disable-slash-commands --no-session-persistence`); keep them in sync with `fish/functions/*.fish` so evals measure real usage.
-- Cases live in `evals/<agent>/cases.ts` and export `cases: EvalCase[]`. Checks are deterministic helpers from `evals/checks.ts`; every case runs several times because model output varies, and the report gives a pass rate per check. Each run is a real Sonnet call on the user's subscription.
-- Node 26 runs the `.ts` files directly (type stripping): imports use `.ts` extensions and only erasable TypeScript syntax is allowed (no enums, no parameter properties).
+- Evals use promptfoo. Telemetry, update checks and sharing are disabled through `[env]` in `mise.toml`, so run promptfoo through mise (tasks, `mise exec`, or a shell with mise activated), never bare.
+- `evals/claude-agent-provider.ts` is a promptfoo provider that evaluates the agent from `claude/agents/<agent>.md`, not the installed one: it parses the frontmatter and injects it with `claude --agents <json> --agent <agent>`, which overrides an installed agent of the same name. Only `description`, `model`, `tools`, `disallowedTools` and `maxTurns` are forwarded. It runs each call in an empty temp directory and reports cost and tokens from `--output-format json`.
+- Agents do not set `effort` in their frontmatter: `modelSettings` in `claude/settings.json` sets a per-model effort that takes precedence over an agent's `effort`, so the frontmatter value would be ignored. Effort comes from `modelSettings` unless the provider gets `config.effort`, which passes `--effort` and wins over both. To compare variants, list several providers with different `config` and `label` in the same promptfoo config.
+- The provider uses the same flags as the fish wrappers (`--strict-mcp-config --disable-slash-commands --no-session-persistence`); keep them in sync with `fish/functions/*.fish` so evals measure real usage.
+- Each agent has `evals/<agent>/promptfooconfig.yaml`; `evaluateOptions.repeat` runs every case several times because model output varies. Each run is a real model call on the user's subscription.
+- Build scripts of promptfoo dependencies are denied in `evals/pnpm-workspace.yaml` (`allowBuilds`); promptfoo works without them.
