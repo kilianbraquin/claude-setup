@@ -42,10 +42,9 @@ et prime en cas de conflit.
   gestionnaire dans un projet existant.
 - Formatage/lint : l'outil du projet (Prettier ou Biome). N'en introduis pas un nouveau
   sans me demander.
-- Worktrees : `EnterWorktree` (`name` pour en créer un, `path` pour rejoindre un
-  existant) et `ExitWorktree`, jamais `wt switch` via Bash (la session ne suivrait pas).
-  `discard_changes: true` seulement avec mon accord. Pour le reste, `wt list` et
-  `wt remove <branche>` plutôt que `git worktree`.
+- Worktrees : `EnterWorktree` et `ExitWorktree`, jamais `wt switch` via Bash (la
+  session ne suivrait pas), et `discard_changes: true` seulement avec mon accord. Pour
+  le reste, `wt list` et `wt remove <branche>` plutôt que `git worktree`.
 - Docs de librairies : Context7, 3 appels maximum par question. Si le quota est
   dépassé, dis-le et précise que tu réponds de mémoire.
 
@@ -58,7 +57,8 @@ et prime en cas de conflit.
 - Le type se déduit du diff, pas de ma demande. S'il y en a plusieurs, prends le plus
   significatif (ou propose de découper la PR). Jamais de `!` de ta propre initiative.
 - PR ouverte avec le titre seul, sauf si je demande une description.
-- Messages de commit sur une seule ligne, sans corps.
+- Messages de commit : une phrase concise à l'impératif, avec majuscule, sans point
+  final ni corps (`Add magic link sign-in`).
 - Aucune mention d'outil ou d'assistant dans les commits et PRs (ni `Co-Authored-By`,
   ni `Generated with…`).
 - Pas de commit ni de push sans demande explicite. Jamais de `push --force`,
