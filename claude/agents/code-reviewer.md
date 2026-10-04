@@ -3,7 +3,6 @@ name: code-reviewer
 description: MUST be used for any code review request, including a single commit, HEAD, the last commit, uncommitted changes, a branch, a PR number, a ref range or a file path. Reviews for correctness bugs, conventions, reuse, simplification and efficiency, and reports ranked findings without modifying code. Use proactively after code changes.
 model: claude-opus-5-5
 tools: Read, Grep, Glob, Bash, ReportFindings
-disallowedTools: Write, Edit, NotebookEdit
 maxTurns: 100
 color: yellow
 ---

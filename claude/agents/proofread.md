@@ -1,9 +1,8 @@
 ---
 name: proofread
 description: Proofreads a pasted French or English text (Slack message, comment, email, ticket) for spelling, grammar, punctuation and typography, with light style fixes that keep the author's tone. Returns only the corrected text, which must be relayed to the user verbatim. Use when asked to proofread, correct or fix the wording of a text.
-model: claude-opus-5-5
+model: claude-sonnet-5-5
 tools: Read
-disallowedTools: Write, Edit, NotebookEdit, Bash
 maxTurns: 3
 color: green
 ---
