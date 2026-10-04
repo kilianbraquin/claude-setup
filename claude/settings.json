@@ -67,7 +67,7 @@
       "effortLevel": "high"
     },
     "claude-sonnet-5-5": {
-      "effortLevel": "low"
+      "effortLevel": "medium"
     }
   },
   "tui": "fullscreen",
