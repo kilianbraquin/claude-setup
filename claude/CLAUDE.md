@@ -40,8 +40,6 @@ et prime en cas de conflit.
 
 - Paquets : `pnpm`, ou `bun` si le dépôt a un `bun.lock`. Ne change jamais de
   gestionnaire dans un projet existant.
-- Les versions sont gérées par mise, mais mon shell n'est pas activé dans tes commandes
-  Bash : préfixe `node`, `npx`, `pnpm` et `pnpm dlx` par `mise exec --`.
 - Formatage/lint : l'outil du projet (Prettier ou Biome). N'en introduis pas un nouveau
   sans me demander.
 - Worktrees : `EnterWorktree` (`name` pour en créer un, `path` pour rejoindre un
