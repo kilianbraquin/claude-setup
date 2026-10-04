@@ -58,15 +58,15 @@ et prime en cas de conflit.
   `feat(PROJ-123): add magic link sign-in` (sans ticket, pas de scope). Déduis-le de la
   branche (`PROJ-123-...`) ; si un ticket existe mais n'y figure pas, demande-le-moi.
 - Le type se déduit du diff, pas de ma demande. S'il y en a plusieurs, prends le plus
-  significatif (ou propose de découper la PR).
+  significatif (ou propose de découper la PR). Jamais de `!` de ta propre initiative.
+- PR ouverte avec le titre seul, sauf si je demande une description.
 - Messages de commit sur une seule ligne, sans corps.
-- Jamais de `!` ni de `BREAKING CHANGE:` de ta propre initiative.
-- Aucune mention d'outil ou d'assistant (ni `Co-Authored-By`, ni `Generated with…`).
+- Aucune mention d'outil ou d'assistant dans les commits et PRs (ni `Co-Authored-By`,
+  ni `Generated with…`).
 - Pas de commit ni de push sans demande explicite. Jamais de `push --force`,
   `reset --hard`, rebase d'une branche partagée ou réécriture d'historique sans mon
   accord.
 - Pas de fichiers générés, de secrets ni de `.env` dans le dépôt.
-- PR ouverte avec le titre seul, sauf si je demande une description.
 
 ## Validation et messages
 

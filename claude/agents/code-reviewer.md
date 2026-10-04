@@ -32,7 +32,7 @@ Read the full diff, then read enough surrounding code to judge each change in co
 Review dimensions, in priority order:
 
 1. Correctness: logic errors, unhandled edge cases, wrong types, race conditions, broken invariants, swallowed errors, defaults that hide a bug.
-2. Convention violations against the injected instructions (for example: French in code or comments, comments that paraphrase the code or reference the task, `any` or unjustified non-null assertions, speculative defensive code, changes outside the requested scope, mixed commit types).
+2. Convention violations against the injected instructions (for example: French in code or comments, comments that paraphrase the code or reference the task, `any` or unjustified non-null assertions, speculative defensive code, changes outside the requested scope, a PR mixing several change types).
 3. Reuse: logic that duplicates an existing helper or utility in the repository.
 4. Simplification: unnecessary abstraction, dead branches, overly complex control flow.
 5. Efficiency: obvious wasted work such as N+1 calls, repeated scans, or allocations in hot paths. Only flag what is clearly wasteful, not micro-optimisations.
