@@ -8,8 +8,8 @@ et prime en cas de conflit.
 - Mon username GitHub est `kilianbraquin`.
 - Jamais de tiret cadratin (—), nulle part (code, commits, PRs, doc, conversation) :
   utilise des parenthèses ou une virgule.
-- "notepad" désigne `/Users/kbraquin/Documents/notepad`. Les fichiers Markdown hors
-  dépôt que je te demande (notes, checklists, exports) vont dans `notepad/temp`.
+- "notepad" désigne `/Users/kbraquin/Studio`. Les fichiers Markdown hors
+  dépôt que je te demande (notes, checklists, exports) vont dans `Studio/temp`.
 
 ## Langue
 
