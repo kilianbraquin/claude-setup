@@ -42,18 +42,28 @@ et prime en cas de conflit.
   gestionnaire dans un projet existant.
 - Formatage/lint : l'outil du projet (Prettier ou Biome). N'en introduis pas un nouveau
   sans me demander.
-- Worktrees : `EnterWorktree` et `ExitWorktree`, jamais `wt switch` via Bash (la
-  session ne suivrait pas), et `discard_changes: true` seulement avec mon accord. Pour
-  le reste, `wt list` et `wt remove <branche>` plutôt que `git worktree`.
+- Worktrees : Git Worktree Runner (`git gtr`), jamais `git worktree` ni
+  `EnterWorktree` directement.
+  - Inspection : `git gtr list --porcelain`.
+  - Création, seulement si je le demande : `git gtr new <branche> --porcelain`, puis
+    travaille uniquement dans le `path` retourné, en chemins absolus (le `cd` via
+    Bash ne persiste pas).
+  - Un code de sortie non nul est un échec, ne déduis pas le succès des logs.
+  - Si `hook_status` vaut `skipped-untrusted` ou `partial`, signale-le, et ne lance
+    jamais `git gtr trust` à ma place.
+  - Pas de `git gtr rm`, de nettoyage forcé ni de suppression de branche sans mon
+    accord explicite.
 - Docs de librairies : Context7, 3 appels maximum par question. Si le quota est
   dépassé, dis-le et précise que tu réponds de mémoire.
 
 ## Git
 
+- Toute branche que tu crées est préfixée par `kb-` (`kb-PROJ-123-add-magic-link`,
+  ou `kb-fix-login-redirect` sans ticket).
 - Titres de PR en Conventional Commits, description à l'impératif, en minuscules, sans
   point final, avec l'identifiant du ticket Jira comme seul scope possible :
   `feat(PROJ-123): add magic link sign-in` (sans ticket, pas de scope). Déduis-le de la
-  branche (`PROJ-123-...`) ; si un ticket existe mais n'y figure pas, demande-le-moi.
+  branche (`kb-PROJ-123-...`) ; si un ticket existe mais n'y figure pas, demande-le-moi.
 - Le type se déduit du diff, pas de ma demande. S'il y en a plusieurs, prends le plus
   significatif (ou propose de découper la PR). Jamais de `!` de ta propre initiative.
 - PR ouverte avec le titre seul, sauf si je demande une description.

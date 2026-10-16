@@ -12,6 +12,26 @@
   "permissions": {
     "defaultMode": "auto"
   },
+  "model": "opus",
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "dataviz": "off",
+    "artifact-design": "off",
+    "artifact-diagramming": "off",
+    "artifact-capabilities": "off",
+    "code-review": "user-invocable-only",
+    "update-config": "off",
+    "keybindings-help": "off",
+    "fewer-permission-prompts": "off",
+    "loop": "off",
+    "schedule": "off",
+    "claude-api": "off",
+    "workflow-authoring": "off",
+    "claude-in-chrome": "off",
+    "run": "off",
+    "plugin-authoring": "off",
+    "security-review": "off"
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -24,15 +44,12 @@
       }
     ]
   },
-  "model": "opus",
-  "disableClaudeAiConnectors": true,
   "statusLine": {
     "type": "command",
     "command": "input=$(cat); model=$(echo \"$input\" | jq -r '.model.display_name'); pct=$(echo \"$input\" | jq -r '.context_window.used_percentage // 0 | floor'); tokens=$(echo \"$input\" | jq -r 'def fmt: if . >= 1000000 then \"\\((. / 100000 | floor) / 10)M\" else \"\\(. / 1000 | floor)k\" end; .context_window | ((.current_usage // {}) | (.input_tokens // 0) + (.cache_creation_input_tokens // 0) + (.cache_read_input_tokens // 0)) | fmt'); if [ $pct -ge 70 ]; then color='\\033[31m'; elif [ $pct -ge 50 ]; then color='\\033[38;5;208m'; elif [ $pct -ge 30 ]; then color='\\033[33m'; else color='\\033[32m'; fi; effort=$(echo \"$input\" | jq -r '.effort.level // empty'); repo=$(echo \"$input\" | jq -r '.workspace.repo // empty | \"\\(.owner)/\\(.name)\"'); worktree=$(echo \"$input\" | jq -r '.workspace.git_worktree // empty'); location=\"$repo\"; [ -n \"$worktree\" ] && location=\"${location:+$location }[$worktree]\"; [ -z \"$location\" ] && location=$(echo \"$input\" | jq -r --arg home \"$HOME\" '.workspace.current_dir | if . == $home or startswith($home + \"/\") then \"~\" + .[($home | length):] else . end'); printf '%s' \"$location\"; printf ' | %s' \"$model\"; [ -n \"$effort\" ] && printf ' (%s)' \"$effort\"; printf \" | ${color}%s\\033[0m\" \"$tokens\""
   },
   "enabledPlugins": {
     "context7@context7-marketplace": true,
-    "worktrunk@worktrunk": true,
     "slack@anthropic-plugin-directory": true,
     "atlassian-mcp@anthropic-plugin-directory": true
   },
@@ -41,12 +58,6 @@
       "source": {
         "source": "github",
         "repo": "upstash/context7"
-      }
-    },
-    "worktrunk": {
-      "source": {
-        "source": "github",
-        "repo": "max-sixty/worktrunk"
       }
     }
   },
@@ -76,23 +87,5 @@
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "theme": "dark",
-  "agentPushNotifEnabled": true,
-  "skillOverrides": {
-    "dataviz": "off",
-    "artifact-design": "off",
-    "artifact-diagramming": "off",
-    "artifact-capabilities": "off",
-    "code-review": "user-invocable-only",
-    "update-config": "off",
-    "keybindings-help": "off",
-    "fewer-permission-prompts": "off",
-    "loop": "off",
-    "schedule": "off",
-    "claude-api": "off",
-    "workflow-authoring": "off",
-    "claude-in-chrome": "off",
-    "run": "off",
-    "plugin-authoring": "off",
-    "security-review": "off"
-  }
+  "agentPushNotifEnabled": true
 }
