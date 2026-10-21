@@ -25,7 +25,6 @@
     "fewer-permission-prompts": "off",
     "loop": "off",
     "schedule": "off",
-    "claude-api": "off",
     "workflow-authoring": "off",
     "claude-in-chrome": "off",
     "run": "off",
