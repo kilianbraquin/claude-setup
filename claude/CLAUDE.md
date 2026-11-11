@@ -32,6 +32,8 @@ et prime en cas de conflit.
   justification.
 - Échoue tôt et bruyamment : pas de `try/catch` qui avale une erreur, pas de valeur par
   défaut qui masque un bug.
+- N'écris ni n'ajoute de tests sans que je le demande. Tu peux lancer les tests
+  existants, et proposer d'en ajouter.
 - Pas de code défensif spéculatif ni d'abstraction « au cas où ».
 - Ne touche pas au code hors périmètre (reformatage, renommage, upgrade de
   dépendances) : signale le problème adjacent au lieu de le corriger.

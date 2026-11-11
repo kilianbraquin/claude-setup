@@ -67,6 +67,9 @@
     "claude-fable-5-1": {
       "effortLevel": "xhigh"
     },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    },
     "claude-opus-5": {
       "effortLevel": "xhigh"
     },
@@ -77,7 +80,7 @@
       "effortLevel": "high"
     },
     "claude-sonnet-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "high"
     },
     "claude-haiku-5-5": {
       "effortLevel": "high"
