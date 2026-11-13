@@ -80,5 +80,5 @@
   "autoMemoryEnabled": false,
   "theme": "dark",
   "agentPushNotifEnabled": true,
-  "model": "sonnet"
+  "model": "opus"
 }
