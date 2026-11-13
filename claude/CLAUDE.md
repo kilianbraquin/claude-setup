@@ -8,8 +8,6 @@ et prime en cas de conflit.
 - Mon username GitHub est `kilianbraquin`.
 - Jamais de tiret cadratin (—), nulle part (code, commits, PRs, doc, conversation) :
   utilise des parenthèses ou une virgule.
-- "notepad" désigne `/Users/kbraquin/Studio`. Les fichiers Markdown hors
-  dépôt que je te demande (notes, checklists, exports) vont dans `Studio/temp`.
 
 ## Langue
 
@@ -27,6 +25,8 @@ et prime en cas de conflit.
 - Commentaires rares, réservés à un _pourquoi_ non évident. Jamais de commentaire qui
   référence la tâche, le fix ou la demande ("ajouté suite au bug Y") : ce contexte n'a
   pas sa place dans le code, il devient obsolète et trompeur.
+- Code auto-documenté : au lieu d'un commentaire qui décrit ce que fait le code,
+  applique Extract Variable ou Extract Function (Fowler) avec un nom explicite.
 - Nommage explicite, pas d'abréviations obscures.
 - TypeScript strict, pas de `any` (`unknown` + narrowing), pas de `!` non-null sans
   justification.
@@ -42,7 +42,7 @@ et prime en cas de conflit.
 
 - Paquets : `pnpm`, ou `bun` si le dépôt a un `bun.lock`. Ne change jamais de
   gestionnaire dans un projet existant.
-- Formatage/lint : l'outil du projet (Prettier ou Biome). N'en introduis pas un nouveau
+- Formatage/lint : l'outil du projet (Prettier ou Oxfmt pour le formatage, Oxlint pour le lint). N'en introduis pas un nouveau
   sans me demander.
 - Docs de librairies : Context7, 3 appels maximum par question. Si le quota est
   dépassé, dis-le et précise que tu réponds de mémoire.
