@@ -44,17 +44,6 @@ et prime en cas de conflit.
   gestionnaire dans un projet existant.
 - Formatage/lint : l'outil du projet (Prettier ou Biome). N'en introduis pas un nouveau
   sans me demander.
-- Worktrees : Git Worktree Runner (`git gtr`), jamais `git worktree` ni
-  `EnterWorktree` directement.
-  - Inspection : `git gtr list --porcelain`.
-  - Création, seulement si je le demande : `git gtr new <branche> --porcelain`, puis
-    travaille uniquement dans le `path` retourné, en chemins absolus (le `cd` via
-    Bash ne persiste pas).
-  - Un code de sortie non nul est un échec, ne déduis pas le succès des logs.
-  - Si `hook_status` vaut `skipped-untrusted` ou `partial`, signale-le, et ne lance
-    jamais `git gtr trust` à ma place.
-  - Pas de `git gtr rm`, de nettoyage forcé ni de suppression de branche sans mon
-    accord explicite.
 - Docs de librairies : Context7, 3 appels maximum par question. Si le quota est
   dépassé, dis-le et précise que tu réponds de mémoire.
 
