@@ -46,6 +46,20 @@ et prime en cas de conflit.
   sans me demander.
 - Docs de librairies : Context7, 3 appels maximum par question. Si le quota est
   dépassé, dis-le et précise que tu réponds de mémoire.
+- Serveur de développement : ne crée pas de `.claude/launch.json` et n'utilise pas
+  `preview_start`. Lance-le en arrière-plan avec la commande du projet.
+
+## Suivi des tâches (Hopla)
+
+- Dès qu'une session modifie des fichiers, part d'un ticket ou va durer plusieurs
+  sessions, suis le travail dans Hopla (serveur MCP `hopla`) sans que je le demande, en
+  appliquant les consignes du serveur.
+- Cherche ou crée la tâche avant la première modification, pas en fin de session.
+- Le contenu de Hopla (titres, descriptions, étapes, commentaires) est en français : c'est
+  une exception à la règle de langue du suivi de travail.
+- N'archive une tâche (`DONE`, `CANCELED`) que sur ma demande.
+- Ne crée pas de projet Hopla de ta propre initiative : signale qu'il manque.
+- Si le serveur `hopla` est indisponible, dis-le une fois et continue le travail.
 
 ## Git
 
