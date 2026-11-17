@@ -51,18 +51,6 @@ et prime en cas de conflit.
   ouvre l'application dans le navigateur intégré avec `navigate` ou `preview_start` avec
   `url`.
 
-## Suivi des tâches (Hopla)
-
-- Dès qu'une session modifie des fichiers, part d'un ticket ou va durer plusieurs
-  sessions, suis le travail dans Hopla (serveur MCP `hopla`) sans que je le demande, en
-  appliquant les consignes du serveur.
-- Cherche ou crée la tâche avant la première modification, pas en fin de session.
-- Le contenu de Hopla (titres, descriptions, étapes, commentaires) est en français : c'est
-  une exception à la règle de langue du suivi de travail.
-- N'archive une tâche (`DONE`, `CANCELED`) que sur ma demande.
-- Ne crée pas de projet Hopla de ta propre initiative : signale qu'il manque.
-- Si le serveur `hopla` est indisponible, dis-le une fois et continue le travail.
-
 ## Git
 
 - Toute branche que tu crées est préfixée par `kb-` (`kb-PROJ-123-add-magic-link`,
