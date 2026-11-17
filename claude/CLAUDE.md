@@ -47,7 +47,9 @@ et prime en cas de conflit.
 - Docs de librairies : Context7, 3 appels maximum par question. Si le quota est
   dépassé, dis-le et précise que tu réponds de mémoire.
 - Serveur de développement : ne crée pas de `.claude/launch.json` et n'utilise pas
-  `preview_start`. Lance-le en arrière-plan avec la commande du projet.
+  `preview_start` avec `name`. Lance-le en arrière-plan avec la commande du projet, puis
+  ouvre l'application dans le navigateur intégré avec `navigate` ou `preview_start` avec
+  `url`.
 
 ## Suivi des tâches (Hopla)
 
