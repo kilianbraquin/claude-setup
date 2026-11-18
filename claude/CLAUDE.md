@@ -18,6 +18,7 @@ et prime en cas de conflit.
   review), même quand je te le demande en français.
 - Exception : les textes destinés à l'utilisateur final (interface, marketing, fichiers
   de traduction) suivent la langue du produit.
+- Exception : Hopla s'écrit en français (voir sa section).
 
 ## Code
 
@@ -86,6 +87,83 @@ et prime en cas de conflit.
   - une seule phrase si possible, deux clauses reliées par "and"/"et" (cause puis
     effet), une précision secondaire entre parenthèses ;
   - ton neutre, centré sur le code et jamais sur la personne, pas d'exclamation.
+
+## Hopla
+
+Hopla (serveur MCP `hopla`) est mon suivi de tâches personnel : il me sert à ne rien
+oublier, à me remémorer une tâche et le travail qu'elle demande, et à la suivre du début
+à la fin. Une tâche peut être du développement, de la communication ou une review à
+faire, que je la réalise moi-même ou avec toi.
+
+- Je suis le seul à lire Hopla : écris-y librement, sans validation préalable, et en
+  français, puisque c'est à moi que tu t'adresses.
+- Cite toujours une tâche par sa référence (`Hopla#22`).
+- Si le serveur `hopla` est indisponible, dis-le-moi et continue le travail.
+
+### Créer ou reprendre une tâche
+
+- Tout travail lié à un ticket Jira a sa tâche Hopla, systématiquement. Sans ticket,
+  crée une tâche quand je le demande ou quand le travail laisse une suite après la
+  session (PR à faire relire, réponse attendue, review à faire), pas pour une question
+  ou une modification bouclée dans la session.
+- Avant de commencer un travail, et avant toute création, cherche la tâche existante :
+  jamais de doublon. `listTasks` (dossier de travail, `archived: false`) donne les
+  tâches actives du projet, `findTasks` (clé du ticket, numéro de PR, nom de branche,
+  mots du titre) retrouve aussi les tâches sans projet et les tâches archivées.
+- Si la tâche existe, reprends-la (ses étapes, ses commentaires, son espace de travail),
+  sauf si je demande l'inverse. Si elle est archivée, demande-moi avant de la rouvrir ou
+  d'en créer une autre.
+- Rattache une nouvelle tâche au projet existant dont un dossier de travail correspond
+  au dépôt. Ne crée jamais de projet de ta propre initiative : sans projet
+  correspondant, laisse la tâche sans projet et signale-le.
+
+### Pendant le travail
+
+- Passe la tâche en `IN_PROGRESS` dès que tu travailles dessus.
+- Poste un commentaire titré `## Espace de travail` qui indique le dépôt et la branche
+  ou le worktree utilisé, sauf si tu reprends l'espace de travail d'une session
+  précédente.
+- Une fois ton plan arrêté, ajoute ses étapes à la tâche, puis coche-les au fil de
+  l'avancée.
+- Ajoute en lien le ticket dès la création, chaque PR et chaque preview dès qu'elle
+  existe, et chaque maquette ou document sur lequel le travail s'appuie.
+- Sur un blocage, passe la tâche en `WAITING`, ajoute en étape ce qui est attendu pour
+  la débloquer et explique-le dans un commentaire `## Bloqué par ...`.
+- Une tâche en attente sur laquelle le travail peut reprendre repasse en `IN_PROGRESS`.
+  Une tâche débutée ne retourne jamais en `TODO` sans que je le demande.
+- N'archive jamais une tâche (`DONE`, `CANCELED`) sans que je le demande : quand tout
+  est livré, dis-le-moi et propose de la conclure.
+- Ce que "livré" veut dire est défini par le dépôt (`CLAUDE.local.md`) ; sans
+  définition, c'est le merge de la PR.
+
+### Contenu des champs
+
+- Titre : le résultat visé en quelques mots, à l'infinitif, sans la clé du ticket (son
+  lien la porte).
+- Description : une à trois phrases sur ce que la tâche doit accomplir, sans reprendre
+  le ticket, le plan ni l'avancement.
+- Étapes : les actions qui mènent à la livraison, courtes et à l'infinitif ("Valider la
+  maquette avec le PO", "Ouvrir la PR", "Traiter les retours de review"), jamais une
+  checklist d'implémentation (fichiers, composants, tests).
+- Commentaires : un titre de niveau 2 qui en donne la raison (`## Décision : ...`,
+  `## Bloqué par ...`, `## Reprise : ...`), puis quelques lignes sur un seul sujet.
+  Seulement ce qu'une session ultérieure ne peut pas lire dans la tâche, le code ou les
+  commits, jamais le journal de ce qui a été fait.
+
+### Projets
+
+Quand le dossier de travail ne désigne pas le projet (session hors d'un dépôt, tâche
+issue d'un ticket ou d'un message), ces correspondances le donnent :
+
+- Clé Jira (tickets sur `fubotv.atlassian.net`) : `ENGAGE` et `GROW` vont dans SEO, `NS`
+  dans Smart TV, `NXWEB` dans Web ou Electron, et `LAF` parfois dans Web, Electron ou
+  Smart TV, selon ce que dit le ticket.
+- Canal Slack de projet : `#molotov-seo` (canal privé, `C081P9CEQ6R`) est celui de SEO.
+  J'y reçois régulièrement des informations et des demandes, y compris sans y être
+  mentionné.
+
+Quand rien ne permet de trancher entre plusieurs projets, laisse la tâche sans projet et
+signale-le.
 
 ## Façon de travailler
 
