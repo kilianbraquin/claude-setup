@@ -48,9 +48,7 @@ et prime en cas de conflit.
 - Docs de librairies : Context7, 3 appels maximum par question. Si le quota est
   dépassé, dis-le et précise que tu réponds de mémoire.
 - Serveur de développement : ne crée pas de `.claude/launch.json` et n'utilise pas
-  `preview_start` avec `name`. Lance-le en arrière-plan avec la commande du projet, puis
-  ouvre l'application dans le navigateur intégré avec `navigate` ou `preview_start` avec
-  `url`.
+  `preview_start`. Lance-le en arrière-plan avec la commande du projet.
 
 ## Git
 
@@ -102,14 +100,12 @@ faire, que je la réalise moi-même ou avec toi.
 
 ### Créer ou reprendre une tâche
 
-- Tout travail lié à un ticket Jira a sa tâche Hopla, systématiquement. Sans ticket,
-  crée une tâche quand je le demande ou quand le travail laisse une suite après la
-  session (PR à faire relire, réponse attendue, review à faire), pas pour une question
-  ou une modification bouclée dans la session.
 - Avant de commencer un travail, et avant toute création, cherche la tâche existante :
   jamais de doublon. `listTasks` (dossier de travail, `archived: false`) donne les
   tâches actives du projet, `findTasks` (clé du ticket, numéro de PR, nom de branche,
   mots du titre) retrouve aussi les tâches sans projet et les tâches archivées.
+- Tout travail lié à un ticket Jira a sa tâche Hopla, systématiquement. Sans ticket,
+  crée une tâche aussi.
 - Si la tâche existe, reprends-la (ses étapes, ses commentaires, son espace de travail),
   sauf si je demande l'inverse. Si elle est archivée, demande-moi avant de la rouvrir ou
   d'en créer une autre.
