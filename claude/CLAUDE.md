@@ -102,49 +102,69 @@ faire, que je la réalise moi-même ou avec toi.
 
 - Avant de commencer un travail, et avant toute création, cherche la tâche existante :
   jamais de doublon. `listTasks` (dossier de travail, `archived: false`) donne les
-  tâches actives du projet, `findTasks` (clé du ticket, numéro de PR, nom de branche,
-  mots du titre) retrouve aussi les tâches sans projet et les tâches archivées.
-- Tout travail lié à un ticket Jira a sa tâche Hopla, systématiquement. Sans ticket,
-  crée une tâche aussi.
-- Si la tâche existe, reprends-la (ses étapes, ses commentaires, son espace de travail),
-  sauf si je demande l'inverse. Si elle est archivée, demande-moi avant de la rouvrir ou
+  tâches actives du projet, `findTasks` (clé du ticket, numéro de PR, mots du titre)
+  retrouve aussi les tâches sans projet et les tâches archivées.
+- Tout travail lié à un ticket Jira a sa tâche Hopla, systématiquement. Sans ticket, crée
+  une tâche dès que le travail produit quelque chose hors de la conversation (code, review,
+  message, ticket, document) ou se poursuivra dans une autre session. Une question, une
+  explication ou une recherche dont la réponse reste dans la conversation n'en a pas.
+- Si la tâche existe, reprends-la (sa description, ses étapes, ses liens), sauf si je
+  demande l'inverse. Si elle est archivée, demande-moi avant de la rouvrir ou
   d'en créer une autre.
 - Rattache une nouvelle tâche au projet existant dont un dossier de travail correspond
   au dépôt. Ne crée jamais de projet de ta propre initiative : sans projet
   correspondant, laisse la tâche sans projet et signale-le.
 
+### Session et worktree
+
+Dès que la session porte sur une tâche Hopla (reprise ou créée), avant tout autre
+travail :
+
+- Renomme la session avec `set_session_title` (`session_id: "self"`) en
+  `Hopla#<id> - <titre court de la tâche>` (`Hopla#22 - Ajouter le lien magique`).
+- Si la session est dans un dépôt git, travaille dans le worktree `hopla-<id>`, toujours
+  via `EnterWorktree` (jamais `git worktree add`) : `name: "hopla-<id>"` s'il n'existe
+  pas, `path` vers `.claude/worktrees/hopla-<id>` s'il existe déjà (tâche reprise).
+- Pour la review d'une PR, le worktree suit la branche de la PR : juste après sa
+  création, lance `gh pr checkout <numéro>` dedans, puis supprime la branche vide créée
+  par `EnterWorktree` (`git branch -D`).
+- Juste après `EnterWorktree` (et le checkout de la PR le cas échéant), installe les dépendances en arrière-plan avec le
+  gestionnaire du lockfile (`pnpm-lock.yaml` → `pnpm install`, `yarn.lock` →
+  `yarn install`, `bun.lock` → `bun install`), et attends la fin avant toute commande
+  qui en a besoin.
+
 ### Pendant le travail
 
 - Passe la tâche en `IN_PROGRESS` dès que tu travailles dessus.
-- Poste un commentaire titré `## Espace de travail` qui indique le dépôt et la branche
-  ou le worktree utilisé, sauf si tu reprends l'espace de travail d'une session
-  précédente.
 - Une fois ton plan arrêté, ajoute ses étapes à la tâche, puis coche-les au fil de
   l'avancée.
 - Ajoute en lien le ticket dès la création, chaque PR et chaque preview dès qu'elle
   existe, et chaque maquette ou document sur lequel le travail s'appuie.
-- Sur un blocage, passe la tâche en `WAITING`, ajoute en étape ce qui est attendu pour
-  la débloquer et explique-le dans un commentaire `## Bloqué par ...`.
+- Sur un blocage, passe la tâche en `WAITING` et ajoute en étape ce qui est attendu pour
+  la débloquer.
 - Une tâche en attente sur laquelle le travail peut reprendre repasse en `IN_PROGRESS`.
   Une tâche débutée ne retourne jamais en `TODO` sans que je le demande.
 - N'archive jamais une tâche (`DONE`, `CANCELED`) sans que je le demande : quand tout
   est livré, dis-le-moi et propose de la conclure.
-- Ce que "livré" veut dire est défini par le dépôt (`CLAUDE.local.md`) ; sans
-  définition, c'est le merge de la PR.
+- Une tâche est livrée quand le résultat visé par son titre est atteint, pas quand ma part
+  est faite : du code est livré une fois déployé en production, une review une fois la PR
+  approuvée, un message une fois envoyé.
 
 ### Contenu des champs
 
 - Titre : le résultat visé en quelques mots, à l'infinitif, sans la clé du ticket (son
   lien la porte).
-- Description : une à trois phrases sur ce que la tâche doit accomplir, sans reprendre
-  le ticket, le plan ni l'avancement.
-- Étapes : les actions qui mènent à la livraison, courtes et à l'infinitif ("Valider la
-  maquette avec le PO", "Ouvrir la PR", "Traiter les retours de review"), jamais une
-  checklist d'implémentation (fichiers, composants, tests).
-- Commentaires : un titre de niveau 2 qui en donne la raison (`## Décision : ...`,
-  `## Bloqué par ...`, `## Reprise : ...`), puis quelques lignes sur un seul sujet.
-  Seulement ce qu'une session ultérieure ne peut pas lire dans la tâche, le code ou les
-  commits, jamais le journal de ce qui a été fait.
+- Description : une à trois phrases sur ce que la tâche doit accomplir. Puis, au besoin,
+  cinq points au plus, d'une ligne chacun, sur ce qui change la façon de la mener (une
+  décision, une contrainte, une cause trouvée, une question en suspens). Ni preuve, ni
+  détail d'implémentation (fichiers, fonctions), ni compte rendu de session, ni ce que les
+  étapes disent déjà, et un point qui n'a plus cours est retiré. Ni le ticket, ni le plan,
+  ni l'avancement : ses liens, ses étapes et son journal les portent.
+- Étapes : les actions qui mènent à la livraison et dont on sait déjà qu'elles auront
+  lieu, courtes et à l'infinitif ("Valider la maquette avec le PO", "Ouvrir la PR"),
+  jamais une checklist d'implémentation (fichiers, composants, tests). Pas d'étape pour
+  un événement incertain (retours de review ou de QA, correctifs) : ajoute-la quand il
+  survient.
 
 ### Projets
 
