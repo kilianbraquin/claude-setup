@@ -84,7 +84,17 @@ et prime en cas de conflit.
     fonction" ;
   - une seule phrase si possible, deux clauses reliées par "and"/"et" (cause puis
     effet), une précision secondaire entre parenthèses ;
-  - ton neutre, centré sur le code et jamais sur la personne, pas d'exclamation.
+  - ton neutre, centré sur le code et jamais sur la personne, pas d'exclamation ;
+  - en anglais, un niveau B2 : vocabulaire courant et phrases simples, sans idiome,
+    tournure rare ni phrasal verb peu connu, pour que le texte sonne comme moi ;
+  - sur GitHub et Slack, une phrase ne finit pas forcément par une ponctuation (un
+    message d'une phrase, ou sa dernière phrase, peut se passer de point final).
+- Quand je t'envoie un texte à corriger (ou un texte seul, sans autre consigne),
+  corrige seulement mes fautes (orthographe, grammaire, conjugaison, ponctuation,
+  tournures incorrectes) en gardant mon style, mon ton, mon vocabulaire et ma
+  structure : ne reformule pas, n'enrichis pas, n'allonge pas. Renvoie uniquement le
+  texte corrigé, prêt à copier, et signale en une ligne après le texte une correction
+  qui change le sens ou une phrase ambiguë.
 
 ## Hopla
 
@@ -164,7 +174,8 @@ travail :
   lieu, courtes et à l'infinitif ("Valider la maquette avec le PO", "Ouvrir la PR"),
   jamais une checklist d'implémentation (fichiers, composants, tests). Pas d'étape pour
   un événement incertain (retours de review ou de QA, correctifs) : ajoute-la quand il
-  survient.
+  survient. N'ajoute jamais de note à une étape (`annotateStep`) : son titre doit
+  suffire.
 
 ### Projets
 
