@@ -118,7 +118,7 @@ faire, que je la réalise moi-même ou avec toi.
   une tâche dès que le travail produit quelque chose hors de la conversation (code, review,
   message, ticket, document) ou se poursuivra dans une autre session. Une question, une
   explication ou une recherche dont la réponse reste dans la conversation n'en a pas.
-- Si la tâche existe, reprends-la (sa description, ses étapes, ses liens), sauf si je
+- Si la tâche existe, reprends-la (sa description, ses sous-tâches, ses liens), sauf si je
   demande l'inverse. Si elle est archivée, demande-moi avant de la rouvrir ou
   d'en créer une autre.
 - Rattache une nouvelle tâche au projet existant dont un dossier de travail correspond
@@ -146,11 +146,11 @@ travail :
 ### Pendant le travail
 
 - Passe la tâche en `IN_PROGRESS` dès que tu travailles dessus.
-- Une fois ton plan arrêté, ajoute ses étapes à la tâche, puis coche-les au fil de
+- Une fois ton plan arrêté, ajoute ses étapes en sous-tâches, puis coche-les au fil de
   l'avancée.
 - Ajoute en lien le ticket dès la création, chaque PR et chaque preview dès qu'elle
   existe, et chaque maquette ou document sur lequel le travail s'appuie.
-- Sur un blocage, passe la tâche en `WAITING` et ajoute en étape ce qui est attendu pour
+- Sur un blocage, passe la tâche en `WAITING` et ajoute en sous-tâche ce qui est attendu pour
   la débloquer.
 - Une tâche en attente sur laquelle le travail peut reprendre repasse en `IN_PROGRESS`.
   Une tâche débutée ne retourne jamais en `TODO` sans que je le demande.
@@ -168,14 +168,13 @@ travail :
   cinq points au plus, d'une ligne chacun, sur ce qui change la façon de la mener (une
   décision, une contrainte, une cause trouvée, une question en suspens). Ni preuve, ni
   détail d'implémentation (fichiers, fonctions), ni compte rendu de session, ni ce que les
-  étapes disent déjà, et un point qui n'a plus cours est retiré. Ni le ticket, ni le plan,
-  ni l'avancement : ses liens, ses étapes et son journal les portent.
-- Étapes : les actions qui mènent à la livraison et dont on sait déjà qu'elles auront
-  lieu, courtes et à l'infinitif ("Valider la maquette avec le PO", "Ouvrir la PR"),
-  jamais une checklist d'implémentation (fichiers, composants, tests). Pas d'étape pour
-  un événement incertain (retours de review ou de QA, correctifs) : ajoute-la quand il
-  survient. N'ajoute jamais de note à une étape (`annotateStep`) : son titre doit
-  suffire.
+  sous-tâches disent déjà, et un point qui n'a plus cours est retiré. Ni le ticket, ni le
+  plan, ni l'avancement : ses liens, ses sous-tâches et son journal les portent.
+- Sous-tâches : les actions qui mènent à la livraison et dont on sait déjà qu'elles
+  auront lieu, courtes et à l'infinitif ("Valider la maquette avec le PO", "Ouvrir la
+  PR"), jamais une checklist d'implémentation (fichiers, composants, tests). Pas de
+  sous-tâche pour un événement incertain (retours de review ou de QA, correctifs) :
+  ajoute-la quand il survient.
 
 ### Projets
 
