@@ -10,7 +10,8 @@
     "sessionUrl": false
   },
   "permissions": {
-    "defaultMode": "auto"
+    "defaultMode": "auto",
+    "allow": ["mcp__hopla"]
   },
   "model": "opus",
   "disableClaudeAiConnectors": true,
