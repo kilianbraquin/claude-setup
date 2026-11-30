@@ -28,7 +28,19 @@ et prime en cas de conflit.
   pas sa place dans le code, il devient obsolète et trompeur.
 - Code auto-documenté : au lieu d'un commentaire qui décrit ce que fait le code,
   applique Extract Variable ou Extract Function (Fowler) avec un nom explicite.
-- Nommage explicite, pas d'abréviations obscures.
+- Nommage :
+  - Un concept porte un seul mot dans tout le dépôt. Avant de nommer, cherche le terme
+    déjà employé pour ce concept (grep) et reprends-le, backend et client compris :
+    jamais de synonyme nouveau (`shown` là où le code dit déjà `selected`).
+  - Un nom dit ce que la chose fait ou contient, pas le contexte qui l'appelle :
+    `keepActiveTasks`, pas `keepShownTasks`.
+  - Un prédicat énonce ses cas quand il en a peu : `isActiveUnreadOrSelected`, pas
+    `isLeftListed`.
+  - Une fonction qui reçoit un booléen pour décider si elle agit est à scinder :
+    l'appelant décide, la fonction fait une seule chose.
+  - Un nom doit se comprendre sans la conversation qui l'a produit. Si tu dois
+    l'expliquer, change-le.
+  - Pas d'abréviations obscures.
 - TypeScript strict, pas de `any` (`unknown` + narrowing), pas de `!` non-null sans
   justification.
 - Échoue tôt et bruyamment : pas de `try/catch` qui avale une erreur, pas de valeur par
@@ -107,6 +119,8 @@ faire, que je la réalise moi-même ou avec toi.
   français, puisque c'est à moi que tu t'adresses.
 - Cite toujours une tâche par sa référence (`Hopla#22`).
 - Si le serveur `hopla` est indisponible, dis-le-moi et continue le travail.
+- Seule la session principale suit ces règles : un sous-agent ne cherche, ne crée et ne
+  modifie aucune tâche, et ne change pas de worktree, sauf si son brief le demande.
 
 ### Créer ou reprendre une tâche
 
@@ -116,8 +130,9 @@ faire, que je la réalise moi-même ou avec toi.
   retrouve aussi les tâches sans projet et les tâches archivées.
 - Tout travail lié à un ticket Jira a sa tâche Hopla, systématiquement. Sans ticket, crée
   une tâche dès que le travail produit quelque chose hors de la conversation (code, review,
-  message, ticket, document) ou se poursuivra dans une autre session. Une question, une
-  explication ou une recherche dont la réponse reste dans la conversation n'en a pas.
+  message, ticket, document) ou se poursuivra dans une autre session. Lire ou expliquer un
+  ticket n'est pas y travailler : une question, une explication ou une recherche dont la
+  réponse reste dans la conversation n'a pas de tâche.
 - Si la tâche existe, reprends-la (sa description, ses sous-tâches, ses liens), sauf si je
   demande l'inverse. Si elle est archivée, demande-moi avant de la rouvrir ou
   d'en créer une autre.
@@ -130,32 +145,45 @@ faire, que je la réalise moi-même ou avec toi.
 Dès que la session porte sur une tâche Hopla (reprise ou créée), avant tout autre
 travail :
 
-- Renomme la session avec `set_session_title` (`session_id: "self"`) en
-  `Hopla#<id> - <titre court de la tâche>` (`Hopla#22 - Ajouter le lien magique`).
-- Si la session est dans un dépôt git, travaille dans le worktree `hopla-<id>`, toujours
-  via `EnterWorktree` (jamais `git worktree add`) : `name: "hopla-<id>"` s'il n'existe
-  pas, `path` vers `.claude/worktrees/hopla-<id>` s'il existe déjà (tâche reprise).
+- Renomme la session avec `set_session_title` (`session_id: "self"`), si l'outil existe,
+  en `Hopla#<id> - <titre court de la tâche>` (`Hopla#22 - Ajouter le lien magique`).
+- Si la tâche demande de modifier un dépôt git ou de relire une PR, travaille dans le
+  worktree `hopla-<id>` de ce dépôt, toujours via `EnterWorktree` (jamais
+  `git worktree add`) : `path` vers `.claude/worktrees/hopla-<id>` s'il existe déjà
+  (tâche reprise), `name: "hopla-<id>"` sinon. Une tâche qui ne touche pas au dépôt
+  (message, ticket, document) n'a pas de worktree.
+- Si la session est déjà dans un autre worktree et que `hopla-<id>` n'existe pas, reste
+  où tu es (`EnterWorktree` ne peut pas en créer un depuis un worktree) et note le chemin
+  de ce worktree dans la description de la tâche.
+- Pour du développement, renomme aussitôt la branche créée par `EnterWorktree` selon la
+  règle Git (`git branch -m kb-PROJ-123-add-magic-link`).
 - Pour la review d'une PR, le worktree suit la branche de la PR : juste après sa
   création, lance `gh pr checkout <numéro>` dedans, puis supprime la branche vide créée
   par `EnterWorktree` (`git branch -D`).
-- Juste après `EnterWorktree` (et le checkout de la PR le cas échéant), installe les dépendances en arrière-plan avec le
-  gestionnaire du lockfile (`pnpm-lock.yaml` → `pnpm install`, `yarn.lock` →
-  `yarn install`, `bun.lock` → `bun install`), et attends la fin avant toute commande
-  qui en a besoin.
+- Juste après `EnterWorktree` (et le checkout de la PR le cas échéant), installe les
+  dépendances en arrière-plan avec le gestionnaire du lockfile (`pnpm-lock.yaml` →
+  `pnpm install`, `yarn.lock` → `yarn install`, `bun.lock` → `bun install`), et attends
+  la fin avant toute commande qui en a besoin.
 
 ### Pendant le travail
 
 - Passe la tâche en `IN_PROGRESS` dès que tu travailles dessus.
-- Une fois ton plan arrêté, ajoute ses étapes en sous-tâches, puis coche-les au fil de
-  l'avancée.
+- Une fois ton plan arrêté, ajoute en sous-tâches les jalons qu'il implique jusqu'à la
+  livraison (pas ses étapes d'implémentation), puis coche-les au fil de l'avancée.
 - Ajoute en lien le ticket dès la création, chaque PR et chaque preview dès qu'elle
   existe, et chaque maquette ou document sur lequel le travail s'appuie.
-- Sur un blocage, passe la tâche en `WAITING` et ajoute en sous-tâche ce qui est attendu pour
-  la débloquer.
+- Quand la tâche ne peut plus avancer sans quelque chose d'extérieur (une réponse, une PR
+  ouverte dont on attend la review, un déploiement), passe-la en `WAITING` et ajoute en
+  sous-tâche ce qui est attendu pour la débloquer.
 - Une tâche en attente sur laquelle le travail peut reprendre repasse en `IN_PROGRESS`.
   Une tâche débutée ne retourne jamais en `TODO` sans que je le demande.
+- Quand la tâche passe en `WAITING` ou que tu me rends la main sur une tâche inachevée,
+  relis sa description et ses sous-tâches comme si tu la reprenais sans cette
+  conversation : ajoute la décision, la cause trouvée ou la question en suspens qui
+  manque, retire ce qui n'a plus cours, et vérifie que les sous-tâches non cochées disent
+  ce qui reste.
 - N'archive jamais une tâche (`DONE`, `CANCELED`) sans que je le demande : quand tout
-  est livré, dis-le-moi et propose de la conclure.
+  est livré, dis-le-moi et propose de la conclure et de supprimer son worktree.
 - Une tâche est livrée quand le résultat visé par son titre est atteint, pas quand ma part
   est faite : du code est livré une fois déployé en production, une review une fois la PR
   approuvée, un message une fois envoyé.
