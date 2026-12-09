@@ -92,11 +92,17 @@ et prime en cas de conflit.
 - Style par défaut de ce que tu rédiges pour moi sur Slack, GitHub ou Jira (sauf si je
   fournis le texte) :
   - concis, direct et factuel : constat puis conséquence ;
+  - quand le texte justifie un choix, il donne d'abord ce qui l'a rendu nécessaire,
+    puis le choix ;
+  - le texte se comprend sans le diff ni la conversation : il nomme ce dont il parle
+    ("the components wrapped in `forwardRef`"), jamais "these components" ;
   - pas d'impératif : "cette fonction masque une erreur" plutôt que "corrige cette
     fonction" ;
   - une seule phrase si possible, deux clauses reliées par "and"/"et" (cause puis
     effet), une précision secondaire entre parenthèses ;
   - ton neutre, centré sur le code et jamais sur la personne, pas d'exclamation ;
+    mes propres choix (description de PR, réponse à une review) se présentent à la
+    première personne ("I disabled"), sans tournure passive ;
   - en anglais, un niveau B2 : vocabulaire courant et phrases simples, sans idiome,
     tournure rare ni phrasal verb peu connu, pour que le texte sonne comme moi ;
   - sur GitHub et Slack, une phrase ne finit pas forcément par une ponctuation (un
@@ -133,7 +139,7 @@ faire, que je la réalise moi-même ou avec toi.
   message, ticket, document) ou se poursuivra dans une autre session. Lire ou expliquer un
   ticket n'est pas y travailler : une question, une explication ou une recherche dont la
   réponse reste dans la conversation n'a pas de tâche.
-- Si la tâche existe, reprends-la (sa description, ses sous-tâches, ses liens), sauf si je
+- Si la tâche existe, reprends-la (sa description, ses liens), sauf si je
   demande l'inverse. Si elle est archivée, demande-moi avant de la rouvrir ou
   d'en créer une autre.
 - Rattache une nouvelle tâche au projet existant dont un dossier de travail correspond
@@ -168,20 +174,17 @@ travail :
 ### Pendant le travail
 
 - Passe la tâche en `IN_PROGRESS` dès que tu travailles dessus.
-- Une fois ton plan arrêté, ajoute en sous-tâches les jalons qu'il implique jusqu'à la
-  livraison (pas ses étapes d'implémentation), puis coche-les au fil de l'avancée.
 - Ajoute en lien le ticket dès la création, chaque PR et chaque preview dès qu'elle
   existe, et chaque maquette ou document sur lequel le travail s'appuie.
 - Quand la tâche ne peut plus avancer sans quelque chose d'extérieur (une réponse, une PR
-  ouverte dont on attend la review, un déploiement), passe-la en `WAITING` et ajoute en
-  sous-tâche ce qui est attendu pour la débloquer.
+  ouverte dont on attend la review, un déploiement), passe-la en `WAITING`. Si son statut et ses
+  liens ne disent pas ce qui la débloque, note-le dans sa description (`**Attente :**`).
 - Une tâche en attente sur laquelle le travail peut reprendre repasse en `IN_PROGRESS`.
   Une tâche débutée ne retourne jamais en `TODO` sans que je le demande.
 - Quand la tâche passe en `WAITING` ou que tu me rends la main sur une tâche inachevée,
-  relis sa description et ses sous-tâches comme si tu la reprenais sans cette
-  conversation : ajoute la décision, la cause trouvée ou la question en suspens qui
-  manque, retire ce qui n'a plus cours, et vérifie que les sous-tâches non cochées disent
-  ce qui reste.
+  relis sa description comme si tu la reprenais sans cette conversation : ajoute le
+  point qui manque (une décision, une cause trouvée, une question en suspens) et retire
+  ce qui n'a plus cours.
 - N'archive jamais une tâche (`DONE`, `CANCELED`) sans que je le demande : quand tout
   est livré, dis-le-moi et propose de la conclure et de supprimer son worktree.
 - Une tâche est livrée quand le résultat visé par son titre est atteint, pas quand ma part
@@ -192,17 +195,36 @@ travail :
 
 - Titre : le résultat visé en quelques mots, à l'infinitif, sans la clé du ticket (son
   lien la porte).
-- Description : une à trois phrases sur ce que la tâche doit accomplir. Puis, au besoin,
-  cinq points au plus, d'une ligne chacun, sur ce qui change la façon de la mener (une
-  décision, une contrainte, une cause trouvée, une question en suspens). Ni preuve, ni
-  détail d'implémentation (fichiers, fonctions), ni compte rendu de session, ni ce que les
-  sous-tâches disent déjà, et un point qui n'a plus cours est retiré. Ni le ticket, ni le
-  plan, ni l'avancement : ses liens, ses sous-tâches et son journal les portent.
-- Sous-tâches : les actions qui mènent à la livraison et dont on sait déjà qu'elles
-  auront lieu, courtes et à l'infinitif ("Valider la maquette avec le PO", "Ouvrir la
-  PR"), jamais une checklist d'implémentation (fichiers, composants, tests). Pas de
-  sous-tâche pour un événement incertain (retours de review ou de QA, correctifs) :
-  ajoute-la quand il survient.
+- Description : ce qui me fait comprendre la tâche d'un coup d'œil et ce qu'une nouvelle
+  session ne retrouverait pas seule. Je la modifie aussi à la main.
+  - Un résumé sans titre, en une ou deux phrases : le résultat visé et pourquoi (pour une
+    review, ce que fait la PR et qui la demande).
+  - Puis, au besoin, un titre `### Contexte` et cinq points au plus, d'une ligne chacun,
+    qui commencent chacun par une étiquette en gras, dans cet ordre : `**Cause :**` (ce
+    qui provoque un bug, et où), `**Décision :**` (un choix arrêté et sa raison),
+    `**Contrainte :**` (une limite extérieure), `**Risque :**` (ce qui peut casser),
+    `**Écarté :**` (une piste rejetée et pourquoi), `**Question :**` (une décision à
+    prendre, et qui la tranche si ce n'est pas moi), `**Attente :**` (ce qui débloque une
+    tâche en `WAITING`, quand son statut et ses liens ne le disent pas).
+  - Une étiquette par point, au singulier, pour que chaque point s'ajoute ou se retire
+    seul. Sans point, pas de titre.
+  - Rien de ce qui se retrouve en une minute ailleurs : ni l'avancement (le statut et le
+    journal le portent), ni le ticket ou la PR (ses liens), ni l'état de git (branche,
+    commits, worktree `hopla-<id>`), ni preuve, ni récit de session, ni date, ni
+    prochaine action.
+  - Un nom de fichier ou de fonction seulement s'il situe une cause ou une décision, ou
+    évite une longue recherche, jamais pour décrire l'implémentation.
+  - Une voix neutre, sans « je » ni « tu ».
+  - Une question tranchée devient une décision ou disparaît, et un point qui n'a plus
+    cours est retiré.
+
+  ```markdown
+  Afficher pendant le chargement de la page suivante de regarder-tv-direct un nombre de skeletons cohérent avec les programmes attendus.
+
+  ### Contexte
+  - **Cause :** dans `ProgramsPager`, le `setState` qui suit l'`await` sort de la transition.
+  - **Contrainte :** les skeletons n'ont aucun fond, le problème ne se voit pas à l'œil.
+  ```
 
 ### Projets
 
