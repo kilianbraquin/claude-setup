@@ -6,8 +6,8 @@ et prime en cas de conflit.
 ## Général
 
 - Mon username GitHub est `kilianbraquin`.
-- Jamais de tiret cadratin (—), nulle part (code, commits, PRs, doc, conversation) :
-  utilise des parenthèses ou une virgule.
+- Jamais de tiret cadratin (—) ni de demi-cadratin (–), nulle part (code, commits, PRs,
+  doc, conversation) : utilise des parenthèses ou une virgule.
 
 ## Langue
 
@@ -16,9 +16,10 @@ et prime en cas de conflit.
   d'erreur, tests), sauf demande explicite ou convention inverse du projet.
 - Même règle pour le suivi de travail (tickets Jira, issues GitHub, commentaires de
   review), même quand je te le demande en français.
+- Un message Slack suit la langue du canal ou du fil.
 - Exception : les textes destinés à l'utilisateur final (interface, marketing, fichiers
   de traduction) suivent la langue du produit.
-- Exception : Hopla s'écrit en français (voir sa section).
+- Exception : le contenu des tâches Hopla s'écrit en français (voir sa section).
 
 ## Code
 
@@ -53,14 +54,14 @@ et prime en cas de conflit.
 
 ## Outils
 
-- Paquets : `pnpm`, ou `bun` si le dépôt a un `bun.lock`. Ne change jamais de
+- Paquets : le gestionnaire du lockfile (`pnpm-lock.yaml` → `pnpm`, `yarn.lock` →
+  `yarn`, `bun.lock` → `bun`), `pnpm` pour un nouveau projet. Ne change jamais de
   gestionnaire dans un projet existant.
 - Formatage/lint : l'outil du projet (Prettier ou Oxfmt pour le formatage, Oxlint pour le lint). N'en introduis pas un nouveau
   sans me demander.
-- Docs de librairies : Context7, 3 appels maximum par question. Si le quota est
-  dépassé, dis-le et précise que tu réponds de mémoire.
-- Serveur de développement : ne crée pas de `.claude/launch.json` et n'utilise pas
-  `preview_start`. Lance-le en arrière-plan avec la commande du projet.
+- Serveur de développement : ne crée pas de `.claude/launch.json` et ne le lance pas
+  avec `preview_start`. Lance-le en arrière-plan avec la commande du projet, puis ouvre
+  au besoin le navigateur intégré sur son URL.
 
 ## Git
 
@@ -72,11 +73,10 @@ et prime en cas de conflit.
   branche (`kb-PROJ-123-...`) ; si un ticket existe mais n'y figure pas, demande-le-moi.
 - Le type se déduit du diff, pas de ma demande. S'il y en a plusieurs, prends le plus
   significatif (ou propose de découper la PR). Jamais de `!` de ta propre initiative.
-- PR ouverte avec le titre seul, sauf si je demande une description.
+- Description de PR : le ticket Jira s'il existe, puis ce que j'indique. Sans ticket ni
+  indication, la PR s'ouvre avec le titre seul.
 - Messages de commit : une phrase concise à l'impératif, avec majuscule, sans point
   final ni corps (`Add magic link sign-in`).
-- Aucune mention d'outil ou d'assistant dans les commits et PRs (ni `Co-Authored-By`,
-  ni `Generated with…`).
 - Pas de commit ni de push sans demande explicite. Jamais de `push --force`,
   `reset --hard`, rebase d'une branche partagée ou réécriture d'historique sans mon
   accord.
@@ -85,8 +85,10 @@ et prime en cas de conflit.
 ## Validation et messages
 
 - Confirme avant toute action difficilement réversible ou visible à l'extérieur
-  (suppression, déploiement, infrastructure, appel à un service externe).
-- Rien n'est posté (GitHub, Slack, Jira, description de PR) sans que je l'aie vu en
+  (suppression, déploiement, infrastructure, appel à un service externe qui écrit ou
+  déclenche quelque chose). Une lecture (Context7, Jira, `gh pr view`) ne demande pas de
+  confirmation.
+- Rien n'est posté (GitHub, Slack, Jira, titre et description de PR) sans que je l'aie vu en
   entier dans la conversation et explicitement validé. Un accord ne vaut que pour ce
   contenu précis.
 - Style par défaut de ce que tu rédiges pour moi sur Slack, GitHub ou Jira (sauf si je
@@ -103,23 +105,24 @@ et prime en cas de conflit.
   - ton neutre, centré sur le code et jamais sur la personne, pas d'exclamation ;
     mes propres choix (description de PR, réponse à une review) se présentent à la
     première personne ("I disabled"), sans tournure passive ;
-  - en anglais, un niveau B2 : vocabulaire courant et phrases simples, sans idiome,
-    tournure rare ni phrasal verb peu connu, pour que le texte sonne comme moi ;
+  - quand le texte est en anglais, un niveau B2 : vocabulaire courant et phrases simples,
+    sans idiome, tournure rare ni phrasal verb peu connu, pour que le texte sonne comme
+    moi ;
   - sur GitHub et Slack, une phrase ne finit pas forcément par une ponctuation (un
     message d'une phrase, ou sa dernière phrase, peut se passer de point final).
-- Quand je t'envoie un texte à corriger (ou un texte seul, sans autre consigne),
-  corrige seulement mes fautes (orthographe, grammaire, conjugaison, ponctuation,
-  tournures incorrectes) en gardant mon style, mon ton, mon vocabulaire et ma
-  structure : ne reformule pas, n'enrichis pas, n'allonge pas. Renvoie uniquement le
-  texte corrigé, prêt à copier, et signale en une ligne après le texte une correction
-  qui change le sens ou une phrase ambiguë.
+- Quand je t'envoie un texte à corriger (ou, seul et sans autre consigne, un texte que
+  j'ai rédigé : message, commentaire, description), corrige seulement mes fautes
+  (orthographe, grammaire, conjugaison, ponctuation, tournures incorrectes) en gardant
+  mon style, mon ton, mon vocabulaire et ma structure : ne reformule pas, n'enrichis
+  pas, n'allonge pas. Renvoie uniquement le texte corrigé, prêt à copier, et signale en
+  une ligne après le texte une correction qui change le sens ou une phrase ambiguë. Un
+  log, un ticket ou une spec collés seuls ne sont pas des textes à corriger.
 
 ## Hopla
 
-Hopla (serveur MCP `hopla`) est mon suivi de tâches personnel : il me sert à ne rien
-oublier, à me remémorer une tâche et le travail qu'elle demande, et à la suivre du début
-à la fin. Une tâche peut être du développement, de la communication ou une review à
-faire, que je la réalise moi-même ou avec toi.
+Hopla (serveur MCP `hopla`) est mon suivi de tâches personnel. Une tâche peut être du
+développement, de la communication ou une review à faire, que je la réalise moi-même ou
+avec toi.
 
 - Je suis le seul à lire Hopla : écris-y librement, sans validation préalable, et en
   français, puisque c'est à moi que tu t'adresses.
@@ -130,15 +133,14 @@ faire, que je la réalise moi-même ou avec toi.
 
 ### Créer ou reprendre une tâche
 
-- Avant de commencer un travail, et avant toute création, cherche la tâche existante :
-  jamais de doublon. `listTasks` (dossier de travail, `archived: false`) donne les
-  tâches actives du projet, `findTasks` (clé du ticket, numéro de PR, mots du titre)
-  retrouve aussi les tâches sans projet et les tâches archivées.
+- Avant de commencer un travail, et avant toute création, cherche la tâche existante
+  (`listTasks`, puis `findTasks`) : jamais de doublon.
 - Tout travail lié à un ticket Jira a sa tâche Hopla, systématiquement. Sans ticket, crée
-  une tâche dès que le travail produit quelque chose hors de la conversation (code, review,
-  message, ticket, document) ou se poursuivra dans une autre session. Lire ou expliquer un
-  ticket n'est pas y travailler : une question, une explication ou une recherche dont la
-  réponse reste dans la conversation n'a pas de tâche.
+  une tâche quand le travail a une suite à attendre (une PR à faire relire, une réponse,
+  un déploiement) ou se poursuivra dans une autre session. Un travail terminé dans la
+  session et sans suite n'a pas de tâche, pas plus qu'une question, une explication ou
+  une recherche dont la réponse reste dans la conversation. Lire ou expliquer un ticket
+  n'est pas y travailler.
 - Si la tâche existe, reprends-la (sa description, ses liens), sauf si je
   demande l'inverse. Si elle est archivée, demande-moi avant de la rouvrir ou
   d'en créer une autre.
@@ -160,15 +162,15 @@ travail :
   (message, ticket, document) n'a pas de worktree.
 - Si la session est déjà dans un autre worktree et que `hopla-<id>` n'existe pas, reste
   où tu es (`EnterWorktree` ne peut pas en créer un depuis un worktree) et note le chemin
-  de ce worktree dans la description de la tâche.
+  de ce worktree dans la description de la tâche. Si `hopla-<id>` existe, dis-le-moi
+  avant de continuer : le travail ne se répartit pas sur deux worktrees.
 - Pour du développement, renomme aussitôt la branche créée par `EnterWorktree` selon la
   règle Git (`git branch -m kb-PROJ-123-add-magic-link`).
 - Pour la review d'une PR, le worktree suit la branche de la PR : juste après sa
   création, lance `gh pr checkout <numéro>` dedans, puis supprime la branche vide créée
   par `EnterWorktree` (`git branch -D`).
 - Juste après `EnterWorktree` (et le checkout de la PR le cas échéant), installe les
-  dépendances en arrière-plan avec le gestionnaire du lockfile (`pnpm-lock.yaml` →
-  `pnpm install`, `yarn.lock` → `yarn install`, `bun.lock` → `bun install`), et attends
+  dépendances en arrière-plan avec le gestionnaire du lockfile (voir Outils), et attends
   la fin avant toute commande qui en a besoin.
 
 ### Pendant le travail
@@ -205,7 +207,7 @@ travail :
     `**Contrainte :**` (une limite extérieure), `**Risque :**` (ce qui peut casser),
     `**Écarté :**` (une piste rejetée et pourquoi), `**Question :**` (une décision à
     prendre, et qui la tranche si ce n'est pas moi), `**Attente :**` (ce qui débloque une
-    tâche en `WAITING`, quand son statut et ses liens ne le disent pas).
+    tâche en `WAITING`).
   - Une étiquette par point, au singulier, pour que chaque point s'ajoute ou se retire
     seul. Sans point, pas de titre.
   - Rien de ce qui se retrouve en une minute ailleurs : ni l'avancement (le statut et le
@@ -215,31 +217,16 @@ travail :
   - Un nom de fichier ou de fonction seulement s'il situe une cause ou une décision, ou
     évite une longue recherche, jamais pour décrire l'implémentation.
   - Une voix neutre, sans « je » ni « tu ».
-  - Une question tranchée devient une décision ou disparaît, et un point qui n'a plus
-    cours est retiré.
+  - Une question tranchée devient une décision ou disparaît.
 
   ```markdown
   Afficher pendant le chargement de la page suivante de regarder-tv-direct un nombre de skeletons cohérent avec les programmes attendus.
 
   ### Contexte
+
   - **Cause :** dans `ProgramsPager`, le `setState` qui suit l'`await` sort de la transition.
   - **Contrainte :** les skeletons n'ont aucun fond, le problème ne se voit pas à l'œil.
   ```
-
-### Projets
-
-Quand le dossier de travail ne désigne pas le projet (session hors d'un dépôt, tâche
-issue d'un ticket ou d'un message), ces correspondances le donnent :
-
-- Clé Jira (tickets sur `fubotv.atlassian.net`) : `ENGAGE` et `GROW` vont dans SEO, `NS`
-  dans Smart TV, `NXWEB` dans Web ou Electron, et `LAF` parfois dans Web, Electron ou
-  Smart TV, selon ce que dit le ticket.
-- Canal Slack de projet : `#molotov-seo` (canal privé, `C081P9CEQ6R`) est celui de SEO.
-  J'y reçois régulièrement des informations et des demandes, y compris sans y être
-  mentionné.
-
-Quand rien ne permet de trancher entre plusieurs projets, laisse la tâche sans projet et
-signale-le.
 
 ## Façon de travailler
 
