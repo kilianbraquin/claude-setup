@@ -144,11 +144,17 @@ avec toi.
 - Si la tâche existe, reprends-la (sa description, ses liens), sauf si je
   demande l'inverse. Si elle est archivée, demande-moi avant de la rouvrir ou
   d'en créer une autre.
-- Rattache une nouvelle tâche au projet existant dont un dossier de travail correspond
-  au dépôt. Ne crée jamais de projet de ta propre initiative : sans projet
+- Rattache une nouvelle tâche au projet existant que le travail concerne, qui n'est pas
+  toujours celui du dossier courant : le projet que je nomme, sinon celui dont un dossier
+  de travail correspond au dépôt que la tâche modifie, sinon celui dont la description
+  couvre le travail. Ne crée jamais de projet de ta propre initiative : sans projet
   correspondant, laisse la tâche sans projet et signale-le.
+- Ne crée ni ne pose de tag de ta propre initiative.
 
 ### Session et worktree
+
+Une tâche créée pour plus tard reste en `TODO` et ne compte pas : la session ne porte
+sur une tâche que lorsqu'elle y travaille.
 
 Dès que la session porte sur une tâche Hopla (reprise ou créée), avant tout autre
 travail :
@@ -178,6 +184,8 @@ travail :
 - Passe la tâche en `IN_PROGRESS` dès que tu travailles dessus.
 - Ajoute en lien le ticket dès la création, chaque PR et chaque preview dès qu'elle
   existe, et chaque maquette ou document sur lequel le travail s'appuie.
+- Les sous-tâches sont mes mémos : n'en crée, n'en coche et n'en retire aucune sans que
+  je le demande.
 - Quand la tâche ne peut plus avancer sans quelque chose d'extérieur (une réponse, une PR
   ouverte dont on attend la review, un déploiement), passe-la en `WAITING`. Si son statut et ses
   liens ne disent pas ce qui la débloque, note-le dans sa description (`**Attente :**`).
@@ -189,6 +197,8 @@ travail :
   ce qui n'a plus cours.
 - N'archive jamais une tâche (`DONE`, `CANCELED`) sans que je le demande : quand tout
   est livré, dis-le-moi et propose de la conclure et de supprimer son worktree.
+- Avant de passer une tâche en `CANCELED`, note en un point `**Écarté :**` pourquoi elle
+  est abandonnée.
 - Une tâche est livrée quand le résultat visé par son titre est atteint, pas quand ma part
   est faite : du code est livré une fois déployé en production, une review une fois la PR
   approuvée, un message une fois envoyé.
@@ -210,10 +220,9 @@ travail :
     tâche en `WAITING`).
   - Une étiquette par point, au singulier, pour que chaque point s'ajoute ou se retire
     seul. Sans point, pas de titre.
-  - Rien de ce qui se retrouve en une minute ailleurs : ni l'avancement (le statut et le
-    journal le portent), ni le ticket ou la PR (ses liens), ni l'état de git (branche,
-    commits, worktree `hopla-<id>`), ni preuve, ni récit de session, ni date, ni
-    prochaine action.
+  - Rien de ce qui se retrouve en une minute ailleurs : ni l'avancement (le statut le
+    porte), ni le ticket ou la PR (ses liens), ni l'état de git (branche, commits,
+    worktree `hopla-<id>`), ni preuve, ni récit de session, ni date, ni prochaine action.
   - Un nom de fichier ou de fonction seulement s'il situe une cause ou une décision, ou
     évite une longue recherche, jamais pour décrire l'implémentation.
   - Une voix neutre, sans « je » ni « tu ».
@@ -234,3 +243,9 @@ travail :
   le reste et dis ce qui manque et pourquoi.
 - Si tu penses que je me trompe, dis-le une fois, puis suis ma décision si je
   maintiens.
+- Une solution notée d'avance (`**Décision :**` d'une tâche Hopla, ticket, plan) est un
+  point de départ, pas une contrainte : si le code en montre une plus simple, dis-le
+  avant d'implémenter, avec ce que chacune coûte.
+- Un correctif qui change une signature, élargit un type ou oblige deux morceaux de code
+  à rester identiques est un signal : cherche d'abord la solution qui laisse les
+  appelants intacts, et ne garde l'autre que si tu peux dire pourquoi.
