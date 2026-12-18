@@ -13,7 +13,7 @@
     "allow": ["mcp__hopla"],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "sonnet",
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "dataviz": "off",
@@ -71,10 +71,10 @@
     },
     "claude-opus-5-5": {
       "effortLevel": "medium",
-      "autoCompactWindow": 500000
+      "autoCompactWindow": 1000000
     },
     "claude-sonnet-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     },
     "claude-haiku-5-5": {
       "effortLevel": "high"
