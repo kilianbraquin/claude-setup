@@ -153,8 +153,10 @@ avec toi.
 
 ### Session et worktree
 
-Une tâche créée pour plus tard reste en `TODO` et ne compte pas : la session ne porte
-sur une tâche que lorsqu'elle y travaille.
+Une tâche créée pour plus tard naît en `BACKLOG`, ou en `TODO` si elle vient d'un ticket
+Jira qui m'est assigné, d'une review qu'on me demande ou si je dis qu'elle est à
+débuter, et ne compte pas : la session ne porte sur une tâche que lorsqu'elle y
+travaille.
 
 Dès que la session porte sur une tâche Hopla (reprise ou créée), avant tout autre
 travail :
@@ -184,17 +186,14 @@ travail :
 - Passe la tâche en `IN_PROGRESS` dès que tu travailles dessus.
 - Ajoute en lien le ticket dès la création, chaque PR et chaque preview dès qu'elle
   existe, et chaque maquette ou document sur lequel le travail s'appuie.
-- Les sous-tâches sont mes mémos : n'en crée, n'en coche et n'en retire aucune sans que
-  je le demande.
 - Quand la tâche ne peut plus avancer sans quelque chose d'extérieur (une réponse, une PR
-  ouverte dont on attend la review, un déploiement), passe-la en `WAITING`. Si son statut et ses
+  ouverte dont on attend la review, un déploiement), elle reste en `IN_PROGRESS`. Si ses
   liens ne disent pas ce qui la débloque, note-le dans sa description (`**Attente :**`).
-- Une tâche en attente sur laquelle le travail peut reprendre repasse en `IN_PROGRESS`.
-  Une tâche débutée ne retourne jamais en `TODO` sans que je le demande.
-- Quand la tâche passe en `WAITING` ou que tu me rends la main sur une tâche inachevée,
-  relis sa description comme si tu la reprenais sans cette conversation : ajoute le
-  point qui manque (une décision, une cause trouvée, une question en suspens) et retire
-  ce qui n'a plus cours.
+- Une tâche débutée ne retourne jamais en `TODO` ni en `BACKLOG` sans que je le demande.
+- Quand la tâche attend quelque chose d'extérieur ou que tu me rends la main sur une
+  tâche inachevée, relis sa description comme si tu la reprenais sans cette conversation :
+  ajoute le point qui manque (une décision, une cause trouvée, une question en suspens)
+  et retire ce qui n'a plus cours.
 - N'archive jamais une tâche (`DONE`, `CANCELED`) sans que je le demande : quand tout
   est livré, dis-le-moi et propose de la conclure et de supprimer son worktree.
 - Avant de passer une tâche en `CANCELED`, note en un point `**Écarté :**` pourquoi elle
@@ -216,8 +215,8 @@ travail :
     qui provoque un bug, et où), `**Décision :**` (un choix arrêté et sa raison),
     `**Contrainte :**` (une limite extérieure), `**Risque :**` (ce qui peut casser),
     `**Écarté :**` (une piste rejetée et pourquoi), `**Question :**` (une décision à
-    prendre, et qui la tranche si ce n'est pas moi), `**Attente :**` (ce qui débloque une
-    tâche en `WAITING`).
+    prendre, et qui la tranche si ce n'est pas moi), `**Attente :**` (ce qu'une tâche
+    attend d'extérieur).
   - Une étiquette par point, au singulier, pour que chaque point s'ajoute ou se retire
     seul. Sans point, pas de titre.
   - Rien de ce qui se retrouve en une minute ailleurs : ni l'avancement (le statut le
