@@ -89,7 +89,8 @@ travail :
   session ne retrouverait pas seule. Je la modifie aussi à la main.
   - Un résumé sans titre, en une ou deux phrases : le résultat visé et pourquoi (pour une
     review, ce que fait la PR et qui la demande).
-  - Puis, au besoin, un titre `### Contexte` et cinq points au plus, d'une ligne chacun,
+  - Puis, au besoin, un titre `### Contexte` et les points utiles à une nouvelle session,
+    d'une ligne chacun,
     qui commencent chacun par une étiquette en gras, dans cet ordre : `**Cause :**` (ce
     qui provoque un bug, et où), `**Décision :**` (un choix arrêté et sa raison),
     `**Contrainte :**` (une limite extérieure), `**Risque :**` (ce qui peut casser),
