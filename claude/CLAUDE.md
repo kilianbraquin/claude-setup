@@ -66,6 +66,12 @@ et prime en cas de conflit.
 
 - Toute branche que tu crées est préfixée par `kb-` (`kb-PROJ-123-add-magic-link`,
   ou `kb-fix-login-redirect` sans ticket).
+- Juste après `EnterWorktree` : pour du développement, renomme la branche qu'il a créée
+  selon la règle ci-dessus (`git branch -m kb-PROJ-123-add-magic-link`) ; pour relire une
+  PR, lance `gh pr checkout <numéro>` dedans, puis supprime la branche vide qu'il a créée
+  (`git branch -D`). Installe ensuite les dépendances en arrière-plan avec le
+  gestionnaire du lockfile (voir Outils), et attends la fin avant toute commande qui en
+  a besoin.
 - Titres de PR en Conventional Commits, description à l'impératif, en minuscules, sans
   point final, avec l'identifiant du ticket Jira comme seul scope possible :
   `feat(PROJ-123): add magic link sign-in` (sans ticket, pas de scope). Déduis-le de la

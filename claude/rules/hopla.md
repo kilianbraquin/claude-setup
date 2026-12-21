@@ -4,8 +4,9 @@ Hopla (serveur MCP `hopla`) est mon suivi de tâches personnel. Une tâche peut 
 développement, de la communication ou une review à faire, que je la réalise moi-même ou
 avec toi.
 
-- Je suis le seul à lire Hopla : écris-y librement, sans validation préalable, et en
-  français (titre et description), même quand le dépôt s'écrit en anglais.
+- Je suis le seul à lire Hopla : écris-y librement, sans validation préalable (sauf pour
+  archiver ou rouvrir une tâche, voir plus bas), et en français (titre et description),
+  même quand le dépôt s'écrit en anglais.
 - Cite toujours une tâche par sa référence (`Hopla#22`).
 - Si le serveur `hopla` est indisponible, dis-le-moi et continue le travail.
 - Seule la session principale suit ces règles : un sous-agent ne cherche, ne crée et ne
@@ -31,13 +32,14 @@ avec toi.
   couvre le travail. Ne crée jamais de projet de ta propre initiative : sans projet
   correspondant, laisse la tâche sans projet et signale-le.
 - Ne crée ni ne pose de tag de ta propre initiative.
+- Une tâche créée pour plus tard naît en `BACKLOG`, ou en `TODO` si elle vient d'un
+  ticket Jira qui m'est assigné, d'une review qu'on me demande ou si je dis qu'elle est à
+  débuter. Ne passe jamais toi-même une tâche de `BACKLOG` à `TODO`.
 
 ## Session et worktree
 
-Une tâche créée pour plus tard naît en `BACKLOG`, ou en `TODO` si elle vient d'un ticket
-Jira qui m'est assigné, d'une review qu'on me demande ou si je dis qu'elle est à
-débuter. Ne passe jamais toi-même une tâche de `BACKLOG` à `TODO`. Une tâche créée pour
-plus tard ne compte pas : la session ne porte sur une tâche que lorsqu'elle y travaille.
+Créer une tâche pour plus tard ne fait pas porter la session sur elle (ni renommage, ni
+worktree) : la session ne porte sur une tâche que lorsqu'elle y travaille.
 
 Dès que la session porte sur une tâche Hopla (reprise ou créée), avant tout autre
 travail :
@@ -53,29 +55,20 @@ travail :
   où tu es (`EnterWorktree` ne peut pas en créer un depuis un worktree) et note le chemin
   de ce worktree dans la description de la tâche. Si `hopla-<id>` existe, dis-le-moi
   avant de continuer : le travail ne se répartit pas sur deux worktrees.
-- Pour du développement, renomme aussitôt la branche créée par `EnterWorktree` selon la
-  règle Git de mes instructions globales (`git branch -m kb-PROJ-123-add-magic-link`).
-- Pour la review d'une PR, le worktree suit la branche de la PR : juste après sa
-  création, lance `gh pr checkout <numéro>` dedans, puis supprime la branche vide créée
-  par `EnterWorktree` (`git branch -D`).
-- Juste après `EnterWorktree` (et le checkout de la PR le cas échéant), installe les
-  dépendances en arrière-plan avec le gestionnaire du lockfile, et attends la fin avant
-  toute commande qui en a besoin.
 
 ## Pendant le travail
 
 - Passe la tâche en `IN_PROGRESS` dès que tu travailles dessus.
 - Ajoute en lien le ticket dès la création, chaque PR et chaque preview dès qu'elle
   existe, et chaque maquette ou document sur lequel le travail s'appuie.
-- Quand la tâche ne peut plus avancer sans quelque chose d'extérieur (une réponse, une PR
-  ouverte dont on attend la review, un déploiement), elle reste en `IN_PROGRESS`. Si ses
-  liens ne disent pas ce qui la débloque, note-le dans sa description (`**Attente :**`).
 - Une tâche débutée ne retourne jamais en `TODO` ni en `BACKLOG` sans que je le demande :
   son statut dirait que le travail n'a pas commencé.
-- Quand la tâche attend quelque chose d'extérieur ou que tu me rends la main sur une
-  tâche inachevée, relis sa description comme si tu la reprenais sans cette conversation :
-  ajoute le point qui manque (une décision, une cause trouvée, une question en suspens)
-  et retire ce qui n'a plus cours.
+- Quand la tâche ne peut plus avancer sans quelque chose d'extérieur (une réponse, une PR
+  ouverte dont on attend la review, un déploiement), elle reste en `IN_PROGRESS`, et si
+  ses liens ne disent pas ce qui la débloque, note-le (`**Attente :**`). Dans ce cas, ou
+  quand tu me rends la main sur une tâche inachevée, relis sa description comme si tu la
+  reprenais sans cette conversation : ajoute le point qui manque (une décision, une cause
+  trouvée, une question en suspens) et retire ce qui n'a plus cours.
 - N'archive jamais une tâche (`DONE`, `CANCELED`) sans que je le demande : quand tout
   est livré, dis-le-moi et propose de la conclure et de supprimer son worktree.
 - Avant de passer une tâche en `CANCELED`, note en un point `**Écarté :**` pourquoi elle
