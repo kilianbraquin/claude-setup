@@ -59,8 +59,12 @@ travail :
 ## Pendant le travail
 
 - Passe la tâche en `IN_PROGRESS` dès que tu travailles dessus.
-- Ajoute en lien le ticket dès la création, chaque PR et chaque preview dès qu'elle
-  existe, et chaque maquette ou document sur lequel le travail s'appuie.
+- Les liens d'une tâche servent à suivre son avancement : ajoute le ticket de la tâche
+  dès la création, chaque PR et chaque preview dès qu'elle existe, ce que la tâche produit
+  (le ticket qu'elle crée, le document qu'elle rédige) et la maquette ou la spec à suivre
+  pour la réaliser. Une page qui n'apporte que du contexte (l'épic, un ticket voisin, une
+  PR dont le travail dépend) n'est pas un lien : cite-la dans le point de la description
+  qui en a besoin.
 - Une tâche débutée ne retourne jamais en `TODO` ni en `BACKLOG` sans que je le demande :
   son statut dirait que le travail n'a pas commencé.
 - Quand la tâche ne peut plus avancer sans quelque chose d'extérieur (une réponse, une PR
