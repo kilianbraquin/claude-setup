@@ -25,8 +25,9 @@ Fais tout ce qui suit avant de t'arrêter.
    - vérifie chaque constat, en suivant le code jusqu'au cas qui casse ou en lançant les tests existants, et retire ceux qui ne tiennent pas ;
    - classe-le : une régression si ça marchait avant et que le ticket ne demande pas ce changement, un autre problème sinon ;
    - donne-lui son niveau avec l'échelle de [importance.md](importance.md), régression ou non ;
+   - un écart à une règle écrite du dépôt (`CLAUDE.md`, `REVIEW.md`, guide de contribution) ne passe pas par l'échelle, qui l'écarterait faute de situation qui le déclenche : classe-le « à discuter », en citant la règle et son fichier ;
    - si la PR touche à des données déjà enregistrées ou à un contrat utilisé hors du dépôt (API, événement, paquet publié), vérifie toi-même que l'existant marche encore : `code-review` ne le cherche pas ;
-   - un détail de style ou de nommage ne remonte pas.
+   - un détail de style ou de nommage ne remonte pas, sauf s'il enfreint une telle règle.
 3. **Avec plusieurs PRs :** vérifie qu'elles s'accordent (une route et son appelant, un type partagé).
 
 ### Branche de review

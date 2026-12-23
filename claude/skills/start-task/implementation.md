@@ -26,7 +26,7 @@ Quatre phases après le cadrage : design (optionnel), plan, exécution, clôture
 - Dans un scope, découpe en sous-étapes là où la suite s'appuie sur ce qui précède (les types, le mapping et le state avant l'UI). Sans cette raison, le scope reste une seule étape.
 - Chaque étape donne son titre, ce qu'elle change et le contrat qu'elle fixe pour la suivante (colonnes, forme d'une route, types exportés), assez précisément pour que je vérifie à sa review que le code s'y conforme.
 - Marque les arrêts : un à la fin de chaque scope, et sur une sous-étape seulement quand une erreur y coûterait cher plus tard. J'en ajoute ou j'en retire en validant le plan.
-- Marque d'une review (`code-review`) une étape risquée et isolée (migration de données, changement de schéma) : une fois l'étape validée et committée, sa review se lance dans une nouvelle session comme celle de la clôture, avec la variante « Review d'une étape » de [review-session.md](review-session.md), et l'étape suivante attend ses corrections. Le reste du diff attend la clôture.
+- Marque d'une review (`code-review`) une étape risquée et isolée (migration de données, changement de schéma) : une fois l'étape validée et committée, sa review se confie à un sous-agent neuf comme celle de la clôture, avec la variante « Review d'une étape » de [review-agent.md](review-agent.md), et l'étape suivante attend ses corrections. Le reste du diff attend la clôture.
 - Une tâche d'une seule étape garde un plan de quelques lignes, sans arrêt intermédiaire.
 - Le plan reste dans la conversation : ne l'écris ni dans un fichier ni dans la tâche Hopla.
 - ⏸ jusqu'à ma validation du plan. Elle vaut demande explicite de committer chacune de ses étapes, pas de pousser ni d'ouvrir une PR.
@@ -66,17 +66,15 @@ Dans cet ordre :
 1. Récupère la branche que la PR ciblera (`main` le plus souvent, avec `git fetch origin main`) et, si elle a avancé, fusionne-la dans celle de la tâche, sans rebase : la review et les checks portent alors sur ce qui sera mergé. ⏸ si un conflit oblige à choisir entre deux comportements.
 2. Lance tous les checks du projet.
 3. Lance le skill `simplify` sur le diff complet de la branche et committe ses corrections.
-4. Fais relire la branche par une session neuve (`start_session`, `context: "fresh"`), avec la consigne de [review-session.md](review-session.md). Dis-le en une ligne, avec le lien de la session si elle a démarré, puis termine ton tour : ses constats te réveillent.
-   - Si le tour répond à un de mes messages, démarre-la toi-même (`initiation: "user_asked"` : cette consigne est ma demande).
-   - Sinon (le plus souvent, car les sous-agents de `simplify` te réveillent), propose-la directement en carte (`initiation: "own_initiative"`) : l'app refuse un démarrage direct sur un tour automatique. La carte suffit, sans commande ni question en plus.
+4. Fais relire la branche par un sous-agent neuf, avec la consigne de [review-agent.md](review-agent.md). Dis-le en une ligne, puis termine ton tour : ses constats te réveillent.
    - Tu peux lancer `code-review` ici, mais cela ne remplace pas cette review : la session qui a écrit le code le relit avec ses propres présupposés, et la clôture demande un regard neuf.
-   - Tout doit être committé avant, car une autre session ne lit que les commits de la branche.
-   - Si ni le démarrage ni la carte ne passent, ou si la session finit sans envoyer de constats, ⏸ et donne-moi la commande à lancer dans une nouvelle session, seule dans un bloc de code et avec le nom réel de la branche (`/code-review high kb-add-archive-tag-filter --include-nits`).
-5. Traite les constats sans attendre mon accord, qu'ils viennent de la session de review ou que je te les colle : vérifie chacun dans le code, donne-lui son niveau avec l'échelle de [importance.md](importance.md), puis corrige les points importants dans un commit à part. Une convention du projet non respectée ou un nom à changer se corrige aussi, sans passer par l'échelle, tant que la correction n'ajoute pas de complexité. Ne corrige pas un point à discuter : il attend ma décision au bilan. ⏸ avant une correction qui change un comportement que j'ai validé.
+   - Tout doit être committé avant, car la review porte sur les commits de la branche.
+   - Si le sous-agent échoue ou finit sans rendre la review, ⏸ et donne-moi la commande à lancer dans une nouvelle session, seule dans un bloc de code et avec le nom réel de la branche (`/code-review high kb-add-archive-tag-filter --include-nits`).
+5. Traite les constats sans attendre mon accord, qu'ils viennent du sous-agent ou que je te les colle : vérifie chacun dans le code, donne-lui son niveau avec l'échelle de [importance.md](importance.md), puis corrige les points importants dans un commit à part. Une convention du projet non respectée ou un nom à changer se corrige aussi, sans passer par l'échelle, tant que la correction n'ajoute pas de complexité. Ne corrige pas un point à discuter : il attend ma décision au bilan. ⏸ avant une correction qui change un comportement que j'ai validé.
 6. Relance tous les checks si un commit a suivi ceux du point 2.
 7. ⏸ avec le bilan, et propose d'ouvrir la PR :
    - ce qui est livré, et le résultat des derniers checks ;
    - ce qui a changé dans le code depuis ma dernière validation (corrections de `simplify` et de la review, fusion de la branche cible), avec le hash de chaque commit et ce qu'il change en une ligne ;
    - les points à discuter de la review, chacun avec la situation qui le déclenche et ce que coûterait sa correction ;
-   - les remarques de la review que tu écartes, chacune avec la raison, et la proposition d'archiver la session de review ;
+   - les remarques de la review que tu écartes, chacune avec la raison ;
    - les tâches Hopla créées en route, y compris pour un vrai problème de la review qui sort du périmètre.
