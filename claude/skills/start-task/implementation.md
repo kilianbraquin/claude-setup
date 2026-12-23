@@ -72,10 +72,11 @@ Dans cet ordre :
    - Tu peux lancer `code-review` ici, mais cela ne remplace pas cette review : la session qui a écrit le code le relit avec ses propres présupposés, et la clôture demande un regard neuf.
    - Tout doit être committé avant, car une autre session ne lit que les commits de la branche.
    - Si ni le démarrage ni la carte ne passent, ou si la session finit sans envoyer de constats, ⏸ et donne-moi la commande à lancer dans une nouvelle session, seule dans un bloc de code et avec le nom réel de la branche (`/code-review high kb-add-archive-tag-filter --include-nits`).
-5. Traite les constats sans attendre mon accord, qu'ils viennent de la session de review ou que je te les colle : vérifie chacun dans le code, puis corrige les vrais problèmes dans un commit à part. ⏸ avant une correction qui change un comportement que j'ai validé.
+5. Traite les constats sans attendre mon accord, qu'ils viennent de la session de review ou que je te les colle : vérifie chacun dans le code, donne-lui son niveau avec l'échelle de [importance.md](importance.md), puis corrige les points importants dans un commit à part. Une convention du projet non respectée ou un nom à changer se corrige aussi, sans passer par l'échelle, tant que la correction n'ajoute pas de complexité. Ne corrige pas un point à discuter : il attend ma décision au bilan. ⏸ avant une correction qui change un comportement que j'ai validé.
 6. Relance tous les checks si un commit a suivi ceux du point 2.
 7. ⏸ avec le bilan, et propose d'ouvrir la PR :
    - ce qui est livré, et le résultat des derniers checks ;
    - ce qui a changé dans le code depuis ma dernière validation (corrections de `simplify` et de la review, fusion de la branche cible), avec le hash de chaque commit et ce qu'il change en une ligne ;
+   - les points à discuter de la review, chacun avec la situation qui le déclenche et ce que coûterait sa correction ;
    - les remarques de la review que tu écartes, chacune avec la raison, et la proposition d'archiver la session de review ;
    - les tâches Hopla créées en route, y compris pour un vrai problème de la review qui sort du périmètre.

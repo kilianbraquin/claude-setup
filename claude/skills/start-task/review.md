@@ -15,10 +15,16 @@ Fais tout ce qui suit avant de t'arrêter.
 
 ### Ta review
 
-1. **Le ticket :** passe en revue chaque demande : faite, manquante, différente ou impossible à vérifier dans le code, avec l'endroit qui le montre. Signale aussi ce que la PR fait sans que le ticket le demande. Sans ticket, pars de la description de la PR et dis-le.
+1. **Le ticket :** résume d'abord son besoin principal en une phrase, puis trie ses demandes. Un **besoin** est ce qui change pour l'utilisateur ou le produit, un **moyen** est la façon de le faire (ajouter des tests, créer tel composant, modifier tel fichier). Un ticket est souvent rédigé par un agent, donc ses moyens sont des suggestions, pas des exigences.
+   - Seul un besoin peut donner un écart : dis s'il est couvert, en partie, pas du tout ou impossible à vérifier dans le code, avec l'endroit qui le montre. Un besoin couvert autrement que prévu n'est pas un écart.
+   - Avant de signaler un écart, cherche si le développeur l'explique (description et commentaires de la PR, commits, commentaires du ticket). S'il l'explique, le point est écarté, avec son explication. Sinon, présente-le comme une question, « voulu ou oublié ? ».
+   - Les moyens non suivis tiennent ensemble en une seule ligne, parmi les points écartés (« Non suivi : tests unitaires »).
+   - Ce que la PR fait sans que le ticket le demande ne remonte que si ça change un comportement.
+   - Sans ticket, pars de la description de la PR et dis-le.
 2. **Les régressions et les autres problèmes :** lance le skill `code-review` avec les arguments `high <numéro de la PR>`, jamais avec une option qui poste ou corrige (`--comment`, `--post`, `--fix`). Il cherche déjà les comportements supprimés et les appelants cassés, mais il ne confirme pas ses constats et ne dit pas lesquels sont des régressions. Ensuite :
    - vérifie chaque constat, en suivant le code jusqu'au cas qui casse ou en lançant les tests existants, et retire ceux qui ne tiennent pas ;
    - classe-le : une régression si ça marchait avant et que le ticket ne demande pas ce changement, un autre problème sinon ;
+   - donne-lui son niveau avec l'échelle de [importance.md](importance.md), régression ou non ;
    - si la PR touche à des données déjà enregistrées ou à un contrat utilisé hors du dépôt (API, événement, paquet publié), vérifie toi-même que l'existant marche encore : `code-review` ne le cherche pas ;
    - un détail de style ou de nommage ne remonte pas.
 3. **Avec plusieurs PRs :** vérifie qu'elles s'accordent (une route et son appelant, un type partagé).
@@ -46,12 +52,15 @@ git reset --mixed "$(git merge-base origin/<branche cible> HEAD)"
 ⏸ avec, dans cet ordre et pour chaque PR :
 
 1. la description du changement ;
-2. les deux réponses, en une ligne chacune : le ticket est traité, en partie ou pas du tout, et aucune régression trouvée ou leur nombre ;
+2. les deux réponses, en une ligne chacune : le besoin du ticket est couvert, en partie ou pas du tout, et aucune régression trouvée ou leur nombre par niveau ;
 3. les commits de la branche de review dans l'ordre de lecture, chacun avec son hash et ce qu'il faut y regarder, en une ligne. Signale ceux à survoler, et ceux à lire ensemble (« à lire avec le 2 ») quand l'un change ce dont l'autre dépend : une fonction et ses appelants, un type et ceux qui le lisent ;
-4. tes points, numérotés à la suite d'un groupe à l'autre. Un problème n'apparaît que dans un seul groupe :
-   - les écarts au ticket ;
-   - les régressions : le comportement avant et après, le cas qui la déclenche, qui est touché, le fichier et la ligne, et si elle est confirmée ou soupçonnée ;
-   - les autres problèmes, triés par gravité : le fichier et la ligne, le problème, sa conséquence ;
+4. tes points, numérotés à la suite d'un groupe à l'autre. Un problème n'apparaît que dans un seul groupe, et chaque groupe commence par les points importants :
+   - les écarts au ticket, sur ses besoins seulement ;
+   - les régressions : le niveau, le comportement avant et après, la situation qui la déclenche, qui est touché, le fichier et la ligne, et si elle est confirmée ou soupçonnée ;
+   - les autres problèmes : le niveau, le fichier et la ligne, le problème, la situation qui le déclenche, sa conséquence ;
+   - les points écartés, régressions et écarts au ticket compris, en une ligne chacun avec la raison ;
+
+   Pour un point à discuter, ajoute ce que coûterait sa correction ;
 5. ce que tu as vérifié pour les régressions et ce que tu n'as pas pu vérifier, même si tu n'en as trouvé aucune : lire le code ne prouve pas leur absence.
 
 ## 3. Ma lecture
