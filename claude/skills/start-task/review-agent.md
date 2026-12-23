@@ -4,7 +4,7 @@ Consigne à donner au sous-agent neuf qui relit la branche pour `start-task`. Re
 
 - Démarre-le avec l'outil `Agent` et `subagent_type: "general-purpose"`, jamais `"fork"` : un fork hérite de la conversation, donc de tes présupposés.
 - La consigne reste neutre : ni tes choix, ni tes doutes, ni les constats de `simplify`, qui orienteraient la review.
-- N'indique ni `model`, ni `effort`, ni `isolation` : il prend tes réglages et lit le worktree de la tâche.
+- Indique `effort: "high"`, quel que soit l'effort de la session : cette review est le dernier contrôle de ce qu'elle relit. N'indique ni `model`, ni `isolation` : il prend ton modèle et lit le worktree de la tâche.
 - Ne modifie rien dans ce worktree tant qu'il n'a pas rendu ses constats : il lirait un code qui change.
 
 ## Consigne
