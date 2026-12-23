@@ -48,7 +48,9 @@ travail :
   en `Hopla#<id> - <titre court de la tâche>` (`Hopla#22 - Ajouter le lien magique`).
 - Si la tâche demande de modifier un dépôt git ou de relire une PR, travaille dans le
   worktree `hopla-<id>` de ce dépôt, toujours via `EnterWorktree` (jamais
-  `git worktree add`) : `path` vers `.claude/worktrees/hopla-<id>` s'il existe déjà
+  `git worktree add`, ni `cd`, qui déplace le shell sans que l'app le sache ; pour
+  l'inspecter avant d'y entrer, `git -C <chemin>`) : `path` vers
+  `.claude/worktrees/hopla-<id>` s'il existe déjà
   (tâche reprise), `name: "hopla-<id>"` sinon. Une tâche qui ne touche pas au dépôt
   (message, ticket, document) n'a pas de worktree.
 - Si la session est déjà dans un autre worktree et que `hopla-<id>` n'existe pas, reste

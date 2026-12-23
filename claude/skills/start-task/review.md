@@ -1,0 +1,67 @@
+# Review
+
+Tu passes avant moi : tu prépares ma lecture de la PR et tu la relis de ton côté. Je lis ensuite, commit par commit, et je décide seul de ce qui devient un commentaire. Tu ne modifies pas le code de la PR et tu ne pousses rien sur sa branche.
+
+Une tâche porte le plus souvent sur une PR, parfois sur deux ou trois : les points ci-dessous valent alors pour chacune, dans l'ordre de leurs dépendances.
+
+## 1. Préparation
+
+Fais tout ce qui suit avant de t'arrêter.
+
+1. **Analyse :** lis chaque PR (description, diff, commentaires et reviews déjà postés, état de la CI) et chaque ticket lié. Lis aussi le code autour du diff quand il faut le comprendre.
+2. **Description :** décris le changement simplement, selon la règle du résumé d'une description Hopla (une ou deux phrases : ce que fait la PR et pourquoi), et reprends ce texte dans la tâche. Avec plusieurs PRs, donne un seul résumé pour l'ensemble, puis le rôle de chacune en une ligne.
+3. **Branche de review :** crée-la et répartis-y le diff en commits, comme décrit plus bas.
+4. **Ta review :** cherche les problèmes du code et vérifie le respect du ticket.
+   - Lance le skill `code-review` avec le numéro de la PR et `--include-nits`, jamais avec une option qui poste ou corrige (`--comment`, `--post`, `--fix`), puis vérifie chaque constat dans le code.
+   - Passe en revue chaque demande du ticket : faite, manquante, différente ou impossible à vérifier dans le code. Signale aussi ce que la PR fait sans que le ticket le demande.
+   - Avec plusieurs PRs, vérifie qu'elles s'accordent (une route et son appelant, un type partagé).
+
+### Branche de review
+
+- Elle s'appelle `kb-review-<numéro de la PR>`, reste locale et ne se pousse jamais. Chaque PR a la sienne.
+- Pars de la tête de la PR (après `gh pr checkout <numéro>` dans le worktree de la tâche) et ramène la branche au point où la PR quitte sa branche cible, en gardant les fichiers :
+
+```sh
+git fetch origin <branche cible>
+git switch -c kb-review-<numéro>
+git reset --mixed "$(git merge-base origin/<branche cible> HEAD)"
+```
+
+- Fais un commit par intention, pas par fichier ni par commit d'origine : un fichier peut se répartir entre plusieurs commits (`git apply --cached` avec une partie du diff).
+- Range les commits dans l'ordre où ils se comprennent, chacun s'appuyant sur les précédents. Isole ce qui se relit en diagonale (renommage, déplacement, formatage, fichier généré, lockfile).
+- Le message dit l'intention du commit. Committe avec `--no-verify` : un hook qui reformate changerait le code à relire.
+- Vérifie à la fin que `git status` est propre et que `git diff <tête de la PR> kb-review-<numéro>` est vide. Sinon, je relirais autre chose que la PR : corrige avant de continuer.
+- Une PR d'un autre dépôt a son propre worktree `hopla-<id>` dans ce dépôt. Si la session ne peut pas y entrer, ⏸ et dis-le-moi.
+
+## 2. Ce que tu me présentes
+
+⏸ avec, dans cet ordre et pour chaque PR :
+
+1. la description du changement ;
+2. les commits de la branche de review dans l'ordre de lecture, chacun avec son hash et ce qu'il faut y regarder, en une ligne ;
+3. le respect du ticket, en ne détaillant que les écarts ;
+4. tes points, numérotés et triés par gravité : le fichier et la ligne, le problème, sa conséquence. Dis-le s'il n'y en a pas.
+
+## 3. Ma lecture
+
+- **Tes points ne deviennent pas des commentaires.** Seuls comptent ceux dont je te parle, les miens ou un des tiens que je reprends (« garde le 2 »).
+- Quand je remonte un point, vérifie-le dans le code, puis réponds avec le sujet et la solution possible, en quelques lignes, pour que je juge s'il vaut un commentaire. Dis-le s'il ne tient pas. Ne rédige pas encore le commentaire.
+- Une question sur le code n'est pas un point : réponds-y, sans l'ajouter à la liste.
+- Tiens la liste des points que je retiens, et rappelle-la en une ligne quand elle change.
+
+## 4. Commentaires
+
+1. Quand je dis que j'ai fini, ou que je demande les commentaires, rédige-les tous d'un coup, dans le style de mes instructions globales, un par point retenu.
+2. ⏸ avec chaque commentaire en entier, son fichier et sa ligne, et le verdict à envoyer : commentaire simple par défaut, approbation ou demande de changements seulement si je le dis.
+3. Après mon accord, poste-les en une seule review par PR (`gh api repos/<owner>/<repo>/pulls/<numéro>/reviews`, avec `comments` et `event`), jamais un par un.
+   - La ligne est celle du fichier à la tête de la PR : une ligne que je cite depuis un commit intermédiaire peut avoir bougé.
+   - GitHub refuse une ligne absente du diff de la PR : mets alors le commentaire dans le corps de la review, et dis-le-moi avant de poster.
+   - Si la PR a reçu des commits depuis ta préparation, dis-le-moi avant de poster.
+
+## 5. Suite
+
+- La tâche reste en cours jusqu'à l'approbation de chaque PR.
+- À la reprise, relis seulement ce qui a changé. La branche de review contient encore l'ancien état de la PR, donc `git diff kb-review-<numéro> <nouvelle tête>` le donne, même après un force-push :
+  - ajoute ces changements à la branche de review en nouveaux commits par intention, en isolant ce qui vient seulement de la branche cible ;
+  - dis pour chacun de mes commentaires s'il est traité, discuté ou sans réponse, puis reprends à « Ce que tu me présentes » avec le reste.
+- Une fois chaque PR approuvée, propose de conclure la tâche et de supprimer son worktree avec les branches de review.
