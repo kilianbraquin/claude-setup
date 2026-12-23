@@ -16,14 +16,12 @@ Fais tout ce qui suit avant de t'arrêter.
 ### Ta review
 
 1. **Le ticket :** passe en revue chaque demande : faite, manquante, différente ou impossible à vérifier dans le code, avec l'endroit qui le montre. Signale aussi ce que la PR fait sans que le ticket le demande. Sans ticket, pars de la description de la PR et dis-le.
-2. **Les régressions :** `code-review` ne se laisse pas orienter vers elles, donc cherche-les toi-même. Pour chaque comportement existant que le diff modifie ou supprime :
-   - cherche ce qui en dépend hors du diff : appelants, routes, types partagés, données déjà enregistrées ;
-   - compare avant et après, dont les cas que le code supprimé gérait ;
-   - regarde les tests modifiés ou retirés, qui peuvent cacher une régression ;
-   - confirme ce que tu soupçonnes, en suivant le code jusqu'au cas qui casse ou en lançant les tests existants ;
-   - un changement que le ticket demande n'est pas une régression, mais ce qu'il casse ailleurs en est une.
-3. **Le reste :** lance le skill `code-review` avec les arguments `high <numéro de la PR>`, jamais avec une option qui poste ou corrige (`--comment`, `--post`, `--fix`), puis vérifie chaque constat dans le code. Un détail de style ou de nommage ne remonte pas.
-4. **Avec plusieurs PRs :** vérifie qu'elles s'accordent (une route et son appelant, un type partagé).
+2. **Les régressions et les autres problèmes :** lance le skill `code-review` avec les arguments `high <numéro de la PR>`, jamais avec une option qui poste ou corrige (`--comment`, `--post`, `--fix`). Il cherche déjà les comportements supprimés et les appelants cassés, mais il ne confirme pas ses constats et ne dit pas lesquels sont des régressions. Ensuite :
+   - vérifie chaque constat, en suivant le code jusqu'au cas qui casse ou en lançant les tests existants, et retire ceux qui ne tiennent pas ;
+   - classe-le : une régression si ça marchait avant et que le ticket ne demande pas ce changement, un autre problème sinon ;
+   - si la PR touche à des données déjà enregistrées ou à un contrat utilisé hors du dépôt (API, événement, paquet publié), vérifie toi-même que l'existant marche encore : `code-review` ne le cherche pas ;
+   - un détail de style ou de nommage ne remonte pas.
+3. **Avec plusieurs PRs :** vérifie qu'elles s'accordent (une route et son appelant, un type partagé).
 
 ### Branche de review
 
@@ -50,7 +48,7 @@ git reset --mixed "$(git merge-base origin/<branche cible> HEAD)"
 1. la description du changement ;
 2. les deux réponses, en une ligne chacune : le ticket est traité, en partie ou pas du tout, et aucune régression trouvée ou leur nombre ;
 3. les commits de la branche de review dans l'ordre de lecture, chacun avec son hash et ce qu'il faut y regarder, en une ligne. Signale ceux à survoler, et ceux à lire ensemble (« à lire avec le 2 ») quand l'un change ce dont l'autre dépend : une fonction et ses appelants, un type et ceux qui le lisent ;
-4. tes points, numérotés à la suite d'un groupe à l'autre :
+4. tes points, numérotés à la suite d'un groupe à l'autre. Un problème n'apparaît que dans un seul groupe :
    - les écarts au ticket ;
    - les régressions : le comportement avant et après, le cas qui la déclenche, qui est touché, le fichier et la ligne, et si elle est confirmée ou soupçonnée ;
    - les autres problèmes, triés par gravité : le fichier et la ligne, le problème, sa conséquence ;
