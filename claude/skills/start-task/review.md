@@ -28,7 +28,8 @@ git reset --mixed "$(git merge-base origin/<branche cible> HEAD)"
 ```
 
 - Fais un commit par intention, pas par fichier ni par commit d'origine : un fichier peut se répartir entre plusieurs commits (`git apply --cached` avec une partie du diff).
-- Range les commits dans l'ordre où ils se comprennent, chacun s'appuyant sur les précédents. Isole ce qui se relit en diagonale (renommage, déplacement, formatage, fichier généré, lockfile).
+- Range les commits dans l'ordre où ils se comprennent, chacun s'appuyant sur les précédents.
+- Isole ce qui se relit en diagonale (renommage, déplacement, formatage, fichier généré, lockfile). Relis ensuite chacun de ces commits ligne par ligne : je vais les survoler, donc tout ce qui y change un comportement passe dans un autre commit.
 - Le message dit l'intention du commit. Committe avec `--no-verify` : un hook qui reformate changerait le code à relire.
 - Vérifie à la fin que `git status` est propre et que `git diff <tête de la PR> kb-review-<numéro>` est vide. Sinon, je relirais autre chose que la PR : corrige avant de continuer.
 - Une PR d'un autre dépôt a son propre worktree `hopla-<id>` dans ce dépôt. Si la session ne peut pas y entrer, ⏸ et dis-le-moi.
@@ -38,7 +39,7 @@ git reset --mixed "$(git merge-base origin/<branche cible> HEAD)"
 ⏸ avec, dans cet ordre et pour chaque PR :
 
 1. la description du changement ;
-2. les commits de la branche de review dans l'ordre de lecture, chacun avec son hash et ce qu'il faut y regarder, en une ligne ;
+2. les commits de la branche de review dans l'ordre de lecture, chacun avec son hash et ce qu'il faut y regarder, en une ligne. Signale ceux à survoler, et ceux à lire ensemble (« à lire avec le 2 ») quand l'un change ce dont l'autre dépend : une fonction et ses appelants, un type et ceux qui le lisent ;
 3. le respect du ticket, en ne détaillant que les écarts ;
 4. tes points, numérotés et triés par gravité : le fichier et la ligne, le problème, sa conséquence. Dis-le s'il n'y en a pas.
 
