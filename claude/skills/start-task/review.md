@@ -12,7 +12,7 @@ Fais tout ce qui suit avant de t'arrêter.
 2. **Description :** décris le changement simplement, selon la règle du résumé d'une description Hopla (une ou deux phrases : ce que fait la PR et pourquoi), et reprends ce texte dans la tâche. Avec plusieurs PRs, donne un seul résumé pour l'ensemble, puis le rôle de chacune en une ligne.
 3. **Branche de review :** crée-la et répartis-y le diff en commits, comme décrit plus bas.
 4. **Ta review :** cherche les problèmes du code et vérifie le respect du ticket.
-   - Lance le skill `code-review` avec le numéro de la PR et `--include-nits`, jamais avec une option qui poste ou corrige (`--comment`, `--post`, `--fix`), puis vérifie chaque constat dans le code.
+   - Lance le skill `code-review` avec les arguments `high <numéro de la PR> --include-nits`, jamais avec une option qui poste ou corrige (`--comment`, `--post`, `--fix`), puis vérifie chaque constat dans le code.
    - Passe en revue chaque demande du ticket : faite, manquante, différente ou impossible à vérifier dans le code. Signale aussi ce que la PR fait sans que le ticket le demande.
    - Avec plusieurs PRs, vérifie qu'elles s'accordent (une route et son appelant, un type partagé).
 

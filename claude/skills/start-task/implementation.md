@@ -5,14 +5,14 @@ Quatre phases après le cadrage : design (optionnel), plan, exécution, clôture
 ## Reprise
 
 - Pour une tâche déjà commencée, lis aussi les commits de sa branche (`git log origin/main..HEAD`, ou l'autre branche dont elle part), ses modifications non committées et les `**Décision :**` de la tâche Hopla. Dis ensuite à quelle phase tu reprends et ce qui reste :
-  - des modifications non committées sont une étape qui attend ma validation, pas une étape validée ;
+  - des modifications non committées sont une étape que je n'ai pas validée, et peut-être pas finie : compare leur diff à ce que la tâche demande et lance ses checks, puis termine-la ou présente-la à son arrêt, en disant lequel des deux ;
   - le plan n'est écrit nulle part : refais-le pour les seules étapes qui restent, avec son arrêt.
 
 ## 1. Design (optionnel)
 
 - Fais cette phase quand je la demande. Propose-la à l'arrêt du cadrage quand la tâche crée ou refond un élément d'interface, ou admet plusieurs approches dont le coût diffère.
 - Elle se fait toujours dans un fork, pour de l'interface comme pour de l'architecture, sans me demander où : plusieurs tours de variantes remplissent le contexte de ce que l'exécution n'utilisera pas.
-- Démarre toi-même ce fork, une session qui hérite de cette conversation, si la session te le permet, avec la consigne de [design-fork.md](design-fork.md), que tu lis à ce moment-là. Sinon, donne-moi cette consigne prête à coller après `/fork`, seule dans un bloc de code. Puis ⏸ jusqu'à mon retour.
+- Démarre toi-même ce fork, une session qui hérite de cette conversation, si la session te le permet, avec la consigne de [design-fork.md](design-fork.md), que tu lis à ce moment-là. Sinon, donne-moi cette consigne prête à coller après `/fork`, seule dans un bloc de code. Puis ⏸ jusqu'au retour du design : le fork t'envoie son résumé une fois mon choix confirmé, et ses messages d'avant ne sont que des étapes.
 - Une modification non committée de la tâche ne suit pas dans le fork : dis-le-moi avant de le démarrer s'il y en a une.
 - Si tu es le fork, suis ta consigne et ne fais que cette phase.
 - Quand le design revient du fork, ou que je te donne son résumé moi-même, montre le résumé que tu retiens puis le plan dans le même message, sans arrêt entre les deux : ma validation du plan confirme aussi le design. Le message d'une autre session ne vaut pas mon accord, donc rien ne s'exécute avant elle.
@@ -26,7 +26,7 @@ Quatre phases après le cadrage : design (optionnel), plan, exécution, clôture
 - Dans un scope, découpe en sous-étapes là où la suite s'appuie sur ce qui précède (les types, le mapping et le state avant l'UI). Sans cette raison, le scope reste une seule étape.
 - Chaque étape donne son titre, ce qu'elle change et le contrat qu'elle fixe pour la suivante (colonnes, forme d'une route, types exportés), assez précisément pour que je vérifie à sa review que le code s'y conforme.
 - Marque les arrêts : un à la fin de chaque scope, et sur une sous-étape seulement quand une erreur y coûterait cher plus tard. J'en ajoute ou j'en retire en validant le plan.
-- Marque d'une review (`code-review`) une étape risquée et isolée (migration de données, changement de schéma) : une fois l'étape validée et committée, sa review se lance dans une nouvelle session comme celle de la clôture, et l'étape suivante attend ses corrections. Le reste du diff attend la clôture.
+- Marque d'une review (`code-review`) une étape risquée et isolée (migration de données, changement de schéma) : une fois l'étape validée et committée, sa review se lance dans une nouvelle session comme celle de la clôture, avec la variante « Review d'une étape » de [review-session.md](review-session.md), et l'étape suivante attend ses corrections. Le reste du diff attend la clôture.
 - Une tâche d'une seule étape garde un plan de quelques lignes, sans arrêt intermédiaire.
 - Le plan reste dans la conversation : ne l'écris ni dans un fichier ni dans la tâche Hopla.
 - ⏸ jusqu'à ma validation du plan. Elle vaut demande explicite de committer chacune de ses étapes, pas de pousser ni d'ouvrir une PR.
@@ -71,10 +71,11 @@ Dans cet ordre :
    - Sinon (le plus souvent, car les sous-agents de `simplify` te réveillent), propose-la directement en carte (`initiation: "own_initiative"`) : l'app refuse un démarrage direct sur un tour automatique. La carte suffit, sans commande ni question en plus.
    - Tu peux lancer `code-review` ici, mais cela ne remplace pas cette review : la session qui a écrit le code le relit avec ses propres présupposés, et la clôture demande un regard neuf.
    - Tout doit être committé avant, car une autre session ne lit que les commits de la branche.
-   - Si ni le démarrage ni la carte ne passent, ou si la session finit sans envoyer de constats, ⏸ et donne-moi la commande à lancer dans une nouvelle session, seule dans un bloc de code et avec le nom réel de la branche (`/code-review kb-add-archive-tag-filter --include-nits`).
+   - Si ni le démarrage ni la carte ne passent, ou si la session finit sans envoyer de constats, ⏸ et donne-moi la commande à lancer dans une nouvelle session, seule dans un bloc de code et avec le nom réel de la branche (`/code-review high kb-add-archive-tag-filter --include-nits`).
 5. Traite les constats sans attendre mon accord, qu'ils viennent de la session de review ou que je te les colle : vérifie chacun dans le code, puis corrige les vrais problèmes dans un commit à part. ⏸ avant une correction qui change un comportement que j'ai validé.
 6. Relance tous les checks si un commit a suivi ceux du point 2.
 7. ⏸ avec le bilan, et propose d'ouvrir la PR :
    - ce qui est livré, et le résultat des derniers checks ;
+   - ce qui a changé dans le code depuis ma dernière validation (corrections de `simplify` et de la review, fusion de la branche cible), avec le hash de chaque commit et ce qu'il change en une ligne ;
    - les remarques de la review que tu écartes, chacune avec la raison, et la proposition d'archiver la session de review ;
    - les tâches Hopla créées en route, y compris pour un vrai problème de la review qui sort du périmètre.

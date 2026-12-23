@@ -1,6 +1,6 @@
 # Fork de design
 
-Consigne à donner au fork qui mène la phase de design de `start-task`. Remplis les `<...>`, garde le bloc qui correspond à la tâche et retire l'autre.
+Consigne à donner au fork qui mène la phase de design de `start-task`. Remplis les `<...>` (l'identifiant de la session d'origine est le tien : `get_session` avec `session_id: "self"`), garde le bloc qui correspond à la tâche et retire l'autre.
 
 Un fork démarre dans le checkout principal et ne peut pas entrer dans le worktree de la tâche, que la session d'origine verrouille : pour de l'interface, il travaille donc dans un worktree jetable.
 
@@ -22,9 +22,9 @@ Tu es le fork de design de Hopla#<id>. Ne fais que la phase de design du skill `
 - Présente deux ou trois approches, chacune avec ce qu'elle coûte et ce qu'elle laisse intact, et dis celle que tu recommandes.
 - N'écris rien dans le dépôt.
 
-Itère avec moi jusqu'à mon choix, sans envoyer de message à la session d'origine entre-temps. Termine par un résumé autonome de la variante retenue :
+Itère avec moi jusqu'à mon choix, sans envoyer de message à la session d'origine entre-temps. Dès que je le confirme, envoie-lui (`<local_... d'origine>`) avec `SendMessage`, sans me le demander, un résumé autonome de la variante retenue :
 - ce qu'elle montre ou change, sa structure et ses cas limites (contenu vide ou long pour de l'interface) ;
 - pourquoi chaque autre est écartée, en une ligne chacune ;
 - les idées et besoins hors périmètre apparus en route, dont la session d'origine fera des tâches Hopla.
-Il doit suffire à l'implémenter sans les variantes, que la session d'origine n'a pas vues.
+Il doit suffire à l'implémenter sans les variantes, que la session d'origine n'a pas vues. Si l'envoi échoue, donne-le-moi à transmettre.
 ```
