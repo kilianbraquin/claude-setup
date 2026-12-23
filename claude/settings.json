@@ -20,7 +20,6 @@
     "artifact-design": "off",
     "artifact-diagramming": "off",
     "artifact-capabilities": "off",
-    "code-review": "user-invocable-only",
     "update-config": "off",
     "keybindings-help": "off",
     "fewer-permission-prompts": "off",
