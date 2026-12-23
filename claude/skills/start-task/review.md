@@ -11,10 +11,19 @@ Fais tout ce qui suit avant de t'arrêter.
 1. **Analyse :** lis chaque PR (description, diff, commentaires et reviews déjà postés, état de la CI) et chaque ticket lié. Lis aussi le code autour du diff quand il faut le comprendre.
 2. **Description :** décris le changement simplement, selon la règle du résumé d'une description Hopla (une ou deux phrases : ce que fait la PR et pourquoi), et reprends ce texte dans la tâche. Avec plusieurs PRs, donne un seul résumé pour l'ensemble, puis le rôle de chacune en une ligne.
 3. **Branche de review :** crée-la et répartis-y le diff en commits, comme décrit plus bas.
-4. **Ta review :** cherche les problèmes du code et vérifie le respect du ticket.
-   - Lance le skill `code-review` avec les arguments `high <numéro de la PR> --include-nits`, jamais avec une option qui poste ou corrige (`--comment`, `--post`, `--fix`), puis vérifie chaque constat dans le code.
-   - Passe en revue chaque demande du ticket : faite, manquante, différente ou impossible à vérifier dans le code. Signale aussi ce que la PR fait sans que le ticket le demande.
-   - Avec plusieurs PRs, vérifie qu'elles s'accordent (une route et son appelant, un type partagé).
+4. **Ta review :** elle répond d'abord à deux questions, la demande est-elle traitée et la PR casse-t-elle quelque chose, puis cherche les autres problèmes. Suis « Ta review » plus bas.
+
+### Ta review
+
+1. **Le ticket :** passe en revue chaque demande : faite, manquante, différente ou impossible à vérifier dans le code, avec l'endroit qui le montre. Signale aussi ce que la PR fait sans que le ticket le demande. Sans ticket, pars de la description de la PR et dis-le.
+2. **Les régressions :** `code-review` ne se laisse pas orienter vers elles, donc cherche-les toi-même. Pour chaque comportement existant que le diff modifie ou supprime :
+   - cherche ce qui en dépend hors du diff : appelants, routes, types partagés, données déjà enregistrées ;
+   - compare avant et après, dont les cas que le code supprimé gérait ;
+   - regarde les tests modifiés ou retirés, qui peuvent cacher une régression ;
+   - confirme ce que tu soupçonnes, en suivant le code jusqu'au cas qui casse ou en lançant les tests existants ;
+   - un changement que le ticket demande n'est pas une régression, mais ce qu'il casse ailleurs en est une.
+3. **Le reste :** lance le skill `code-review` avec les arguments `high <numéro de la PR>`, jamais avec une option qui poste ou corrige (`--comment`, `--post`, `--fix`), puis vérifie chaque constat dans le code. Un détail de style ou de nommage ne remonte pas.
+4. **Avec plusieurs PRs :** vérifie qu'elles s'accordent (une route et son appelant, un type partagé).
 
 ### Branche de review
 
@@ -39,9 +48,13 @@ git reset --mixed "$(git merge-base origin/<branche cible> HEAD)"
 ⏸ avec, dans cet ordre et pour chaque PR :
 
 1. la description du changement ;
-2. les commits de la branche de review dans l'ordre de lecture, chacun avec son hash et ce qu'il faut y regarder, en une ligne. Signale ceux à survoler, et ceux à lire ensemble (« à lire avec le 2 ») quand l'un change ce dont l'autre dépend : une fonction et ses appelants, un type et ceux qui le lisent ;
-3. le respect du ticket, en ne détaillant que les écarts ;
-4. tes points, numérotés et triés par gravité : le fichier et la ligne, le problème, sa conséquence. Dis-le s'il n'y en a pas.
+2. les deux réponses, en une ligne chacune : le ticket est traité, en partie ou pas du tout, et aucune régression trouvée ou leur nombre ;
+3. les commits de la branche de review dans l'ordre de lecture, chacun avec son hash et ce qu'il faut y regarder, en une ligne. Signale ceux à survoler, et ceux à lire ensemble (« à lire avec le 2 ») quand l'un change ce dont l'autre dépend : une fonction et ses appelants, un type et ceux qui le lisent ;
+4. tes points, numérotés à la suite d'un groupe à l'autre :
+   - les écarts au ticket ;
+   - les régressions : le comportement avant et après, le cas qui la déclenche, qui est touché, le fichier et la ligne, et si elle est confirmée ou soupçonnée ;
+   - les autres problèmes, triés par gravité : le fichier et la ligne, le problème, sa conséquence ;
+5. ce que tu as vérifié pour les régressions et ce que tu n'as pas pu vérifier, même si tu n'en as trouvé aucune : lire le code ne prouve pas leur absence.
 
 ## 3. Ma lecture
 
