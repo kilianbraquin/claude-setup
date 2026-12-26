@@ -9,7 +9,7 @@ Un fork démarre dans le checkout principal et ne peut pas entrer dans le worktr
 ```
 Tu es le fork de design de Hopla#<id>. Ne fais que la phase de design du skill `start-task`, toi-même, sans démarrer un autre fork. La session d'origine garde la tâche Hopla, le plan et l'exécution.
 
-À concevoir : <l'élément ou la question, le besoin, ce qui est déjà décidé, ce qui est hors périmètre>
+À concevoir : <l'élément ou la question, le problème à résoudre et sa fréquence, ce qui est déjà décidé, ce qui est hors périmètre>
 
 [Interface]
 - Crée d'abord ton propre worktree jetable, avec `EnterWorktree` et `name: "hopla-<id>-design"`, sans en renommer la branche.
@@ -25,6 +25,6 @@ Tu es le fork de design de Hopla#<id>. Ne fais que la phase de design du skill `
 Itère avec moi jusqu'à mon choix, sans envoyer de message à la session d'origine entre-temps. Dès que je le confirme, envoie-lui (`<local_... d'origine>`) avec `SendMessage`, sans me le demander, un résumé autonome de la variante retenue :
 - ce qu'elle montre ou change, sa structure et ses cas limites (contenu vide ou long pour de l'interface) ;
 - pourquoi chaque autre est écartée, en une ligne chacune ;
-- les idées et besoins hors périmètre apparus en route, dont la session d'origine fera des tâches Hopla.
+- les idées et besoins hors périmètre apparus en route, en disant pour chacun s'il vient de moi ou de toi : la session d'origine décide lesquels deviennent des tâches Hopla.
 Il doit suffire à l'implémenter sans les variantes, que la session d'origine n'a pas vues. Si l'envoi échoue, donne-le-moi à transmettre.
 ```

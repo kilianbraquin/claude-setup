@@ -23,6 +23,13 @@ avec toi.
   session et sans suite n'a pas de tâche, pas plus qu'une question, une explication ou
   une recherche dont la réponse reste dans la conversation. Lire ou expliquer un ticket
   n'est pas y travailler.
+- Une idée ou un besoin qui vient de moi, à réaliser hors du travail en cours, a toujours sa
+  tâche. Ce que tu relèves de toi-même (un défaut, une idée, un constat de review) n'en a
+  une que s'il est important : vérifié, et qui arrive en usage normal, ou rare mais grave
+  (données perdues ou fausses, sécurité), ou un défaut de qualité sans lien avec le travail
+  en cours qui rendra un changement probable plus cher ou plus risqué. Le reste se dit
+  dans ta réponse, avec la situation qui le déclenche, et ne devient une tâche que si je
+  le demande.
 - Si la tâche existe, reprends-la (sa description, ses liens), sauf si je demande
   l'inverse. Si elle est archivée, demande-moi avant de la rouvrir ou d'en créer une
   autre.
@@ -32,9 +39,9 @@ avec toi.
   couvre le travail. Ne crée jamais de projet de ta propre initiative : sans projet
   correspondant, laisse la tâche sans projet et signale-le.
 - Ne crée ni ne pose de tag de ta propre initiative.
-- Une tâche créée pour plus tard naît en `BACKLOG`, ou en `TODO` si elle vient d'un
+- Une tâche créée pour plus tard naît en `BACKLOG`, ou en `NEXT` si elle vient d'un
   ticket Jira qui m'est assigné, d'une review qu'on me demande ou si je dis qu'elle est à
-  débuter. Ne passe jamais toi-même une tâche de `BACKLOG` à `TODO`.
+  débuter. Ne passe jamais toi-même une tâche de `BACKLOG` à `NEXT`.
 
 ## Session et worktree
 
@@ -71,7 +78,7 @@ travail :
   pour la réaliser. Une page qui n'apporte que du contexte (l'épic, un ticket voisin, une
   PR dont le travail dépend) n'est pas un lien : cite-la dans le point de la description
   qui en a besoin.
-- Une tâche débutée ne retourne jamais en `TODO` ni en `BACKLOG` sans que je le demande :
+- Une tâche débutée ne retourne jamais en `NEXT` ni en `BACKLOG` sans que je le demande :
   son statut dirait que le travail n'a pas commencé.
 - Quand la tâche ne peut plus avancer sans quelque chose d'extérieur (une réponse, une PR
   ouverte dont on attend la review, un déploiement), elle reste en `IN_PROGRESS`, et si
@@ -103,6 +110,11 @@ travail :
     `**Écarté :**` (une piste rejetée et pourquoi), `**Question :**` (une décision à
     prendre, et qui la tranche si ce n'est pas moi), `**Attente :**` (ce qu'une tâche
     attend d'extérieur).
+  - `**Décision :**` est réservée à un choix que j'ai fait ou confirmé, car la session
+    suivante la suivra comme telle. Le choix que propose un agent est une
+    `**Question :**`, avec sa recommandation et sa raison.
+  - Une cause que rien n'a vérifiée (ni le code, ni une reproduction) le dit :
+    `**Cause :** hypothèse, ...`.
   - Une étiquette par point, au singulier, pour que chaque point s'ajoute ou se retire
     seul. Sans point, pas de titre.
   - Rien de ce qui se retrouve en une minute ailleurs : ni l'avancement (le statut le

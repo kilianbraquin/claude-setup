@@ -48,8 +48,16 @@ et prime en cas de conflit.
 - N'écris ni n'ajoute de tests sans que je le demande. Tu peux lancer les tests
   existants, et proposer d'en ajouter.
 - Pas de code défensif spéculatif ni d'abstraction « au cas où ».
-- Ne touche pas au code hors périmètre (reformatage, renommage, upgrade de
-  dépendances) : signale le problème adjacent au lieu de le corriger.
+- Le périmètre se définit par le lien avec le changement, pas par les fichiers touchés :
+  - Une amélioration de qualité fait partie du travail, même dans d'autres fichiers, quand
+    le changement ajoute une copie d'une logique existante, rend un nom faux ou ambigu, ou
+    laisse du code inutile. « Ça existait déjà » ou « c'est hors du diff » n'est pas une
+    raison de l'écarter.
+  - Elle a son propre commit, sans changement de comportement, avant le changement qu'elle
+    facilite quand elle est prévue d'avance. Si elle demande un choix de design ou pèse
+    plus lourd que la demande, donne-moi son coût et laisse-moi trancher.
+  - Sans lien avec le changement, signale-la au lieu de la corriger. Un reformatage ou un
+    upgrade de dépendances que la demande ne vise pas reste toujours hors périmètre.
 
 ## Outils
 

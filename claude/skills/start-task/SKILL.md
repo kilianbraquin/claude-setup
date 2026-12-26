@@ -16,21 +16,47 @@ Mène une tâche en deux temps : un cadrage commun à toutes, puis le parcours d
 
 ## Idées et besoins à part
 
-La session réalise une seule tâche. Une idée ou un besoin qui apparaît en route, de ta part ou de la mienne, et dont le résultat visé par la tâche n'a pas besoin, devient sa propre tâche Hopla :
+La session réalise une seule tâche. Une idée ou un besoin qui apparaît en route, et dont le résultat visé par la tâche n'a pas besoin, reste hors d'elle. Une amélioration de qualité liée au changement n'est pas à part : elle suit la règle de périmètre de mes instructions globales et se fait dans la tâche (voir [implementation.md](implementation.md)). Pour le reste, l'origine de l'idée détermine si elle devient sa propre tâche Hopla :
+
+- **De ma part :** toujours une tâche.
+- **De la tienne** (une idée, un constat d'une review ou de `simplify`, un défaut vu en lisant le code) : vérifie-le, puis donne-lui son niveau avec l'échelle de [importance.md](importance.md).
+  - Important : une tâche, s'il vaut une session à lui seul. Sinon, une ligne au bilan.
+  - À discuter : pas de tâche, mais une ligne au bilan avec la situation qui le déclenche et ce que coûterait sa correction. Je décide s'il devient une tâche.
+  - Écarté : pas de tâche, la raison au bilan.
+
+Pour une tâche à créer :
 
 - Crée-la tout de suite, sans me demander, selon les règles Hopla de mes instructions (recherche d'une tâche existante, projet, `BACKLOG`), avec ce que la session sait déjà du besoin. Si une tâche le couvre déjà, complète-la.
-- Continue ensuite la tâche en cours : ni le plan ni le diff ne changent pour cette idée. Cite la tâche créée (`Hopla#<id>`) dans ta réponse ou au prochain arrêt.
+- Continue ensuite la tâche en cours : ni le plan ni le diff ne changent pour cette idée. Annonce la tâche créée avec le bloc ci-dessous.
 - Une correction de ce que la tâche livre reste dans la tâche, comme une idée que je demande explicitement d'y inclure : ajoute alors une étape au plan s'il y en a un.
-- Une idée qui vient de toi doit valoir une session à elle seule : un détail ou une remarque mineure se dit dans le bilan, sans tâche.
+
+### Bloc « Tâches créées »
+
+Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute tâche créée pendant la session, autre que celle que la session réalise, avec ce bloc, toujours sous cette forme :
+
+```
+**📌 Tâches créées**
+- [Hopla#<id>](http://localhost:2282/tasks/<id>) : <titre de la tâche> (`<statut>`)
+```
+
+- Place-le à la fin du message, juste avant la question s'il y en a une. En parler plus haut dans le message ne le remplace pas.
+- Le message qui termine le tour où des tâches sont créées liste celles-ci.
+- Le bilan de clôture, le message qui suit le merge de la PR et celui qui propose de conclure la tâche listent toutes celles de la session, même déjà annoncées, avec leur statut actuel.
+- Sans tâche à lister, pas de bloc.
 
 ## Cadrage
 
 - La demande nomme la tâche (`Hopla#22`, une clé de ticket ou une description) et peut porter du contexte libre. Demande la tâche si elle n'en nomme aucune.
 - Applique les règles Hopla de mes instructions (tâche, titre de session, worktree, dépendances) avant de lire le code.
 - Lis les fichiers d'instructions des paquets concernés, puis le code que la tâche touche.
+- Ne prends pas la description de la tâche pour acquise, elle a pu être écrite par un agent ou avant d'autres changements : vérifie dans le code actuel chaque cause, contrainte et risque dont la solution dépend, et si le problème existe encore. Corrige ensuite la description là où elle est fausse ou périmée.
 - Détermine le type de la tâche (voir Parcours) et lis le fichier de son parcours, lui seul.
-- Reformule en quelques phrases : le type retenu, le résultat visé, ce qui reste hors périmètre, les hypothèses prises. Pose les questions que ni la tâche ni le code ne tranchent.
-- ⏸ seulement s'il reste une question, une hypothèse risquée ou un design à proposer. Sinon, enchaîne avec le parcours dans le même message : son premier arrêt me laisse corriger le cadrage.
+- Présente ensuite, dans cet ordre :
+  1. **Le problème**, avant toute solution : qui fait quoi, ce qui se passe aujourd'hui, ce que ça coûte et à quelle fréquence. Il se comprend sans avoir lu la tâche ni le code, donc sans nom de fichier ni terme d'implémentation. Pour un travail technique (refactoring, CI, dépendances), c'est ce qui gêne ou menace celui qui développe. Une phrase suffit quand il est évident. Si ni la tâche ni le code ne le disent, demande-le-moi au lieu de l'inventer.
+  2. **Est-ce que ça vaut le coup ?** Ton avis en une ou deux phrases, qui compare la gêne et sa fréquence au coût de la solution, en distinguant les parties de la tâche qui n'ont pas la même réponse. Appuie-le sur mes données réelles quand elles existent, en lecture seule (combien de tâches, de liens ou de cas sont concernés), et dis-le quand tu n'as rien pour en juger. Pour une review, saute ce point : la PR existe déjà.
+  3. **Le cadrage**, en quelques phrases : le type retenu, le résultat visé, ce qui reste hors périmètre, les hypothèses prises, ce que la description avait de faux, de périmé ou que tu n'as pas pu vérifier, et les questions que ni la tâche ni le code ne tranchent.
+- ⏸ avant tout design et tout plan si le problème, ou une partie, ne vaut pas le coup : dis ce que tu abandonnerais et ce que tu garderais.
+- Sinon, ⏸ seulement s'il reste une question, une hypothèse risquée ou un design à proposer. Sans rien de tout cela, enchaîne avec le parcours dans le même message : son premier arrêt me laisse corriger le cadrage.
 
 ## Parcours
 

@@ -24,7 +24,8 @@ Quatre phases après le cadrage : design (optionnel), plan, exécution, clôture
 - Découpe par scope, dans l'ordre que donne le `CLAUDE.md` du projet, sinon dans l'ordre des dépendances (base de données, backend, client). Saute un scope que la tâche ne touche pas.
 - Une documentation ou un fichier d'instructions qu'une étape rend faux se corrige dans cette étape. La documentation n'a son étape que si elle est autonome (une section du README, un guide).
 - Dans un scope, découpe en sous-étapes là où la suite s'appuie sur ce qui précède (les types, le mapping et le state avant l'UI). Sans cette raison, le scope reste une seule étape.
-- Chaque étape donne son titre, ce qu'elle change et le contrat qu'elle fixe pour la suivante (colonnes, forme d'une route, types exportés), assez précisément pour que je vérifie à sa review que le code s'y conforme.
+- Avant de découper, cherche les améliorations de qualité liées au changement, au sens de mes instructions globales : la logique qu'il recopierait, les noms qu'il rendrait faux ou ambigus, le code qu'il rendrait inutile. Chacune a son étape, placée avant le changement qu'elle facilite, avec son propre commit (`refactor:` en Conventional Commits) et sans changement de comportement. Si elle demande un choix de design ou pèse plus lourd que la tâche, donne son coût et laisse-moi trancher à l'arrêt du plan.
+- Chaque étape donne son titre, pourquoi elle existe (la part du problème qu'elle règle, ou l'étape suivante qui en a besoin), ce qu'elle change et le contrat qu'elle fixe pour la suivante (colonnes, forme d'une route, types exportés), assez précisément pour que je vérifie à sa review que le code s'y conforme.
 - Marque les arrêts : un à la fin de chaque scope, et sur une sous-étape seulement quand une erreur y coûterait cher plus tard. J'en ajoute ou j'en retire en validant le plan.
 - Marque d'une review (`code-review`) une étape risquée et isolée (migration de données, changement de schéma) : une fois l'étape validée et committée, sa review se confie à un sous-agent neuf comme celle de la clôture, avec la variante « Review d'une étape » de [review-agent.md](review-agent.md), et l'étape suivante attend ses corrections. Le reste du diff attend la clôture.
 - Une tâche d'une seule étape garde un plan de quelques lignes, sans arrêt intermédiaire.
@@ -50,10 +51,11 @@ Quatre phases après le cadrage : design (optionnel), plan, exécution, clôture
   - garde-la en marche jusqu'au merge de la PR ou à l'abandon de la tâche, puis arrête-la.
 - Avant de committer une étape ou de t'arrêter sur elle, relis son diff sur ce que la review relève le plus souvent :
   - un nom nouveau pour un concept que le dépôt nomme déjà (cherche-le) ;
+  - une copie d'une logique qui existe ailleurs dans le dépôt (cherche-la) ;
   - un commentaire qui décrit ce que fait le code ;
   - une ligne d'un fichier d'instructions ou d'une documentation que l'étape rend fausse.
 - Une étape sans arrêt est committée dès que ses checks passent, puis tu continues.
-- Une étape avec arrêt n'est pas committée avant ma validation : ⏸ avec ce qui a changé, les commits faits depuis le dernier arrêt, tout écart au plan et le résultat des checks (dont ceux que tu n'as pas lancés).
+- Une étape avec arrêt n'est pas committée avant ma validation : ⏸ avec, en premier, l'avant/après de l'étape en une ou deux phrases (ce que l'utilisateur vivait et ce qu'il vit maintenant, ou ce que l'étape rend possible si rien ne se voit encore), puis ce qui a changé, avec la raison de chaque changement qui ne va pas de soi, les commits faits depuis le dernier arrêt, tout écart au plan et le résultat des checks (dont ceux que tu n'as pas lancés).
 - À l'arrêt d'une étape, ma demande de la committer (dont le bouton de l'app, « Commit the working tree changes with a sensible message ») vaut validation : committe, puis enchaîne dans le même tour avec l'étape suivante, ou avec la clôture après la dernière, sans me demander si tu continues.
 - Une correction que je demande entre dans le commit de l'étape en cours. Pour une étape déjà committée, elle fait un nouveau commit.
 - Un commit par étape, avec un message qui suit la convention du projet.
@@ -65,16 +67,19 @@ Dans cet ordre :
 
 1. Récupère la branche que la PR ciblera (`main` le plus souvent, avec `git fetch origin main`) et, si elle a avancé, fusionne-la dans celle de la tâche, sans rebase : la review et les checks portent alors sur ce qui sera mergé. ⏸ si un conflit oblige à choisir entre deux comportements.
 2. Lance tous les checks du projet.
-3. Lance le skill `simplify` sur le diff complet de la branche et committe ses corrections.
+3. Lance le skill `simplify` sur le diff complet de la branche et committe ses corrections. Une remarque liée au changement ne s'écarte pas parce qu'elle touche un fichier hors du diff :
+   - simple (mécanique, vérifiée par les checks, sans revenir sur un choix que j'ai validé) : fais-la dans un commit à part ;
+   - sinon : au bilan, parmi les points à discuter, avec son coût.
 4. Fais relire la branche par un sous-agent neuf, avec la consigne de [review-agent.md](review-agent.md). Dis-le en une ligne, puis termine ton tour : ses constats te réveillent.
    - Tu peux lancer `code-review` ici, mais cela ne remplace pas cette review : la session qui a écrit le code le relit avec ses propres présupposés, et la clôture demande un regard neuf.
    - Tout doit être committé avant, car la review porte sur les commits de la branche.
    - Si le sous-agent échoue ou finit sans rendre la review, ⏸ et donne-moi la commande à lancer dans une nouvelle session, seule dans un bloc de code et avec le nom réel de la branche (`/code-review high kb-add-archive-tag-filter --include-nits`).
-5. Traite les constats sans attendre mon accord, qu'ils viennent du sous-agent ou que je te les colle : vérifie chacun dans le code, donne-lui son niveau avec l'échelle de [importance.md](importance.md), puis corrige les points importants dans un commit à part. Une convention du projet non respectée ou un nom à changer se corrige aussi, sans passer par l'échelle, tant que la correction n'ajoute pas de complexité. Ne corrige pas un point à discuter : il attend ma décision au bilan. ⏸ avant une correction qui change un comportement que j'ai validé.
+5. Traite les constats sans attendre mon accord, qu'ils viennent du sous-agent ou que je te les colle : vérifie chacun dans le code, donne-lui son niveau avec l'échelle de [importance.md](importance.md), puis corrige les points importants dans un commit à part. Une convention du projet non respectée ou un nom à changer se corrige aussi, sans passer par l'échelle, tant que la correction n'ajoute pas de complexité. Un constat de qualité lié au changement suit la règle du point 3. Ne corrige pas un point à discuter : il attend ma décision au bilan. ⏸ avant une correction qui change un comportement que j'ai validé.
 6. Relance tous les checks si un commit a suivi ceux du point 2.
 7. ⏸ avec le bilan, et propose d'ouvrir la PR :
-   - ce qui est livré, et le résultat des derniers checks ;
+   - en premier, le problème de départ et l'avant/après, en quelques phrases qui se comprennent sans relire la conversation ;
+   - ce qui est livré, avec la raison de ce qui ne va pas de soi, et le résultat des derniers checks ;
    - ce qui a changé dans le code depuis ma dernière validation (corrections de `simplify` et de la review, fusion de la branche cible), avec le hash de chaque commit et ce qu'il change en une ligne ;
-   - les points à discuter de la review, chacun avec la situation qui le déclenche et ce que coûterait sa correction ;
+   - les points à discuter, de la review ou vus en route, chacun avec la situation qui le déclenche et ce que coûterait sa correction, en disant lesquels sortent du périmètre : ceux-là ne deviennent une tâche que si je le demande ;
    - les remarques de la review que tu écartes, chacune avec la raison ;
-   - les tâches Hopla créées en route, y compris pour un vrai problème de la review qui sort du périmètre.
+   - en dernier, le bloc « Tâches créées » de [SKILL.md](SKILL.md) avec toutes celles de la session, y compris pour un point important de la review qui sort du périmètre. Reprends-le dans le message qui suit le merge de la PR.
