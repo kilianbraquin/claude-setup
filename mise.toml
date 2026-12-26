@@ -7,3 +7,17 @@ mkdir -p "$claude_target"
 cp -R claude/. "$claude_target/"
 echo "Installed into $claude_target"
 '''
+
+[tasks.collect]
+description = "Copy the Claude Code config files from ~/.claude into this repo"
+run = '''
+set -euo pipefail
+claude_source="$HOME/.claude"
+if [ -n "$(git status --porcelain claude)" ]; then
+  echo "claude/ has uncommitted changes that collect would overwrite: commit or discard them first" >&2
+  exit 1
+fi
+cp "$claude_source/CLAUDE.md" "$claude_source/settings.json" claude/
+rsync -a --delete --exclude .DS_Store "$claude_source/rules" "$claude_source/skills" claude/
+echo "Collected from $claude_source"
+'''
