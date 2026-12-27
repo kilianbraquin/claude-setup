@@ -38,6 +38,10 @@ avec toi.
   de travail correspond au dépôt que la tâche modifie, sinon celui dont la description
   couvre le travail. Ne crée jamais de projet de ta propre initiative : sans projet
   correspondant, laisse la tâche sans projet et signale-le.
+- Quand je demande de découper un travail, crée ses tâches comme sous-tâches de celle qui
+  porte l'objectif, ou de sa tâche parente si elle en a une (un seul niveau), sans me
+  demander. Dans les autres cas, propose le rattachement et attends mon accord : la tâche
+  rattachée passe dans le projet de sa tâche parente et perd sa ligne dans les listes.
 - Ne crée ni ne pose de tag de ta propre initiative.
 - Une tâche créée pour plus tard naît en `BACKLOG`, ou en `NEXT` si elle vient d'un
   ticket Jira qui m'est assigné, d'une review qu'on me demande ou si je dis qu'elle est à

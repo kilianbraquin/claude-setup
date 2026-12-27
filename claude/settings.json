@@ -10,9 +10,7 @@
     "sessionUrl": false
   },
   "permissions": {
-    "allow": [
-      "mcp__hopla"
-    ],
+    "allow": ["mcp__hopla"],
     "defaultMode": "auto"
   },
   "model": "opus",
@@ -94,5 +92,6 @@
   "autoMemoryEnabled": false,
   "theme": "dark",
   "switchModelsOnFlag": false,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "idleCompaction": false
 }
