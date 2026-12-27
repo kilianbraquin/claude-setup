@@ -1,6 +1,6 @@
 # Exploration
 
-Le but est de trancher une question, pas de livrer du code. Un seul arrêt est prévu, sur la réponse.
+Le but est de trancher une question, pas de livrer du code. Après le cadrage, un seul arrêt est prévu, sur la réponse.
 
 Une question sur le rendu d'une interface n'est pas une exploration : dis-le au cadrage et propose une implémentation qui commence par le design.
 

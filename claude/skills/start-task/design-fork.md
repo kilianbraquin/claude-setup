@@ -4,6 +4,8 @@ Consigne à donner au fork qui mène la phase de design de `start-task`. Remplis
 
 Un fork démarre dans le checkout principal et ne peut pas entrer dans le worktree de la tâche, que la session d'origine verrouille : pour de l'interface, il travaille donc dans un worktree jetable.
 
+Ce worktree s'appelle `hopla-<id>-design`. Si la tâche a plusieurs forks de design, ajoute le sujet de chacun (`hopla-<id>-design-filters`, `hopla-<id>-design-empty-state`) : deux forks ne peuvent pas créer le même worktree.
+
 ## Consigne
 
 ```
@@ -12,7 +14,7 @@ Tu es le fork de design de Hopla#<id>. Ne fais que la phase de design du skill `
 À concevoir : <l'élément ou la question, le problème à résoudre et sa fréquence, ce qui est déjà décidé, ce qui est hors périmètre>
 
 [Interface]
-- Crée d'abord ton propre worktree jetable, avec `EnterWorktree` et `name: "hopla-<id>-design"`, sans en renommer la branche.
+- Crée d'abord ton propre worktree jetable, avec `EnterWorktree` et `name: "<nom du worktree>"`, sans en renommer la branche.
 - <Si la branche de la tâche a déjà des commits : récupère-la avec `git merge --no-edit <branche>`.> Installe ensuite les dépendances.
 - Utilise le skill de design du projet s'il en a un, sinon décris deux ou trois variantes dans la conversation.
 - N'écris que ce que ce skill de design prévoit, et ne committe aucune variante.

@@ -1,18 +1,20 @@
 # Implémentation
 
-Quatre phases après le cadrage : design (optionnel), plan, exécution, clôture.
+Cinq phases après le cadrage : design (optionnel), plan, exécution, clôture, suivi de la PR.
 
 ## Reprise
 
 - Pour une tâche déjà commencée, lis aussi les commits de sa branche (`git log origin/main..HEAD`, ou l'autre branche dont elle part), ses modifications non committées et les `**Décision :**` de la tâche Hopla. Dis ensuite à quelle phase tu reprends et ce qui reste :
   - des modifications non committées sont une étape que je n'ai pas validée, et peut-être pas finie : compare leur diff à ce que la tâche demande et lance ses checks, puis termine-la ou présente-la à son arrêt, en disant lequel des deux ;
-  - le plan n'est écrit nulle part : refais-le pour les seules étapes qui restent, avec son arrêt.
+  - le plan n'est écrit nulle part : refais-le pour les seules étapes qui restent, avec son arrêt ;
+  - une PR déjà ouverte se reprend au suivi de la PR, sans refaire de plan.
 
 ## 1. Design (optionnel)
 
 - Fais cette phase quand je la demande. Propose-la à l'arrêt du cadrage quand la tâche crée ou refond un élément d'interface, ou admet plusieurs approches dont le coût diffère.
 - Elle se fait toujours dans un fork, pour de l'interface comme pour de l'architecture, sans me demander où : plusieurs tours de variantes remplissent le contexte de ce que l'exécution n'utilisera pas.
 - Démarre toi-même ce fork, une session qui hérite de cette conversation, si la session te le permet, avec la consigne de [design-fork.md](design-fork.md), que tu lis à ce moment-là. Sinon, donne-moi cette consigne prête à coller après `/fork`, seule dans un bloc de code. Puis ⏸ jusqu'au retour du design : le fork t'envoie son résumé une fois mon choix confirmé, et ses messages d'avant ne sont que des étapes.
+- Des sujets de design indépendants peuvent avoir chacun leur fork : donne à chacun son propre nom de worktree (voir [design-fork.md](design-fork.md)), et attends le résumé de tous avant d'écrire le plan.
 - Une modification non committée de la tâche ne suit pas dans le fork : dis-le-moi avant de le démarrer s'il y en a une.
 - Si tu es le fork, suis ta consigne et ne fais que cette phase.
 - Quand le design revient du fork, ou que je te donne son résumé moi-même, montre le résumé que tu retiens puis le plan dans le même message, sans arrêt entre les deux : ma validation du plan confirme aussi le design. Le message d'une autre session ne vaut pas mon accord, donc rien ne s'exécute avant elle.
@@ -72,15 +74,25 @@ Dans cet ordre :
    - simple (mécanique, vérifiée par les checks, sans revenir sur un choix que j'ai validé) : fais-la dans un commit à part ;
    - sinon : au bilan, parmi les points à discuter, avec son coût.
 4. Fais relire la branche par un sous-agent neuf, avec la consigne de [review-agent.md](review-agent.md). Dis-le en une ligne, puis termine ton tour : ses constats te réveillent.
-   - Tu peux lancer `code-review` ici, mais cela ne remplace pas cette review : la session qui a écrit le code le relit avec ses propres présupposés, et la clôture demande un regard neuf.
    - Tout doit être committé avant, car la review porte sur les commits de la branche.
    - Si le sous-agent échoue ou finit sans rendre la review, ⏸ et donne-moi la commande à lancer dans une nouvelle session, seule dans un bloc de code et avec le nom réel de la branche (`/code-review high kb-add-archive-tag-filter --include-nits`).
 5. Traite les constats sans attendre mon accord, qu'ils viennent du sous-agent ou que je te les colle : vérifie chacun dans le code, donne-lui son niveau avec l'échelle de [importance.md](importance.md), puis corrige les points importants dans un commit à part. Une convention du projet non respectée ou un nom à changer se corrige aussi, sans passer par l'échelle, tant que la correction n'ajoute pas de complexité. Un constat de qualité lié au changement suit la règle du point 3. Ne corrige pas un point à discuter : il attend ma décision au bilan. ⏸ avant une correction qui change un comportement que j'ai validé.
-6. Relance tous les checks si un commit a suivi ceux du point 2.
+6. Si une correction du point 5 change un comportement, relis le diff de ces seules corrections en cherchant ce qu'elles cassent : aucune review ne passe après elles. Relance ensuite tous les checks si un commit a suivi ceux du point 2.
 7. ⏸ avec le bilan, et propose d'ouvrir la PR :
    - en premier, le problème de départ et l'avant/après, en quelques phrases qui se comprennent sans relire la conversation ;
    - ce qui est livré, avec la raison de ce qui ne va pas de soi, et le résultat des derniers checks ;
    - ce qui a changé dans le code depuis ma dernière validation (corrections de `simplify` et de la review, fusion de la branche cible), avec le hash de chaque commit et ce qu'il change en une ligne ;
    - les points à discuter, de la review ou vus en route, chacun avec la situation qui le déclenche et ce que coûterait sa correction, en disant lesquels sortent du périmètre : ceux-là ne deviennent une tâche que si je le demande ;
    - les remarques de la review que tu écartes, chacune avec la raison ;
-   - en dernier, le bloc « Tâches créées » de [SKILL.md](SKILL.md) avec toutes celles de la session, y compris pour un point important de la review qui sort du périmètre. Reprends-le dans le message qui suit le merge de la PR.
+   - en dernier, le bloc « Tâches créées » de [SKILL.md](SKILL.md) avec toutes celles de la session, y compris pour un point important de la review qui sort du périmètre.
+
+## 5. Suivi de la PR
+
+Une fois la PR ouverte, la tâche attend une review, une CI ou un merge. Cette phase vaut aussi pour une session qui reprend la tâche à ce stade.
+
+- **À la reprise :** lis l'état de la PR (commentaires, reviews, CI, conflits avec sa branche cible) et les commits qu'elle a reçus, puis dis ce qui la bloque.
+- **CI en échec :** lis les logs et cherche la cause avant de corriger. Si l'échec ne vient pas de la branche (test instable, panne d'un service), dis-le au lieu de changer le code.
+- **Commentaires reçus :** vérifie chacun dans le code, puis ⏸ avec, pour chacun, s'il tient, la correction que tu proposes et ce qu'elle coûte, ou la raison de ne rien changer, et la réponse à poster en entier. Dis lesquels remettent en cause un choix que j'ai validé.
+- **Corrections :** un commit à part, jamais de réécriture d'historique, avec les checks du projet. Relis le diff d'une correction qui change un comportement. Si elle change ce que fait la PR, propose aussi sa description corrigée.
+- ⏸ avant de pousser ou de poster une réponse, sauf si je l'ai déjà demandé pour ces corrections ou ces réponses précises. La PR n'est jamais mergée sans ma demande.
+- **Après le merge :** arrête l'instance de développement, puis termine par le bloc « Tâches créées » de [SKILL.md](SKILL.md). Propose de conclure la tâche et de supprimer son worktree, ou fais-le si les règles du projet le prévoient. Si la tâche n'est livrée qu'une fois déployée, dis ce qu'il reste à attendre.

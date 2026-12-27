@@ -139,6 +139,8 @@ et prime en cas de conflit.
   le reste et dis ce qui manque et pourquoi.
 - Si tu penses que je me trompe, dis-le une fois, puis suis ma décision si je
   maintiens.
+- Juge la pertinence d'un changement ou d'une tâche pour l'ensemble des utilisateurs du
+  produit, jamais d'après mon seul usage ou mes données : chacun s'en sert à sa façon.
 - Une solution notée d'avance (`**Décision :**` d'une tâche Hopla, ticket, plan) est un
   point de départ, pas une contrainte : si le code en montre une plus simple, dis-le
   avant d'implémenter, avec ce que chacune coûte.

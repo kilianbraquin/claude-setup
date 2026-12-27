@@ -1,6 +1,6 @@
 ---
 name: start-task
-description: Mène une tâche de bout en bout selon son type, avec des arrêts pour validation (implémentation découpée en étapes avec review finale, exploration d'une question jusqu'à une décision, ou review des PRs de quelqu'un d'autre). À utiliser quand l'utilisateur veut débuter ou reprendre une tâche (tâche Hopla, ticket, fonctionnalité, correctif, question à explorer, PR à relire) qui dépasse une modification ou une réponse ponctuelle.
+description: Mène une tâche de bout en bout selon son type, avec des arrêts pour validation (implémentation découpée en étapes avec review finale, exploration d'une question jusqu'à une décision, review des PRs de quelqu'un d'autre, ou rédaction d'un message, d'un ticket ou d'un document). À utiliser quand l'utilisateur veut débuter ou reprendre une tâche (tâche Hopla, ticket, fonctionnalité, correctif, question à explorer, PR à relire, texte à rédiger) qui dépasse une modification ou une réponse ponctuelle.
 argument-hint: "<Hopla#id | ticket | PR | description> [contexte libre, \"design d'abord\", \"explore\"]"
 ---
 
@@ -53,9 +53,15 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 - Détermine le type de la tâche (voir Parcours) et lis le fichier de son parcours, lui seul.
 - Présente ensuite, dans cet ordre :
   1. **Le problème**, avant toute solution : qui fait quoi, ce qui se passe aujourd'hui, ce que ça coûte et à quelle fréquence. Il se comprend sans avoir lu la tâche ni le code, donc sans nom de fichier ni terme d'implémentation. Pour un travail technique (refactoring, CI, dépendances), c'est ce qui gêne ou menace celui qui développe. Une phrase suffit quand il est évident. Si ni la tâche ni le code ne le disent, demande-le-moi au lieu de l'inventer.
-  2. **Est-ce que ça vaut le coup ?** Ton avis en une ou deux phrases, qui compare la gêne et sa fréquence au coût de la solution, en distinguant les parties de la tâche qui n'ont pas la même réponse. Appuie-le sur mes données réelles quand elles existent, en lecture seule (combien de tâches, de liens ou de cas sont concernés), et dis-le quand tu n'as rien pour en juger. Pour une review, saute ce point : la PR existe déjà.
+  2. **Est-ce que ça vaut le coup ?** Ton avis en une ou deux phrases, qui compare la gêne et sa fréquence au coût de la solution, en distinguant les parties de la tâche qui n'ont pas la même réponse. Pour une review, saute ce point : la PR existe déjà.
+     - Juge pour l'ensemble des utilisateurs du produit, pas d'après mon usage : chacun a sa façon de s'en servir (volume de données, réglages, habitudes), et je n'en suis qu'un. Pars de ce que le produit permet et de ceux à qui il s'adresse.
+     - Ne va pas chercher dans mes données si le cas est fréquent. Elles peuvent montrer qu'il existe, jamais qu'il est rare ou inutile.
+     - Quand rien ne permet d'estimer la fréquence, dis-le et nomme les usages où le cas se présente, au lieu de la déduire du mien.
   3. **Le cadrage**, en quelques phrases : le type retenu, le résultat visé, ce qui reste hors périmètre, les hypothèses prises, ce que la description avait de faux, de périmé ou que tu n'as pas pu vérifier, et les questions que ni la tâche ni le code ne tranchent.
 - ⏸ avant tout design et tout plan si le problème, ou une partie, ne vaut pas le coup : dis ce que tu abandonnerais et ce que tu garderais.
+  - Pour toute la tâche, propose dans la même question de noter la raison en `**Écarté :**`, de passer la tâche en `CANCELED` et de supprimer son worktree et sa branche : le cadrage l'a déjà mise en cours, et elle le resterait sinon. Fais les trois une fois que j'ai accepté.
+  - Pour une partie, retire-la du titre et de la description une fois que j'ai accepté, et note sa raison en `**Écarté :**`.
+  - Un abandon décidé plus tard se traite de la même façon, en disant d'abord quels commits et quelles modifications seraient perdus.
 - Sinon, ⏸ seulement s'il reste une question, une hypothèse risquée ou un design à proposer. Sans rien de tout cela, enchaîne avec le parcours dans le même message : son premier arrêt me laisse corriger le cadrage.
 
 ## Parcours
@@ -65,6 +71,7 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 | Implémentation | un résultat qui change un dépôt, le cas par défaut | [implementation.md](implementation.md) |
 | Exploration | une question à trancher (« Explorer », « Comparer », « Comprendre ») ou ma demande | [exploration.md](exploration.md) |
 | Review | une ou plusieurs PRs de quelqu'un d'autre à relire | [review.md](review.md) |
+| Rédaction | un message, un ticket ou un document à produire hors d'un dépôt | [writing.md](writing.md) |
 
 - Ma demande prime sur le titre de la tâche : « explore » fait d'une tâche d'implémentation une exploration.
 - Si le type reste ambigu, pose la question à l'arrêt du cadrage.
