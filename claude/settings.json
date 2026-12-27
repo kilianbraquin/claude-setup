@@ -10,7 +10,6 @@
     "sessionUrl": false
   },
   "permissions": {
-    "allow": ["mcp__hopla"],
     "defaultMode": "auto"
   },
   "model": "opus",
