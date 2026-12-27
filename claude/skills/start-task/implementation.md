@@ -51,6 +51,7 @@ Quatre phases après le cadrage : design (optionnel), plan, exécution, clôture
   - garde-la en marche jusqu'au merge de la PR ou à l'abandon de la tâche, puis arrête-la.
 - Avant de committer une étape ou de t'arrêter sur elle, relis son diff sur ce que la review relève le plus souvent :
   - un nom nouveau pour un concept que le dépôt nomme déjà (cherche-le) ;
+  - un nom ajouté qui ne correspond pas à sa valeur : relis chaque nouveau nom avec sa seule déclaration, y compris dans le code repris d'un sous-agent ou de `simplify` ;
   - une copie d'une logique qui existe ailleurs dans le dépôt (cherche-la) ;
   - un commentaire qui décrit ce que fait le code ;
   - une ligne d'un fichier d'instructions ou d'une documentation que l'étape rend fausse.

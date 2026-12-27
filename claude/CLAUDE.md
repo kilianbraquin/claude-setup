@@ -36,6 +36,8 @@ et prime en cas de conflit.
     `keepActiveTasks`, pas `keepShownTasks`.
   - Un prédicat énonce ses cas quand il en a peu : `isActiveUnreadOrSelected`, pas
     `isLeftListed`.
+  - Un booléen porte le nom de la condition qu'il teste, pas de l'effet qu'elle a :
+    `hasProjects` pour `projects.length > 0`, pas `hasHeaders`.
   - Une fonction qui reçoit un booléen pour décider si elle agit est à scinder :
     l'appelant décide, la fonction fait une seule chose.
   - Un nom doit se comprendre sans la conversation qui l'a produit. Si tu dois
