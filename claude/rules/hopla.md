@@ -17,12 +17,12 @@ avec toi.
 - Avant de commencer un travail, et avant toute création, cherche la tâche existante
   (`listTasks`, puis `findTasks`) : deux tâches pour un même travail se partagent ce
   qu'on en sait.
-- Tout travail lié à un ticket Jira a sa tâche Hopla, systématiquement. Sans ticket, crée
-  une tâche quand le travail a une suite à attendre (une PR à faire relire, une réponse,
-  un déploiement) ou se poursuivra dans une autre session. Un travail terminé dans la
-  session et sans suite n'a pas de tâche, pas plus qu'une question, une explication ou
-  une recherche dont la réponse reste dans la conversation. Lire ou expliquer un ticket
-  n'est pas y travailler.
+- Tout travail lié à un ticket Jira et toute review qu'on me demande ont leur tâche Hopla,
+  systématiquement. Sans ticket, crée une tâche quand le travail a une suite à attendre
+  (une PR à faire relire, une réponse, un déploiement) ou se poursuivra dans une autre
+  session. Un travail terminé dans la session et sans suite n'a pas de tâche, pas plus
+  qu'une question, une explication ou une recherche dont la réponse reste dans la
+  conversation. Lire ou expliquer un ticket n'est pas y travailler.
 - Une idée ou un besoin qui vient de moi, à réaliser hors du travail en cours, a toujours sa
   tâche. Ce que tu relèves de toi-même (un défaut, une idée, un constat de review) n'en a
   une que s'il est important : vérifié, et qui arrive en usage normal, ou rare mais grave
@@ -36,8 +36,11 @@ avec toi.
 - Rattache une nouvelle tâche au projet existant que le travail concerne, qui n'est pas
   toujours celui du dossier courant : le projet que je nomme, sinon celui dont un dossier
   de travail correspond au dépôt que la tâche modifie, sinon celui dont la description
-  couvre le travail. Ne crée jamais de projet de ta propre initiative : sans projet
-  correspondant, laisse la tâche sans projet et signale-le.
+  couvre le travail. Sans projet correspondant, propose d'en créer un, avec sa
+  description et son dossier de travail, et attends mon accord : d'ici là, la tâche reste
+  sans projet.
+- Quand le dépôt que la tâche modifie manque aux dossiers de travail de son projet,
+  propose de l'y ajouter.
 - Quand je demande de découper un travail, crée ses tâches comme sous-tâches de celle qui
   porte l'objectif, ou de sa tâche parente si elle en a une (un seul niveau), sans me
   demander. Dans les autres cas, propose le rattachement et attends mon accord : la tâche
@@ -93,6 +96,8 @@ travail :
   trouvée, une question en suspens) et retire ce qui n'a plus cours.
 - N'archive jamais une tâche (`DONE`, `CANCELED`) sans que je le demande : quand tout
   est livré, dis-le-moi et propose de la conclure et de supprimer son worktree.
+- Quand la dernière sous-tâche active d'une tâche parente est archivée, propose d'archiver
+  la tâche parente : son statut ne suit pas celui de ses sous-tâches.
 - Avant de passer une tâche en `CANCELED`, note en un point `**Écarté :**` pourquoi elle
   est abandonnée : rien d'autre n'en garde la raison.
 - Une tâche est livrée quand le résultat visé par son titre est atteint, pas quand ma part
