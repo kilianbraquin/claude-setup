@@ -15,7 +15,7 @@ Pour une tâche déjà commencée, lis aussi les commits de sa branche (`git log
 
 ## Compact
 
-Quand le contexte dépasse 300k tokens, donne-moi la commande `/compact` déjà remplie, seule dans un bloc de code : tu ne peux pas la lancer toi-même. Mesure-le avec `get_usage` (`session_id: "self"`). Sans cet outil, considère le seuil dépassé avec quatre étapes ou plus, ou une phase de design. Propose-la à deux moments seulement, jamais au milieu d'une étape, entre la review et le bilan, ou pendant ma lecture du code :
+Quand le contexte dépasse 300k tokens, donne-moi la commande `/compact` déjà remplie, seule dans un bloc de code : tu ne peux pas la lancer toi-même. Mesure-le avec `get_usage` (`session_id: "self"`). Sans cet outil, considère le seuil dépassé avec quatre étapes ou plus. Propose-la à deux moments seulement :
 
 - **avec le plan :** sous le plan, avant la question. Je compacte puis je valide, ou je valide directement. À garder : le plan entier, mot pour mot, le design retenu, les options écartées, mes décisions, les tâches créées et les fichiers à relire ;
 - **avant la clôture :** une fois la dernière étape committée, ⏸ avec la commande au lieu d'enchaîner. À garder : l'objectif, les choix et ajouts validés, les écarts au plan, les points à discuter, les tâches créées et l'adresse de l'application.
