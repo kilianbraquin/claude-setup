@@ -59,8 +59,8 @@ Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Commi
    - les remarques de la review que tu écartes, chacune avec la raison ;
    - le titre de la PR et sa description en entier, selon mes instructions globales (le titre seul quand elles ne prévoient pas de description), pour que mon accord porte sur ce texte précis ;
    - en dernier, le bloc « Tâches créées » de [SKILL.md](SKILL.md) avec toutes celles de la session, y compris pour un point important de la review qui sort du périmètre.
-10. Une retouche que je demande à ma lecture fait un commit à part, pour que je ne relise qu'elle, jamais un `amend` : `git commit --fixup=<hash>` du commit qu'elle corrige, ou un commit normal si elle n'en corrige aucun ou si la branche est déjà poussée. Elle passe les checks du projet. ⏸ ensuite avec son hash et ce qu'elle change, sans refaire tout le bilan.
-    Mes retouches se relisent toutes ensemble, une seule fois : attends mon accord pour pousser ou ouvrir la PR, puis suis le tableau du point 7 avant de pousser, en partant du dernier commit qui les précède. Si cette relecture amène un commit, ⏸ avec son hash et ce qu'il change : mon accord ne le couvrait pas.
+10. Une retouche que je demande à ma lecture fait un commit à part, pour que je ne relise qu'elle, jamais un `amend` : `git commit --fixup=<hash>` du commit qu'elle corrige, ou un commit normal si elle n'en corrige aucun ou si la branche est déjà poussée. Elle passe les checks du projet. ⏸ ensuite avec son hash et ce qu'elle change, sans refaire tout le bilan, sauf si ma demande donne déjà l'accord pour pousser ou ouvrir la PR et que le titre et la description de la PR restent justes.
+    Mes retouches se relisent toutes ensemble, une seule fois : attends mon accord pour pousser ou ouvrir la PR, puis suis le tableau du point 7 avant de pousser, en partant du dernier commit qui les précède. Si cette relecture amène un commit ou un point à discuter, ⏸ avec le hash et l'effet du commit, ou le point à trancher : mon accord ne les couvrait pas.
 11. Après mon accord pour pousser ou ouvrir la PR, et avant le premier push, fonds les retouches dans leurs commits :
 
     ```sh
