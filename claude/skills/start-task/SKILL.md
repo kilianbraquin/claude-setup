@@ -80,9 +80,9 @@ Le cadrage d'une tâche à trancher répond à la question avant tout plan :
 
 - Une question sur le rendu d'une interface se tranche par la phase de design d'[implementation.md](implementation.md) : propose-la au lieu de répondre.
 - Formule la question et ce qui suffira pour y répondre, puis arrête la recherche dès que la réponse est claire.
-- Si lire ne suffit pas, fais des essais, en repartant de ceux que le worktree contient déjà, sans rien committer, et dans le worktree de la tâche s'ils écrivent dans un dépôt.
+- Si lire ne suffit pas, fais des essais, en repartant de ceux que le worktree contient déjà, sans rien committer, et dans le worktree de la tâche s'ils écrivent dans un dépôt. S'il contient des modifications qui ne sont pas clairement des essais, ⏸ avant d'y écrire, en proposant de les committer : supprimer les essais les emporterait.
 - ⏸ toujours, avec à la place de l'avis du point 2 : ta recommandation et sa raison, les autres options qui tiennent avec ce que chacune coûte (dont ne rien faire si c'en est une), ce que tu as vérifié et ce que tu supposes.
-- Une fois que j'ai tranché, note le choix en `**Décision :**` et supprime les essais, jamais le travail déjà commencé de la tâche. S'il y a quelque chose à réaliser, adapte le titre de la tâche, prépare son worktree si elle en demande un, puis suis son parcours sans refaire le cadrage. Si le choix est d'abandonner l'idée, suis l'abandon de toute la tâche décrit au cadrage complet. Sinon, propose de conclure la tâche.
+- Une fois que j'ai tranché, note le choix en `**Décision :**` et supprime les essais, jamais le travail déjà commencé de la tâche. S'il y a quelque chose à réaliser, adapte le titre de la tâche, prépare son worktree si elle en demande un, puis suis son parcours sans refaire le cadrage. Si le choix est d'abandonner l'idée, suis l'abandon de toute la tâche décrit au cadrage complet, ou l'abandon décidé plus tard si elle a déjà des commits, des modifications autres que les essais ou une PR. Sinon, propose de conclure la tâche.
 
 ## Parcours
 
