@@ -2,7 +2,7 @@
 
 Quatrième phase d'[implementation.md](implementation.md), de la dernière étape au premier push.
 
-Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Committe tout avant les points 4 et 7, qui partent des commits de la branche.
+Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Committe tout avant les points 4 et 8, qui partent des commits de la branche.
 
 1. Récupère la branche que la PR ciblera (`main` le plus souvent, avec `git fetch origin main`) et, si elle a avancé, fusionne-la dans celle de la tâche, sans rebase : la review et les checks portent alors sur ce qui sera mergé. ⏸ si un conflit oblige à choisir entre deux comportements.
 2. Lance tous les checks du projet.
@@ -12,8 +12,12 @@ Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Commi
 4. Fais relire la branche par un sous-agent neuf, avec la consigne de [review-agent.md](review-agent.md). Dis-le en une ligne, puis termine ton tour : ses constats te réveillent.
    Si le sous-agent échoue ou finit sans rendre la review, ⏸ et donne-moi la commande à lancer dans une nouvelle session, seule dans un bloc de code et avec le nom réel de la branche (`/code-review high kb-add-archive-tag-filter --include-nits --max-findings all`).
 5. Traite les constats sans attendre mon accord, qu'ils viennent du sous-agent ou que je te les colle : vérifie chacun dans le code, donne-lui son niveau avec l'échelle de [importance.md](importance.md), puis corrige les points importants dans un commit à part. Une convention du projet non respectée ou un nom à changer se corrige aussi, sans passer par l'échelle, tant que la correction n'ajoute pas de complexité. Un constat de qualité lié au changement suit la règle du point 3. Un élément jugé inutile ou trop complexe la suit aussi, sauf si je l'ai validé au plan ou à un arrêt : il va alors parmi les points à discuter, avec ce qu'on perdrait à le retirer. Ne corrige pas un point à discuter : il attend ma décision au bilan. ⏸ avant une correction qui change un comportement que j'ai validé.
-6. Si une correction du point 5 change un comportement, relis le diff de ces seules corrections en cherchant ce qu'elles cassent : aucune review ne passe après elles. Relance ensuite tous les checks si un commit a suivi ceux du point 2.
-7. Redécoupe les commits de la branche, pour que je ne lise que du code définitif. Saute ce point si elle n'a qu'un commit, ou si elle a déjà été poussée : ses commits ne se réécrivent plus.
+6. Fais lire à l'aveugle les noms que la branche ajoute, avec la section « Lecture des noms » de [review-agent.md](review-agent.md) : tu connais le contexte, donc tes noms te paraissent toujours clairs. Attends la réponse, puis compare chaque lecture à la réalité, y compris celles jugées claires.
+   - Renomme quand la lecture est fausse ou que deux lectures sont plausibles, dans un commit à part et selon mes règles de nommage. Un nom seulement jugé vague reste, si la lecture est juste.
+   - Un nom que j'ai validé au plan va parmi les points à discuter, avec celui que tu proposes.
+   - Ne recommence pas la lecture après ces renommages.
+7. Si une correction du point 5 change un comportement, relis le diff de ces seules corrections en cherchant ce qu'elles cassent : aucune review ne passe après elles. Relance ensuite tous les checks si un commit a suivi ceux du point 2.
+8. Redécoupe les commits de la branche, pour que je ne lise que du code définitif. Saute ce point si elle n'a qu'un commit, ou si elle a déjà été poussée : ses commits ne se réécrivent plus.
 
    ```sh
    git branch <branche>-before-split
@@ -24,7 +28,7 @@ Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Commi
    - Isole ce qui se survole (renommage, déplacement, fichier généré) : rien n'y change un comportement.
    - Le message suit la convention du projet. Committe avec `--no-verify` : les checks ont déjà passé sur le résultat, et un hook qui reformate changerait le code.
    - Vérifie que `git status` est propre et que `git diff <branche>-before-split` est vide. Sinon, corrige avant de continuer, ou ⏸ si tu n'y arrives pas.
-8. ⏸ avec le bilan, et propose d'ouvrir la PR. C'est là que je lis le code, pour la première fois :
+9. ⏸ avec le bilan, et propose d'ouvrir la PR. C'est là que je lis le code, pour la première fois :
    - en premier, le problème de départ et l'avant/après, en quelques phrases qui se comprennent sans relire la conversation ;
    - ce qui est livré, avec la raison de ce qui ne va pas de soi, et le résultat des derniers checks ;
    - ce qui a changé dans le comportement depuis mon essai (`simplify`, review, fusion de la branche cible), donc ce qu'il faut réessayer, ou que rien n'a changé ;
@@ -33,8 +37,8 @@ Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Commi
    - les remarques de la review que tu écartes, chacune avec la raison ;
    - le titre de la PR et sa description en entier, selon mes instructions globales (le titre seul quand elles ne prévoient pas de description), pour que mon accord porte sur ce texte précis ;
    - en dernier, le bloc « Tâches créées » de [SKILL.md](SKILL.md) avec toutes celles de la session, y compris pour un point important de la review qui sort du périmètre.
-9. Une retouche que je demande à ma lecture fait un commit à part, pour que je ne relise qu'elle, jamais un `amend` : `git commit --fixup=<hash>` du commit qu'elle corrige, ou un commit normal si elle n'en corrige aucun ou si la branche est déjà poussée. Elle passe les checks du projet et suit le point 6. ⏸ ensuite avec son hash et ce qu'elle change, sans refaire tout le bilan. Ne relance `simplify` et une review neuve que si mes retouches réécrivent une bonne part du code.
-10. Après mon accord pour pousser ou ouvrir la PR, et avant le premier push, fonds les retouches dans leurs commits :
+10. Une retouche que je demande à ma lecture fait un commit à part, pour que je ne relise qu'elle, jamais un `amend` : `git commit --fixup=<hash>` du commit qu'elle corrige, ou un commit normal si elle n'en corrige aucun ou si la branche est déjà poussée. Elle passe les checks du projet et suit le point 7. ⏸ ensuite avec son hash et ce qu'elle change, sans refaire tout le bilan. Ne relance `simplify` et une review neuve que si mes retouches réécrivent une bonne part du code.
+11. Après mon accord pour pousser ou ouvrir la PR, et avant le premier push, fonds les retouches dans leurs commits :
 
     ```sh
     git branch -f <branche>-before-split

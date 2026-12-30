@@ -40,8 +40,9 @@ Le plan reste dans la conversation : ne l'écris ni dans un fichier ni dans la t
 
 1. **Les choix de structure** qui coûteraient cher à défaire (modèle de données, contrat, dépendance, découpage du code), chacun avec sa raison : c'est ici qu'une mauvaise direction se corrige.
 2. **Les ajouts** (fichier, dépendance, composant, état, réglage, abstraction), une ligne chacun : pourquoi la tâche en a besoin et l'option plus simple que tu écartes. Un ajout dont tu ne peux pas nommer le besoin sort du plan.
-3. **Les étapes**, chacune avec son titre, pourquoi elle existe (la part du problème qu'elle règle, ou l'étape suivante qui en a besoin), ce qu'elle change et le contrat qu'elle fixe pour la suivante (colonnes, forme d'une route, types exportés), assez précisément pour que je juge la structure sans attendre le code.
-4. **La taille attendue du diff**, en ordre de grandeur. S'il s'annonce trop gros pour être lu en une fois, propose de le découper en plusieurs PRs, chacune avec sa clôture et ma lecture.
+3. **Les noms** des nouveaux concepts et de ce que plusieurs fichiers partagent (colonnes, routes, types, props, fonctions exportées), chacun avec le mot du dépôt qu'il reprend, ou la raison d'un mot nouveau : un mot se corrige ici avant de se répandre.
+4. **Les étapes**, chacune avec son titre, pourquoi elle existe (la part du problème qu'elle règle, ou l'étape suivante qui en a besoin), ce qu'elle change et le contrat qu'elle fixe pour la suivante (colonnes, forme d'une route, types exportés), assez précisément pour que je juge la structure sans attendre le code.
+5. **La taille attendue du diff**, en ordre de grandeur. S'il s'annonce trop gros pour être lu en une fois, propose de le découper en plusieurs PRs, chacune avec sa clôture et ma lecture.
 
 Pour découper :
 

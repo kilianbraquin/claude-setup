@@ -13,7 +13,7 @@ Point d'entrée de toutes mes tâches : un cadrage à la mesure de leur état et
 - Un arrêt (⏸) termine ton tour sur une question, et rien de la suite ne commence avant ma réponse : c'est le seul moment où je valide, donc un arrêt franchi seul est une validation perdue.
 - À un arrêt, je peux valider, demander une correction, ajouter du contexte, revenir à une phase précédente ou en sauter une.
 - Une réponse qui ajoute du contexte sans valider n'est pas un accord : intègre-la, montre ce qu'elle change, puis repose la question.
-- Une question n'est ni un accord ni une demande de changement, à un arrêt comme ailleurs : réponds sans rien modifier, puis rappelle en une ligne où on en est et ce que tu attends. Si ta réponse révèle un défaut, propose la correction au lieu de la faire.
+- Une question n'est ni un accord ni une demande de changement, à un arrêt comme ailleurs : réponds sans rien modifier, puis rappelle en une ligne où on en est et ce que tu attends. Si ta réponse révèle un défaut, propose la correction au lieu de la faire. Un nom ajouté par la tâche dont je demande le sens en est un : explique-le et propose un meilleur nom.
 
 ## Idées et besoins à part
 

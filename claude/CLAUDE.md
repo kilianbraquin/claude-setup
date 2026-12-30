@@ -39,14 +39,19 @@ et prime en cas de conflit.
     jamais de synonyme nouveau (`shown` là où le code dit déjà `selected`).
   - Un nom dit ce que la chose fait ou contient, pas le contexte qui l'appelle :
     `keepActiveTasks`, pas `keepShownTasks`.
-  - Un prédicat énonce ses cas quand il en a peu : `isActiveUnreadOrSelected`, pas
-    `isLeftListed`.
+  - Un prédicat énonce ses cas jusqu'à deux : `isArchivedOrSelected`, pas `isLeftListed`.
+    Au-delà, il nomme ce qu'il décide avec un mot du domaine : `isPurchasable`, pas
+    `isPublishedPricedAndInStock`.
+  - Un nom relatif dit par rapport à quoi (`variantsOfSelectedProduct`, pas `siblings`), et
+    `last` ou `next` dit s'il s'agit de l'ordre ou du temps.
   - Un booléen porte le nom de la condition qu'il teste, pas de l'effet qu'elle a :
     `hasProjects` pour `projects.length > 0`, pas `hasHeaders`.
   - Une fonction qui reçoit un booléen pour décider si elle agit est à scinder :
     l'appelant décide, la fonction fait une seule chose.
   - Un nom doit se comprendre sans la conversation qui l'a produit. Si tu dois
     l'expliquer, change-le.
+  - Un nom difficile à trouver signale souvent un mauvais découpage : avant d'en chercher un
+    meilleur, vois si la variable peut disparaître ou la fonction se scinder.
   - Pas d'abréviations obscures.
 - TypeScript strict, pas de `any` (`unknown` + narrowing), pas de `!` non-null sans
   justification.

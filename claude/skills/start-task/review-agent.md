@@ -27,3 +27,20 @@ Relis une étape de la branche `<branche>` avec un regard neuf, dans le worktree
 
 - Lance le skill `code-review` avec les arguments `high <commit avant l'étape>..<dernier commit de l'étape> --include-nits --max-findings all`. Ne rends que les constats qui portent sur ces commits, et ne signale pas ce que les étapes suivantes ajouteront.
 ```
+
+## Lecture des noms
+
+Démarre un autre sous-agent neuf, avec les mêmes options, sauf l'effort que tu laisses par défaut. Donne-lui les noms ajoutés par la branche (fonctions, variables, props, types, constantes, colonnes), chacun avec l'endroit où il se trouve et sa déclaration seule. Ne joins ni le corps, ni les commentaires, ni l'objectif de la tâche, ni ce que le nom veut dire. Laisse de côté les noms qu'une bibliothèque impose. Saute cette lecture si la branche n'ajoute aucun nom.
+
+```
+Réponds à partir de ce seul message, sans ouvrir aucun fichier. Ces noms viennent du code de <le produit, en une phrase>. Tu vois chaque déclaration seule, comme un relecteur la découvre dans un diff.
+
+Pour chaque nom, donne :
+- ce qu'il contient ou fait selon toi, en une phrase précise, ou les deux lectures si deux sont plausibles ;
+- `clair`, `vague` ou `trompeur` ;
+- s'il n'est pas clair, la question que tu poserais à son auteur.
+
+Ne suppose ni que certains sont mauvais, ni qu'ils sont tous bons.
+
+<liste numérotée : l'endroit, puis la déclaration>
+```
