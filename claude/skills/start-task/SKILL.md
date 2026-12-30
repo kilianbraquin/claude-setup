@@ -1,6 +1,6 @@
 ---
 name: start-task
-description: Point d'entrée de toute tâche, menée de bout en bout selon son état et son type, avec des arrêts pour validation (implémentation découpée en étapes avec review finale, exploration d'une question jusqu'à une décision, review des PRs de quelqu'un d'autre, ou action hors d'un dépôt comme une configuration, une démarche, une relance, un message, un ticket ou un document). À utiliser quand l'utilisateur veut débuter ou reprendre une tâche (tâche Hopla, ticket, fonctionnalité, correctif, question à explorer, PR à relire, démarche à faire, texte à rédiger) qui dépasse une modification ou une réponse ponctuelle.
+description: Point d'entrée de toute tâche, menée de bout en bout selon son état et son type, avec des arrêts pour validation (question à trancher avant tout code, implémentation découpée en étapes avec review finale, review des PRs de quelqu'un d'autre, ou action hors d'un dépôt comme une configuration, une démarche, une relance, un message, un ticket ou un document). À utiliser quand l'utilisateur veut débuter ou reprendre une tâche (tâche Hopla, ticket, fonctionnalité, correctif, question à trancher, PR à relire, démarche à faire, texte à rédiger) qui dépasse une modification ou une réponse ponctuelle.
 argument-hint: "<Hopla#id | ticket | PR | description> [contexte libre, \"design d'abord\", \"explore\"]"
 ---
 
@@ -50,10 +50,11 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 - La demande nomme la tâche (`Hopla#22`, une clé de ticket ou une description) et peut porter du contexte libre. Demande la tâche si elle n'en nomme aucune.
 - Applique les règles Hopla de mes instructions (tâche, titre de session, worktree, dépendances) avant de lire le code.
 - Quand le worktree `hopla-<id>` n'existe pas, cherche avant de le créer si la tâche a déjà une branche, locale ou distante (`git fetch`, puis le lien de sa PR, la clé de son ticket ou les mots de son titre, traduits en anglais, dans `git branch -a`) : une branche neuve ferait passer une tâche commencée pour neuve, et son travail serait refait. Si elle en a une, bascule dessus dans le nouveau worktree (`git switch <branche>`) et supprime la branche vide qu'il a créée, au lieu de renommer celle-ci. ⏸ si plusieurs branches peuvent être la sienne, ou si elle est déjà ouverte dans un autre checkout.
-- Détermine l'état de la tâche d'après ses traces (branche, modifications non committées, PR, description), car son statut seul ne le dit pas, puis son type (voir Parcours), et lis le fichier de ce parcours, lui seul. L'état décide de la suite :
-  - **Neuve :** fais le cadrage complet ci-dessous.
+- Détermine l'état de la tâche d'après ses traces (branche, modifications non committées, PR, description), car son statut seul ne le dit pas. L'état décide de la suite :
+  - **Neuve :** fais le cadrage complet ci-dessous, avec « Question à trancher » si elle demande de décider.
   - **Commencée :** dis en quelques lignes où elle en est, ce qui a changé depuis et ce qui reste, puis reprends son parcours à cette phase. Ne reviens sur le problème et sa valeur que si un changement les remet en cause.
   - **PR de la tâche ouverte :** va droit au suivi de la PR ([implementation.md](implementation.md)), ou à la suite de la review ([review.md](review.md)) si c'est celle de quelqu'un d'autre que tu as déjà relue et que sa branche `kb-review-<numéro>` existe encore. Sans cette branche, la review repart de sa préparation, même si des commentaires sont déjà postés sur la PR : la première a été remise à zéro.
+- Détermine ensuite le type de la tâche (voir Parcours) et lis le fichier de ce parcours, lui seul. Pour une tâche à trancher, attends que la réponse soit connue.
 
 ### Cadrage complet
 
@@ -71,16 +72,24 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
   - Un abandon décidé plus tard suit les parties 2 et 4 à 6 de [reset-task](../reset-task/SKILL.md), que tu lis à ce moment-là : l'inventaire, l'arrêt avec la liste, la suppression et le bilan. Garde cependant la description et les liens de la tâche, note la raison en `**Écarté :**` et passe-la en `CANCELED`, sans archiver la session ni donner la commande de reprise. Si une autre session bloque la suppression, dis-moi laquelle au lieu de proposer `/reset-task`.
 - Sinon, ⏸ seulement s'il reste une question, une hypothèse risquée ou un design, que tu proposes ou que j'ai demandé. Sans rien de tout cela, enchaîne avec le parcours dans le même message : son premier arrêt me laisse corriger le cadrage.
 
+### Question à trancher
+
+Quand la tâche demande de décider (« Explorer », « Comparer », « Comprendre ») ou que je demande d'explorer, le cadrage répond à la question avant tout plan :
+
+- Une question sur le rendu d'une interface se tranche par la phase de design d'[implementation.md](implementation.md) : propose-la au lieu de répondre.
+- Formule la question et ce qui suffira pour y répondre, puis arrête la recherche dès que la réponse est claire.
+- Si lire ne suffit pas, fais des essais, sans rien committer, et dans le worktree de la tâche s'ils écrivent dans un dépôt.
+- ⏸ toujours, avec à la place de l'avis du point 2 : ta recommandation et sa raison, les autres options qui tiennent avec ce que chacune coûte (dont ne rien faire si c'en est une), ce que tu as vérifié et ce que tu supposes.
+- Une fois que j'ai tranché, note le choix en `**Décision :**` et supprime les essais. S'il y a quelque chose à réaliser, adapte le titre de la tâche, prépare son worktree si elle en demande un, puis suis son parcours sans refaire le cadrage. Si le choix est d'abandonner l'idée, suis l'abandon de toute la tâche décrit au cadrage complet. Sinon, propose de conclure la tâche.
+
 ## Parcours
 
 | Type | Reconnu à | Parcours |
 | --- | --- | --- |
 | Implémentation | un résultat qui change un dépôt | [implementation.md](implementation.md) |
-| Exploration | une question à trancher (« Explorer », « Comparer », « Comprendre ») ou ma demande | [exploration.md](exploration.md) |
 | Review | une ou plusieurs PRs de quelqu'un d'autre à relire | [review.md](review.md) |
 | Action | un résultat hors d'un dépôt : une configuration, une démarche, une relance, un message, un ticket ou un document | [action.md](action.md) |
 
-- Ma demande prime sur le titre de la tâche : « explore » fait d'une tâche d'implémentation une exploration.
 - Si aucun type ne correspond clairement, pose la question à l'arrêt du cadrage au lieu d'en choisir un par défaut.
 - Si un skill disponible couvre une partie du travail, utilise-le pour cette partie. `start-task` garde la tâche Hopla, le cadrage, les arrêts et la conclusion : un skill appelé peut ajouter un arrêt, jamais en faire sauter un.
 - Après un résumé de la conversation (compaction), relis le fichier du parcours avant de continuer, et [closing.md](closing.md) si la clôture a commencé : Claude Code ne rattache que ce fichier-ci. Pour une implémentation dont le plan est validé, redonne aussi les étapes qui restent, avec leurs arrêts et leurs contrats, puis continue sans nouvel arrêt. Si le résumé n'a pas gardé le plan en entier, refais-le comme à la reprise d'une tâche, avec son arrêt. Un plan que je n'ai pas encore validé attend toujours mon accord.
