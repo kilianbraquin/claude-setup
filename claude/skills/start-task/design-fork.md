@@ -11,7 +11,9 @@ Ce worktree s'appelle `hopla-<id>-design`. Si la tâche a plusieurs forks de des
 ```
 Tu es le fork de design de Hopla#<id>. Ne fais que la phase de design du skill `start-task`, toi-même, sans démarrer un autre fork. La session d'origine garde la tâche Hopla, le plan et l'exécution.
 
-À concevoir : <l'élément ou la question, le problème à résoudre et sa fréquence, ce qui est déjà décidé, ce qui est hors périmètre>
+À concevoir : <l'élément ou la question>
+
+Besoin, que j'ai confirmé : <le besoin tel que je l'ai confirmé, corrections comprises : le problème et sa fréquence, ce qui est figé, ce qui est hors périmètre>
 
 [Interface]
 - Crée d'abord ton propre worktree jetable, avec `EnterWorktree` et `name: "<nom du worktree>"`, sans en renommer la branche.

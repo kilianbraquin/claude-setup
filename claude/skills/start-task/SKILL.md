@@ -70,7 +70,7 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
   - Pour toute la tâche, propose dans la même question de noter la raison en `**Écarté :**`, de passer la tâche en `CANCELED` et de supprimer son worktree et sa branche : le cadrage l'a déjà mise en cours, et elle le resterait sinon. Fais les trois une fois que j'ai accepté.
   - Pour une partie, retire-la du titre et de la description une fois que j'ai accepté, et note sa raison en `**Écarté :**`.
   - Un abandon décidé plus tard se traite de la même façon, mais supprime tout ce que la tâche a créé : sa PR (à fermer), ses branches locales et distantes (dont `<branche>-before-split`), ses worktrees (dont ceux de design) et son instance de développement. ⏸ d'abord avec cette liste et ce qui serait perdu : les commits, les modifications non committées et les fichiers ignorés par git (`.env`, base locale). Ne touche ni à ce qui vient de quelqu'un d'autre, ni à ce qui sert à une autre tâche, ni à un worktree qu'une autre session occupe.
-- Sinon, ⏸ seulement s'il reste une question, une hypothèse risquée ou un design à proposer. Sans rien de tout cela, enchaîne avec le parcours dans le même message : son premier arrêt me laisse corriger le cadrage.
+- Sinon, ⏸ seulement s'il reste une question, une hypothèse risquée ou un design, que tu proposes ou que j'ai demandé. Sans rien de tout cela, enchaîne avec le parcours dans le même message : son premier arrêt me laisse corriger le cadrage.
 
 ## Parcours
 
