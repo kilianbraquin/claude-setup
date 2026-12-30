@@ -50,9 +50,10 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 - La demande nomme la tâche (`Hopla#22`, une clé de ticket ou une description) et peut porter du contexte libre. Demande la tâche si elle n'en nomme aucune.
 - Applique les règles Hopla de mes instructions (tâche, titre de session, worktree, dépendances) avant de lire le code.
 - Quand le worktree `hopla-<id>` n'existe pas, cherche avant de le créer si la tâche a déjà une branche, locale ou distante (`git fetch`, puis le lien de sa PR, la clé de son ticket ou les mots de son titre, traduits en anglais, dans `git branch -a`) : une branche neuve ferait passer une tâche commencée pour neuve, et son travail serait refait. Celle d'une de ses sous-tâches ou de ses sœurs, qui partage souvent la clé de son ticket, n'est pas la sienne. Si elle n'en a aucune et que ses sous-tâches couvrent tout son résultat, ne crée pas de worktree : elle est découpée. Si elle en a une, bascule dessus dans le nouveau worktree (`git switch <branche>`) et supprime la branche vide qu'il a créée, au lieu de renommer celle-ci. ⏸ si plusieurs branches peuvent être la sienne, ou si elle est déjà ouverte dans un autre checkout.
-- Détermine l'état de la tâche d'après ses traces (branche, modifications non committées, PR, description), car son statut seul ne le dit pas. L'état décide de la suite :
+- Détermine l'état de la tâche d'après ses traces (branche, modifications non committées, PR, description), car son statut seul ne le dit pas. L'état décide de la suite, et « À trancher » l'emporte sur les autres :
+  - **À trancher** (je demande d'explorer, ou la tâche demande de décider, « Explorer », « Comparer », « Comprendre », et le choix n'y est pas encore noté) **:** fais le cadrage complet avec « Question à trancher ».
   - **Découpée** (des sous-tâches qui couvrent tout son résultat, et aucune branche à elle) **:** dis où en est chaque sous-tâche et ce que chacune attend, puis donne la commande de la prochaine à débuter (`/start-task Hopla#<id>`), seule dans un bloc de code. Si toutes sont archivées, propose de conclure la tâche.
-  - **Neuve :** fais le cadrage complet ci-dessous, avec « Question à trancher » si elle demande de décider.
+  - **Neuve :** fais le cadrage complet ci-dessous.
   - **Commencée :** dis en quelques lignes où elle en est, ce qui a changé depuis et ce qui reste, puis reprends son parcours à cette phase. Ne reviens sur le problème et sa valeur que si un changement les remet en cause.
   - **PR de la tâche ouverte :** va droit au suivi de la PR ([implementation.md](implementation.md)), ou à la suite de la review ([review.md](review.md)) si c'est celle de quelqu'un d'autre que tu as déjà relue et que sa branche `kb-review-<numéro>` existe encore. Sans cette branche, la review repart de sa préparation, même si des commentaires sont déjà postés sur la PR : la première a été remise à zéro.
 - Détermine ensuite le type de la tâche (voir Parcours) et lis le fichier de ce parcours, lui seul. Pour une tâche à trancher, attends que la réponse soit connue.
@@ -75,13 +76,13 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 
 ### Question à trancher
 
-Quand la tâche demande de décider (« Explorer », « Comparer », « Comprendre ») ou que je demande d'explorer, le cadrage répond à la question avant tout plan :
+Le cadrage d'une tâche à trancher répond à la question avant tout plan :
 
 - Une question sur le rendu d'une interface se tranche par la phase de design d'[implementation.md](implementation.md) : propose-la au lieu de répondre.
 - Formule la question et ce qui suffira pour y répondre, puis arrête la recherche dès que la réponse est claire.
-- Si lire ne suffit pas, fais des essais, sans rien committer, et dans le worktree de la tâche s'ils écrivent dans un dépôt.
+- Si lire ne suffit pas, fais des essais, en repartant de ceux que le worktree contient déjà, sans rien committer, et dans le worktree de la tâche s'ils écrivent dans un dépôt.
 - ⏸ toujours, avec à la place de l'avis du point 2 : ta recommandation et sa raison, les autres options qui tiennent avec ce que chacune coûte (dont ne rien faire si c'en est une), ce que tu as vérifié et ce que tu supposes.
-- Une fois que j'ai tranché, note le choix en `**Décision :**` et supprime les essais. S'il y a quelque chose à réaliser, adapte le titre de la tâche, prépare son worktree si elle en demande un, puis suis son parcours sans refaire le cadrage. Si le choix est d'abandonner l'idée, suis l'abandon de toute la tâche décrit au cadrage complet. Sinon, propose de conclure la tâche.
+- Une fois que j'ai tranché, note le choix en `**Décision :**` et supprime les essais, jamais le travail déjà commencé de la tâche. S'il y a quelque chose à réaliser, adapte le titre de la tâche, prépare son worktree si elle en demande un, puis suis son parcours sans refaire le cadrage. Si le choix est d'abandonner l'idée, suis l'abandon de toute la tâche décrit au cadrage complet. Sinon, propose de conclure la tâche.
 
 ## Parcours
 
