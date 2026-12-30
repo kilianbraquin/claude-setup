@@ -17,7 +17,7 @@ Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Commi
    - un nom à changer, ou un élément inutile ou trop complexe, que j'ai validé au plan ou à un arrêt : à discuter au bilan, avec ce que tu proposes et ce qu'on y perdrait ;
    - une convention du projet non respectée ou un autre nom à changer, si la correction n'ajoute pas de complexité : corrige ;
    - un autre constat de qualité, dont un élément inutile ou trop complexe : la règle du point 3 ;
-   - un point important selon l'échelle de [importance.md](importance.md) : corrige ;
+   - un point important selon l'échelle de [importance.md](importance.md) : corrige s'il est dans le périmètre, sinon suis « Idées et besoins à part » de [SKILL.md](SKILL.md) ;
    - un point à discuter selon cette échelle : corrige si tu le recommandes, qu'il est confirmé et dans le périmètre, qu'une seule solution est valable et que la correction ne touche ni à ce que j'ai validé, ni à un texte affiché à l'utilisateur. Sinon, il attend ma décision au bilan.
 
    Les corrections ont leurs propres commits, dont un par point à discuter corrigé. ⏸ avant une correction qui change un comportement que j'ai validé.
