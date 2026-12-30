@@ -1,12 +1,12 @@
 ---
 name: start-task
-description: Mène une tâche de bout en bout selon son type, avec des arrêts pour validation (implémentation découpée en étapes avec review finale, exploration d'une question jusqu'à une décision, review des PRs de quelqu'un d'autre, ou rédaction d'un message, d'un ticket ou d'un document). À utiliser quand l'utilisateur veut débuter ou reprendre une tâche (tâche Hopla, ticket, fonctionnalité, correctif, question à explorer, PR à relire, texte à rédiger) qui dépasse une modification ou une réponse ponctuelle.
+description: Point d'entrée de toute tâche, menée de bout en bout selon son état et son type, avec des arrêts pour validation (implémentation découpée en étapes avec review finale, exploration d'une question jusqu'à une décision, review des PRs de quelqu'un d'autre, ou action hors d'un dépôt comme une configuration, une démarche, une relance, un message, un ticket ou un document). À utiliser quand l'utilisateur veut débuter ou reprendre une tâche (tâche Hopla, ticket, fonctionnalité, correctif, question à explorer, PR à relire, démarche à faire, texte à rédiger) qui dépasse une modification ou une réponse ponctuelle.
 argument-hint: "<Hopla#id | ticket | PR | description> [contexte libre, \"design d'abord\", \"explore\"]"
 ---
 
 # Start task
 
-Mène une tâche en deux temps : un cadrage commun à toutes, puis le parcours de son type. Ce skill complète mes instructions globales, qui restent valables (Hopla, Git, validation).
+Point d'entrée de toutes mes tâches : un cadrage à la mesure de leur état et de leur type, puis le parcours de ce type. Ce skill complète mes instructions globales, qui restent valables (Hopla, Git, validation).
 
 ## Arrêts
 
@@ -48,12 +48,18 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 
 - La demande nomme la tâche (`Hopla#22`, une clé de ticket ou une description) et peut porter du contexte libre. Demande la tâche si elle n'en nomme aucune.
 - Applique les règles Hopla de mes instructions (tâche, titre de session, worktree, dépendances) avant de lire le code.
-- Lis les fichiers d'instructions des paquets concernés, puis le code que la tâche touche.
-- Ne prends pas la description de la tâche pour acquise, elle a pu être écrite par un agent ou avant d'autres changements : vérifie dans le code actuel chaque cause, contrainte et risque dont la solution dépend, et si le problème existe encore. Corrige ensuite la description là où elle est fausse ou périmée.
-- Détermine le type de la tâche (voir Parcours) et lis le fichier de son parcours, lui seul.
+- Détermine l'état de la tâche d'après ses traces (branche, modifications non committées, PR, description), car son statut seul ne le dit pas, puis son type (voir Parcours), et lis le fichier de ce parcours, lui seul. L'état décide de la suite :
+  - **Neuve :** fais le cadrage complet ci-dessous.
+  - **Commencée :** dis en quelques lignes où elle en est, ce qui a changé depuis et ce qui reste, puis reprends son parcours à cette phase. Ne reviens sur le problème et sa valeur que si un changement les remet en cause.
+  - **PR de la tâche ouverte :** va droit au suivi de la PR ([implementation.md](implementation.md)), ou à la suite de la review ([review.md](review.md)) si c'est celle de quelqu'un d'autre que tu as déjà relue.
+
+### Cadrage complet
+
+- Lis ce que la tâche touche : les fichiers d'instructions des paquets concernés puis le code, ou les pages et les fils liés quand elle ne touche aucun dépôt.
+- Ne prends pas la description de la tâche pour acquise, elle a pu être écrite par un agent ou avant d'autres changements : vérifie dans l'état actuel (le code, le plus souvent) chaque cause, contrainte et risque dont la solution dépend, et si le problème existe encore. Corrige ensuite la description là où elle est fausse ou périmée.
 - Présente ensuite, dans cet ordre :
-  1. **Le problème**, avant toute solution : qui fait quoi, ce qui se passe aujourd'hui, ce que ça coûte et à quelle fréquence. Il se comprend sans avoir lu la tâche ni le code, donc sans nom de fichier ni terme d'implémentation. Pour un travail technique (refactoring, CI, dépendances), c'est ce qui gêne ou menace celui qui développe. Une phrase suffit quand il est évident. Si ni la tâche ni le code ne le disent, demande-le-moi au lieu de l'inventer.
-  2. **Est-ce que ça vaut le coup ?** Ton avis en une ou deux phrases, qui compare la gêne et sa fréquence au coût de la solution, en distinguant les parties de la tâche qui n'ont pas la même réponse. Pour une review, saute ce point : la PR existe déjà.
+  1. **Le problème**, avant toute solution : qui fait quoi, ce qui se passe aujourd'hui, ce que ça coûte et à quelle fréquence. Il se comprend sans avoir lu la tâche ni le code, donc sans nom de fichier ni terme d'implémentation. Pour un travail technique (refactoring, CI, dépendances), c'est ce qui gêne ou menace celui qui développe. Une phrase suffit quand il est évident, comme pour la plupart des actions. Si ni la tâche ni le code ne le disent, demande-le-moi au lieu de l'inventer.
+  2. **Est-ce que ça vaut le coup ?** Ton avis en une ou deux phrases, qui compare la gêne et sa fréquence au coût de la solution, en distinguant les parties de la tâche qui n'ont pas la même réponse. Saute ce point pour une review (la PR existe déjà) et pour une action (la question coûte souvent plus que l'action), sauf si elle te semble inutile.
      - Juge pour l'ensemble des utilisateurs du produit, pas d'après mon usage : chacun a sa façon de s'en servir (volume de données, réglages, habitudes), et je n'en suis qu'un. Pars de ce que le produit permet et de ceux à qui il s'adresse.
      - Ne va pas chercher dans mes données si le cas est fréquent. Elles peuvent montrer qu'il existe, jamais qu'il est rare ou inutile.
      - Quand rien ne permet d'estimer la fréquence, dis-le et nomme les usages où le cas se présente, au lieu de la déduire du mien.
@@ -68,11 +74,12 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 
 | Type | Reconnu à | Parcours |
 | --- | --- | --- |
-| Implémentation | un résultat qui change un dépôt, le cas par défaut | [implementation.md](implementation.md) |
+| Implémentation | un résultat qui change un dépôt | [implementation.md](implementation.md) |
 | Exploration | une question à trancher (« Explorer », « Comparer », « Comprendre ») ou ma demande | [exploration.md](exploration.md) |
 | Review | une ou plusieurs PRs de quelqu'un d'autre à relire | [review.md](review.md) |
-| Rédaction | un message, un ticket ou un document à produire hors d'un dépôt | [writing.md](writing.md) |
+| Action | un résultat hors d'un dépôt : une configuration, une démarche, une relance, un message, un ticket ou un document | [action.md](action.md) |
 
 - Ma demande prime sur le titre de la tâche : « explore » fait d'une tâche d'implémentation une exploration.
-- Si le type reste ambigu, pose la question à l'arrêt du cadrage.
+- Si aucun type ne correspond clairement, pose la question à l'arrêt du cadrage au lieu d'en choisir un par défaut.
+- Si un skill disponible couvre une partie du travail, utilise-le pour cette partie. `start-task` garde la tâche Hopla, le cadrage, les arrêts et la conclusion : un skill appelé peut ajouter un arrêt, jamais en faire sauter un.
 - Après un résumé de la conversation (compaction), relis le fichier du parcours avant de continuer : Claude Code ne rattache que ce fichier-ci. Pour une implémentation dont le plan est validé, redonne aussi les étapes qui restent, avec leurs arrêts et leurs contrats, puis continue sans nouvel arrêt. Si le résumé n'a pas gardé le plan en entier, refais-le comme à la reprise d'une tâche, avec son arrêt.

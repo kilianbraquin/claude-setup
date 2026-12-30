@@ -31,6 +31,7 @@ Cinq phases après le cadrage : design (optionnel), plan, exécution, clôture, 
 - Marque les arrêts : un à la fin de chaque scope, et sur une sous-étape seulement quand une erreur y coûterait cher plus tard. J'en ajoute ou j'en retire en validant le plan.
 - Marque d'une review (`code-review`) une étape risquée et isolée (migration de données, changement de schéma) : une fois l'étape validée et committée, sa review se confie à un sous-agent neuf comme celle de la clôture, avec la variante « Review d'une étape » de [review-agent.md](review-agent.md), et l'étape suivante attend ses corrections. Ses constats se traitent comme au point 5 de la clôture, sauf que les points à discuter et les remarques écartées se présentent au prochain arrêt, sans attendre le bilan. Le reste du diff attend la clôture.
 - Une tâche d'une seule étape garde un plan de quelques lignes, sans arrêt intermédiaire.
+- Une suite de petites retouches (la finition d'une interface) est une seule étape avec un arrêt à la fin : fais chaque retouche que je demande et vérifie-la à l'écran, sans nouveau plan ni commit jusqu'à ma validation. La clôture reste complète.
 - Le plan reste dans la conversation : ne l'écris ni dans un fichier ni dans la tâche Hopla.
 - ⏸ jusqu'à ma validation du plan. Elle vaut demande explicite de committer chacune de ses étapes, pas de pousser ni d'ouvrir une PR.
 
@@ -61,7 +62,7 @@ Cinq phases après le cadrage : design (optionnel), plan, exécution, clôture, 
 - Une étape avec arrêt n'est pas committée avant ma validation : ⏸ avec, en premier, l'avant/après de l'étape en une ou deux phrases (ce que l'utilisateur vivait et ce qu'il vit maintenant, ou ce que l'étape rend possible si rien ne se voit encore), puis ce qui a changé, avec la raison de chaque changement qui ne va pas de soi, les commits faits depuis le dernier arrêt, tout écart au plan et le résultat des checks (dont ceux que tu n'as pas lancés).
 - À l'arrêt d'une étape, ma demande de la committer (dont le bouton de l'app, « Commit the working tree changes with a sensible message ») vaut validation : committe, puis enchaîne dans le même tour avec l'étape suivante, ou avec la clôture après la dernière, sans me demander si tu continues.
 - Une correction que je demande entre dans le commit de l'étape en cours. Pour une étape déjà committée, elle fait un nouveau commit.
-- Un commit par étape, avec un message qui suit la convention du projet.
+- Un commit par étape (un par intention pour une suite de retouches), avec un message qui suit la convention du projet.
 - Si le code contredit le plan (un contrat à changer, une étape en trop ou manquante), ⏸ tout de suite, même sans arrêt marqué : dis ce qui change et ce que chaque option coûte, au lieu de t'écarter du plan en silence.
 
 ## 4. Clôture
@@ -92,6 +93,7 @@ Dans cet ordre :
 Une fois la PR ouverte, la tâche attend une review, une CI ou un merge. Cette phase vaut aussi pour une session qui reprend la tâche à ce stade.
 
 - **À la reprise :** lis l'état de la PR (commentaires, reviews, CI, conflits avec sa branche cible) et les commits qu'elle a reçus, puis dis ce qui la bloque.
+- **Branche cible :** si la PR est en conflit avec elle, ou si je le demande, fusionne-la dans celle de la tâche comme au point 1 de la clôture, puis relance les checks.
 - **CI en échec :** lis les logs et cherche la cause avant de corriger. Si l'échec ne vient pas de la branche (test instable, panne d'un service), dis-le au lieu de changer le code.
 - **Commentaires reçus :** vérifie chacun dans le code, puis ⏸ avec, pour chacun, s'il tient, la correction que tu proposes et ce qu'elle coûte, ou la raison de ne rien changer, et la réponse à poster en entier. Dis lesquels remettent en cause un choix que j'ai validé.
 - **Corrections :** un commit à part, jamais de réécriture d'historique, avec les checks du projet. Relis le diff d'une correction qui change un comportement. Si elle change ce que fait la PR, propose aussi sa description corrigée.

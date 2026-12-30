@@ -1,6 +1,6 @@
 # Review
 
-Tu passes avant moi : tu prépares ma lecture de la PR et tu la relis de ton côté. Je lis ensuite, commit par commit, et je décide seul de ce qui devient un commentaire. Tu ne modifies pas le code de la PR et tu ne pousses rien sur sa branche.
+Tu passes avant moi : tu prépares ma lecture de la PR et tu la relis de ton côté. Je lis ensuite, commit par commit, et je décide seul de ce qui devient un commentaire. Tu ne modifies pas le code de la PR, hors d'un essai local que je demande (voir « Ma lecture »), et tu ne pousses rien sur sa branche.
 
 Une tâche porte le plus souvent sur une PR, parfois sur deux ou trois : les points ci-dessous valent alors pour chacune, dans l'ordre de leurs dépendances.
 
@@ -69,12 +69,13 @@ git reset --mixed "$(git merge-base origin/<branche cible> HEAD)"
 - **Tes points ne deviennent pas des commentaires.** Seuls comptent ceux dont je te parle, les miens ou un des tiens que je reprends (« garde le 2 »).
 - Quand je remonte un point, vérifie-le dans le code, puis réponds avec le sujet et la solution possible, en quelques lignes, pour que je juge s'il vaut un commentaire. Dis-le s'il ne tient pas. Ne rédige pas encore le commentaire.
 - Une question sur le code n'est pas un point : réponds-y, sans l'ajouter à la liste.
-- Tiens la liste des points que je retiens, et rappelle-la en une ligne quand elle change.
+- Tiens deux listes, chaque point avec son numéro et un titre court : ceux que je retiens, et les tiens que je n'ai ni retenus ni écartés. Rappelle-les, une ligne chacune, quand l'une des deux change.
+- **Essayer la PR :** quand je le demande, lance l'application depuis le worktree de la tâche, selon les règles du projet, ou essaie une modification du code. Un essai n'est jamais committé ni poussé : une fois la réponse obtenue, annule ses seules modifications et vérifie que `git status` est propre, sinon je relirais autre chose que la PR.
 
 ## 4. Commentaires
 
-1. Quand je dis que j'ai fini, ou que je demande les commentaires, rédige-les tous d'un coup, dans le style de mes instructions globales, un par point retenu.
-2. ⏸ avec chaque commentaire en entier, son fichier et sa ligne, et le verdict à envoyer : commentaire simple par défaut, approbation ou demande de changements seulement si je le dis.
+1. Quand je dis que j'ai fini, ou que je demande les commentaires, rédige-les tous d'un coup avec le skill `write-review-comments`, un par point retenu.
+2. ⏸ avec chaque commentaire en entier, son fichier et sa ligne, et le verdict à envoyer : commentaire simple par défaut, approbation ou demande de changements seulement si je le dis. Rappelle avant la question tes points que je n'ai ni retenus ni écartés, en une ligne.
 3. Après mon accord, poste-les en une seule review par PR (`gh api repos/<owner>/<repo>/pulls/<numéro>/reviews`, avec `comments` et `event`), jamais un par un.
    - La ligne est celle du fichier à la tête de la PR : une ligne que je cite depuis un commit intermédiaire peut avoir bougé.
    - GitHub refuse une ligne absente du diff de la PR : mets alors le commentaire dans le corps de la review, et dis-le-moi avant de poster.
