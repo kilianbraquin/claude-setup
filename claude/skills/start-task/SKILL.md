@@ -17,12 +17,12 @@ Point d'entrée de toutes mes tâches : un cadrage à la mesure de leur état et
 
 ## Idées et besoins à part
 
-La session réalise une seule tâche. Une idée ou un besoin qui apparaît en route, et dont le résultat visé par la tâche n'a pas besoin, reste hors d'elle. Une amélioration de qualité liée au changement n'est pas à part : elle suit la règle de périmètre de mes instructions globales et se fait dans la tâche (voir [implementation.md](implementation.md)). Pour le reste, l'origine de l'idée détermine si elle devient sa propre tâche Hopla :
+La session réalise une seule tâche. Une idée ou un besoin qui apparaît en route, et dont le résultat visé par la tâche n'a pas besoin, reste hors d'elle. Une amélioration de qualité que la règle de périmètre de mes instructions globales inclut dans le travail n'est pas à part : elle se fait dans la tâche (voir [implementation.md](implementation.md)). Pour le reste, l'origine de l'idée détermine si elle devient sa propre tâche Hopla :
 
 - **De ma part :** toujours une tâche.
 - **De la tienne** (une idée, un constat d'une review ou de `simplify`, un défaut vu en lisant le code) : vérifie-le, puis donne-lui son niveau avec l'échelle de [importance.md](importance.md).
   - Important : une tâche, s'il vaut une session à lui seul. Sinon, une ligne au bilan.
-  - À discuter : pas de tâche, mais une ligne au bilan avec la situation qui le déclenche et ce que coûterait sa correction. Je décide s'il devient une tâche.
+  - À discuter : pas de tâche, mais une ligne au bilan avec la situation qui le déclenche et ce que coûterait sa correction. Je décide s'il devient une tâche. Une amélioration de qualité que tu recommandes y donne aussi son gain et ce que tu suggères : la faire maintenant dans la tâche si elle n'alourdit pas la lecture de la PR, ou créer une tâche Hopla si elle est lourde, risquée ou loin du sujet. Sans réponse de ma part, ne fais ni l'un ni l'autre.
   - Écarté : pas de tâche, la raison au bilan.
 
 Pour une tâche à créer :
