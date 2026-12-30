@@ -9,7 +9,7 @@ Une tâche porte le plus souvent sur une PR, parfois sur deux ou trois : les poi
 Fais tout ce qui suit avant de t'arrêter.
 
 1. **Analyse :** lis chaque PR (description, diff, commentaires et reviews déjà postés, état de la CI) et chaque ticket lié. Lis aussi le code autour du diff quand il faut le comprendre.
-2. **Description :** décris le changement simplement, selon la règle du résumé d'une description Hopla (une ou deux phrases : ce que fait la PR et pourquoi), et reprends ce texte dans la tâche. Avec plusieurs PRs, donne un seul résumé pour l'ensemble, puis le rôle de chacune en une ligne.
+2. **Description :** décris le changement simplement, en une ou deux phrases (ce que fait la PR, pourquoi et qui demande la review), et reprends ce texte dans la tâche. Avec plusieurs PRs, donne un seul résumé pour l'ensemble, puis le rôle de chacune en une ligne.
 3. **Branche de review :** crée-la et répartis-y le diff en commits, comme décrit plus bas.
 4. **Ta review :** elle répond d'abord à deux questions, la demande est-elle traitée et la PR casse-t-elle quelque chose, puis cherche les autres problèmes. Suis « Ta review » plus bas.
 
