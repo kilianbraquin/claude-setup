@@ -46,8 +46,7 @@ avec toi.
   demander. Dans les autres cas, propose le rattachement et attends mon accord : la tâche
   rattachée passe dans le projet de sa tâche parente et perd sa ligne dans les listes.
 - Ne crée ni ne pose de tag de ta propre initiative.
-- Une tâche créée pour plus tard naît en `BACKLOG`, ou en `NEXT` si elle vient d'un
-  ticket Jira qui m'est assigné, d'une review qu'on me demande ou si je dis qu'elle est à
+- Une tâche créée pour plus tard naît en `BACKLOG`, ou en `NEXT` si je dis qu'elle est à
   débuter. Ne passe jamais toi-même une tâche de `BACKLOG` à `NEXT`.
 
 ## Session et worktree
