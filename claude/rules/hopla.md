@@ -136,10 +136,10 @@ travail :
   - Une question tranchée devient une décision ou disparaît.
 
   ```markdown
-  Afficher pendant le chargement de la page suivante de regarder-tv-direct un nombre de skeletons cohérent avec les programmes attendus.
+  Afficher pendant le chargement de la page suivante du catalogue un nombre de skeletons cohérent avec les produits attendus.
 
   ### Contexte
 
-  - **Cause :** dans `ProgramsPager`, le `setState` qui suit l'`await` sort de la transition.
+  - **Cause :** dans `ProductList`, le `setState` qui suit l'`await` sort de la transition.
   - **Contrainte :** les skeletons n'ont aucun fond, le problème ne se voit pas à l'œil.
   ```
