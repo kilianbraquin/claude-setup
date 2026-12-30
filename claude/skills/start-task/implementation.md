@@ -79,9 +79,9 @@ Chaque PR devient une sous-tâche, réalisée dans sa propre session avec un con
 - Présente la liste ordonnée des PRs, sans leurs étapes, car la première change souvent la suite. Pour chacune : le résultat visé, pourquoi elle peut être livrée seule, les PRs dont elle dépend et la raison, et si elle est facultative. Donne aussi les choix de structure communs à plusieurs PRs.
 - ⏸ jusqu'à ma validation du découpage. Si je le refuse, fais ici le plan complet.
 - Ma validation vaut demande de créer les sous-tâches et de les débuter : crée en `NEXT` celles qui sont nécessaires, même bloquées, et en `BACKLOG` celles qui sont facultatives.
-- Note les choix communs et les dépendances dans la tâche parente (`**Décision :**`, `**Contrainte :**`), et dans chaque sous-tâche les choix qui lui sont propres et ce qui la bloque (`**Attente :**`). Ne note l'ordre complet nulle part : il devient faux à chaque ajout ou abandon.
+- Note les choix communs et les dépendances dans la tâche parente (`**Décision :**`, `**Contrainte :**`), et dans chaque sous-tâche les choix qui lui sont propres, dont chaque point du design qu'elle réalise (structure, cas limites), et ce qui la bloque (`**Attente :**`). Ne note l'ordre complet nulle part : il devient faux à chaque ajout ou abandon.
 - La tâche découpée ne porte plus de code : supprime son worktree et sa branche s'ils sont vides, sinon ⏸ avec ce qu'ils contiennent. Donne ensuite la commande de la première sous-tâche (`/start-task Hopla#<id>`), seule dans un bloc de code, et arrête-toi là.
-- Si la tâche à découper est déjà une sous-tâche, elle garde la première PR, avec un titre et une description réduits à ce résultat, et les autres PRs deviennent ses sœurs. Continue alors ici, dans son worktree, avec le plan de cette première PR et son arrêt.
+- Si la tâche à découper est déjà une sous-tâche, elle garde la première PR, avec un titre et une description réduits à ce résultat, et les autres PRs deviennent ses sœurs. Corrige la tâche parente et les sœurs qui comptaient sur ce qu'elle ne couvre plus. Continue alors ici, dans son worktree, avec le plan de cette première PR et son arrêt.
 
 ## 3. Exécution
 
