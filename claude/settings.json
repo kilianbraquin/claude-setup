@@ -90,7 +90,7 @@
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "theme": "dark",
+  "idleCompaction": false,
   "switchModelsOnFlag": false,
-  "agentPushNotifEnabled": true,
-  "idleCompaction": false
+  "agentPushNotifEnabled": true
 }
