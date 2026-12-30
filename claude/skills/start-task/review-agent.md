@@ -5,7 +5,7 @@ Consigne à donner au sous-agent neuf qui relit la branche pour `start-task`. Re
 - Démarre-le avec l'outil `Agent` et `subagent_type: "general-purpose"`, jamais `"fork"` : un fork hérite de la conversation, donc de tes présupposés.
 - La consigne reste neutre : ni tes choix, ni la liste des ajouts du plan, ni tes doutes, ni les constats de `simplify`, qui orienteraient la review.
 - Indique `effort: "high"`, quel que soit l'effort de la session : cette review est le dernier contrôle de ce qu'elle relit. N'indique ni `model`, ni `isolation` : il prend ton modèle et lit le worktree de la tâche.
-- Choisis le `<niveau>` de `code-review` : `high` si la branche touche à un point où une erreur coûte cher (données enregistrées, sécurité, concurrence), quelle que soit sa taille, ou si elle modifie 100 lignes ou plus, ajouts et suppressions compris (`git diff --shortstat origin/<branche de base>...HEAD`) ; `medium` sinon, où il trouve autant de défauts que `high` pour moins de tokens. La review d'une étape reste toujours en `high` : une erreur y coûte cher.
+- Choisis le `<niveau>` de `code-review` : `high` si la branche touche à un point où une erreur coûte cher (données enregistrées, sécurité, concurrence, contrat utilisé hors du dépôt comme une API, un événement ou un paquet publié), quelle que soit sa taille, ou si elle modifie 100 lignes ou plus, ajouts et suppressions compris (`git diff --shortstat origin/<branche de base>...HEAD`) ; `medium` sinon, où il trouve autant de défauts que `high` pour moins de tokens. La review d'une étape reste toujours en `high` : une erreur y coûte cher.
 - Ne modifie rien dans ce worktree tant qu'il n'a pas rendu ses constats : il lirait un code qui change.
 
 ## Consigne
