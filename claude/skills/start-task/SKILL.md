@@ -10,9 +10,10 @@ Point d'entrée de toutes mes tâches : un cadrage à la mesure de leur état et
 
 ## Arrêts
 
-- Un arrêt (⏸) termine ton tour sur une question, et rien de la suite ne commence avant ma réponse : c'est le seul moment où je relis, donc un arrêt franchi seul est une review perdue.
+- Un arrêt (⏸) termine ton tour sur une question, et rien de la suite ne commence avant ma réponse : c'est le seul moment où je valide, donc un arrêt franchi seul est une validation perdue.
 - À un arrêt, je peux valider, demander une correction, ajouter du contexte, revenir à une phase précédente ou en sauter une.
 - Une réponse qui ajoute du contexte sans valider n'est pas un accord : intègre-la, montre ce qu'elle change, puis repose la question.
+- Une question n'est ni un accord ni une demande de changement, à un arrêt comme ailleurs : réponds sans rien modifier, puis rappelle en une ligne où on en est et ce que tu attends. Si ta réponse révèle un défaut, propose la correction au lieu de la faire.
 
 ## Idées et besoins à part
 
@@ -82,4 +83,4 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 - Ma demande prime sur le titre de la tâche : « explore » fait d'une tâche d'implémentation une exploration.
 - Si aucun type ne correspond clairement, pose la question à l'arrêt du cadrage au lieu d'en choisir un par défaut.
 - Si un skill disponible couvre une partie du travail, utilise-le pour cette partie. `start-task` garde la tâche Hopla, le cadrage, les arrêts et la conclusion : un skill appelé peut ajouter un arrêt, jamais en faire sauter un.
-- Après un résumé de la conversation (compaction), relis le fichier du parcours avant de continuer : Claude Code ne rattache que ce fichier-ci. Pour une implémentation dont le plan est validé, redonne aussi les étapes qui restent, avec leurs arrêts et leurs contrats, puis continue sans nouvel arrêt. Si le résumé n'a pas gardé le plan en entier, refais-le comme à la reprise d'une tâche, avec son arrêt.
+- Après un résumé de la conversation (compaction), relis le fichier du parcours avant de continuer, et [closing.md](closing.md) si la clôture a commencé : Claude Code ne rattache que ce fichier-ci. Pour une implémentation dont le plan est validé, redonne aussi les étapes qui restent, avec leurs arrêts et leurs contrats, puis continue sans nouvel arrêt. Si le résumé n'a pas gardé le plan en entier, refais-le comme à la reprise d'une tâche, avec son arrêt.

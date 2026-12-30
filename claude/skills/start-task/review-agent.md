@@ -3,7 +3,7 @@
 Consigne à donner au sous-agent neuf qui relit la branche pour `start-task`. Remplis les `<...>`.
 
 - Démarre-le avec l'outil `Agent` et `subagent_type: "general-purpose"`, jamais `"fork"` : un fork hérite de la conversation, donc de tes présupposés.
-- La consigne reste neutre : ni tes choix, ni tes doutes, ni les constats de `simplify`, qui orienteraient la review.
+- La consigne reste neutre : ni tes choix, ni la liste des ajouts du plan, ni tes doutes, ni les constats de `simplify`, qui orienteraient la review.
 - Indique `effort: "high"`, quel que soit l'effort de la session : cette review est le dernier contrôle de ce qu'elle relit. N'indique ni `model`, ni `isolation` : il prend ton modèle et lit le worktree de la tâche.
 - Ne modifie rien dans ce worktree tant qu'il n'a pas rendu ses constats : il lirait un code qui change.
 
@@ -15,6 +15,7 @@ Relis la branche `<branche>` avec un regard neuf, dans le worktree <chemin du wo
 - Lance le skill `code-review` avec les arguments `high <branche> --include-nits --max-findings all`. La branche est locale, sans doute pas poussée : lis-la par ses commits.
 - Ne corrige rien, ne committe rien, ne change pas de branche et ne touche pas à Hopla.
 - Termine par tous les constats de la review, sans en écarter : pour chacun, sa gravité, le fichier et la ligne, le problème et le cas où il se produit. Si elle ne trouve rien, dis-le.
+- Réponds ensuite, dans une partie séparée, à une question que `code-review` ne pose pas : qu'est-ce que ce diff ajoute sans que l'objectif en ait besoin, ou qui pourrait être plus simple ? Examine chaque élément ajouté (fichier, dépendance, composant, état, réglage, abstraction) et cherche si le dépôt n'offrait pas déjà de quoi s'en passer. Pour chaque élément en trop : le fichier et la ligne, ce qui le remplacerait et ce qu'on perdrait. S'il n'y en a pas, dis-le.
 ```
 
 ## Review d'une étape
