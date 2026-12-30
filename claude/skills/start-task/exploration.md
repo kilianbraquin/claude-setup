@@ -9,5 +9,6 @@ Une question sur le rendu d'une interface n'est pas une exploration : dis-le au 
 3. **Réponse :** ⏸ avec, dans cet ordre :
    - ta recommandation et sa raison ;
    - les autres options qui tiennent, chacune avec ce qu'elle coûte, dont ne rien faire si c'en est une ;
-   - ce que tu as vérifié et ce que tu supposes.
-4. **Suite :** une fois que j'ai tranché, note le choix en `**Décision :**` dans la tâche Hopla et supprime les essais. S'il y a quelque chose à réaliser, demande-moi si on continue ici ou dans une nouvelle tâche. Pour continuer ici, adapte le titre de la tâche et reprends au cadrage de [SKILL.md](SKILL.md) comme une implémentation : le worktree et les dépendances d'abord, puis son parcours. S'il n'y a rien à réaliser, propose de conclure la tâche.
+   - ce que tu as vérifié et ce que tu supposes ;
+   - s'il y a quelque chose à réaliser, la question de continuer ici ou dans une nouvelle tâche.
+4. **Suite :** une fois que j'ai tranché, note le choix en `**Décision :**` dans la tâche Hopla et supprime les essais. Pour continuer ici, adapte le titre de la tâche, prépare le worktree, le nom de sa branche et les dépendances, puis suis [implementation.md](implementation.md) sans refaire le cadrage. Sinon, crée la nouvelle tâche s'il en faut une, puis propose de conclure celle-ci.
