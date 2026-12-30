@@ -49,6 +49,7 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 
 - La demande nomme la tâche (`Hopla#22`, une clé de ticket ou une description) et peut porter du contexte libre. Demande la tâche si elle n'en nomme aucune.
 - Applique les règles Hopla de mes instructions (tâche, titre de session, worktree, dépendances) avant de lire le code.
+- Quand le worktree `hopla-<id>` n'existe pas, cherche avant de le créer si la tâche a déjà une branche, locale ou distante (`git fetch`, puis le lien de sa PR, la clé de son ticket ou les mots de son titre dans `git branch -a`) : une branche neuve ferait passer une tâche commencée pour neuve, et son travail serait refait. Si elle en a une, bascule dessus dans le nouveau worktree (`git switch <branche>`) et supprime la branche vide qu'il a créée, au lieu de renommer celle-ci. ⏸ si plusieurs branches peuvent être la sienne, ou si elle est déjà ouverte dans un autre checkout.
 - Détermine l'état de la tâche d'après ses traces (branche, modifications non committées, PR, description), car son statut seul ne le dit pas, puis son type (voir Parcours), et lis le fichier de ce parcours, lui seul. L'état décide de la suite :
   - **Neuve :** fais le cadrage complet ci-dessous.
   - **Commencée :** dis en quelques lignes où elle en est, ce qui a changé depuis et ce qui reste, puis reprends son parcours à cette phase. Ne reviens sur le problème et sa valeur que si un changement les remet en cause.

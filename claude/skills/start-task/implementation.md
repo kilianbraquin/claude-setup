@@ -10,6 +10,7 @@ Pour une tâche déjà commencée, lis aussi les commits de sa branche (`git log
 
 - des modifications non committées sont une étape en cours ou qui attend mon essai : compare leur diff à ce que la tâche demande et lance ses checks, puis termine-la ou présente-la à son arrêt, en disant lequel des deux ;
 - une branche `<branche>-before-split` est la sauvegarde d'un redécoupage de la clôture peut-être interrompu : compare-lui le code avant de toucher à quoi que ce soit ;
+- toutes les étapes sont committées sans PR ouverte : la clôture a pu commencer, et rien ne dit jusqu'où. Reprends-la au point 1 de [closing.md](closing.md), sans supposer que `simplify` ou la review ont tourné. Seule une branche `<branche>-before-split` le prouve, car le redécoupage vient après eux : reprends alors au point 8, ou au bilan si le redécoupage est complet ;
 - le plan n'est écrit nulle part : refais-le pour les seules étapes qui restent, avec son arrêt ;
 - une PR déjà ouverte se reprend au suivi de la PR, sans refaire de plan.
 
