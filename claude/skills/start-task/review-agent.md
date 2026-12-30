@@ -5,6 +5,7 @@ Consigne à donner au sous-agent neuf qui relit la branche pour `start-task`. Re
 - Démarre-le avec l'outil `Agent` et `subagent_type: "general-purpose"`, jamais `"fork"` : un fork hérite de la conversation, donc de tes présupposés.
 - La consigne reste neutre : ni tes choix, ni la liste des ajouts du plan, ni tes doutes, ni les constats de `simplify`, qui orienteraient la review.
 - Indique `effort: "high"`, quel que soit l'effort de la session : cette review est le dernier contrôle de ce qu'elle relit. N'indique ni `model`, ni `isolation` : il prend ton modèle et lit le worktree de la tâche.
+- Choisis le `<niveau>` de `code-review` d'après les lignes que la branche modifie, ajouts et suppressions compris (`git diff --shortstat origin/<branche de base>...HEAD`) : `medium` sous 100 lignes, où il trouve autant de défauts que `high` pour moins de tokens, `high` à partir de 100. La review d'une étape reste en `high` : une erreur y coûte cher, quelle que soit sa taille.
 - Ne modifie rien dans ce worktree tant qu'il n'a pas rendu ses constats : il lirait un code qui change.
 
 ## Consigne
@@ -12,7 +13,7 @@ Consigne à donner au sous-agent neuf qui relit la branche pour `start-task`. Re
 ```
 Relis la branche `<branche>` avec un regard neuf, dans le worktree <chemin du worktree>. Elle réalise une tâche terminée, qui attend une review avant sa PR vers `<branche de base>`. Objectif de la tâche, en une phrase : <objectif>.
 
-- Lance le skill `code-review` avec les arguments `high <branche> --include-nits --max-findings all`. La branche est locale, sans doute pas poussée : lis-la par ses commits.
+- Lance le skill `code-review` avec les arguments `<niveau> <branche> --include-nits --max-findings all`. La branche est locale, sans doute pas poussée : lis-la par ses commits.
 - Ne corrige rien, ne committe rien, ne change pas de branche et ne touche pas à Hopla.
 - Termine par tous les constats de la review, sans en écarter : pour chacun, sa gravité, le fichier et la ligne, le problème et le cas où il se produit. Si elle ne trouve rien, dis-le.
 - Réponds ensuite, dans une partie séparée, à une question que `code-review` ne pose pas : qu'est-ce que ce diff ajoute sans que l'objectif en ait besoin, ou qui pourrait être plus simple ? Examine chaque élément ajouté (fichier, dépendance, composant, état, réglage, abstraction) et cherche si le dépôt n'offrait pas déjà de quoi s'en passer. Pour chaque élément en trop : le fichier et la ligne, ce qui le remplacerait et ce qu'on perdrait. S'il n'y en a pas, dis-le.
