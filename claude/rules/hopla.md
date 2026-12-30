@@ -92,8 +92,8 @@ travail :
   trouvée, une question en suspens) et retire ce qui n'a plus cours.
 - N'archive jamais une tâche (`DONE`, `CANCELED`) sans que je le demande : quand tout
   est livré, dis-le-moi et propose de la conclure et de supprimer son worktree.
-- Quand une sous-tâche est mergée, livrée ou abandonnée, corrige la description de ses
-  sœurs que cela rend fausse ou débloque.
+- Quand une sous-tâche est mergée, livrée, réduite ou abandonnée, corrige la description de
+  sa tâche parente et de ses sœurs que cela rend fausse ou débloque.
 - Quand la dernière sous-tâche active d'une tâche parente est archivée, propose d'archiver
   la tâche parente : son statut ne suit pas celui de ses sous-tâches.
 - Avant de passer une tâche en `CANCELED`, note en un point `**Écarté :**` pourquoi elle
