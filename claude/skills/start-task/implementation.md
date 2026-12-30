@@ -11,8 +11,7 @@ Pour une tâche déjà commencée, lis aussi les commits de sa branche (`git log
 - des modifications non committées sont une étape en cours ou qui attend mon essai : compare leur diff à ce que la tâche demande et lance ses checks, puis termine-la ou présente-la à son arrêt, en disant lequel des deux. Si toutes les étapes sont committées et sans sauvegarde `<branche>-before-split`, c'est une correction de la clôture : termine-la et committe-la ;
 - une branche `<branche>-before-split` est la sauvegarde d'un redécoupage de la clôture, donc `simplify` et la review sont passés. Ne la recrée pas et ne la déplace pas : c'est la seule copie complète du code tant que le redécoupage n'est pas fini. Il l'est si un autre commit de la branche a le même contenu (`git diff <commit> <branche>-before-split` vide) : ce qui suit ce commit vient de mes retouches, donc garde-le et reprends au point 10 de [closing.md](closing.md), ou au bilan si rien ne le suit. Sinon, termine-le au point 8 ;
 - toutes les étapes sont committées, sans PR ni sauvegarde : si la branche est poussée, ⏸ en proposant d'ouvrir la PR, avec son titre et sa description. Sinon, la clôture a pu commencer, et rien ne dit jusqu'où : reprends-la au point 1, sans supposer que `simplify` ou la review ont tourné ;
-- le plan n'est écrit nulle part : refais-le pour les seules étapes qui restent, avec son arrêt ;
-- une PR déjà ouverte se reprend au suivi de la PR, sans refaire de plan.
+- le plan n'est écrit nulle part : refais-le pour les seules étapes qui restent, avec son arrêt.
 
 ## Compact
 
@@ -108,7 +107,7 @@ Lis [closing.md](closing.md) à ce moment-là, et suis-le jusqu'au premier push.
 
 ## 5. Suivi de la PR
 
-Une fois la PR ouverte, la tâche attend une review, une CI ou un merge. Cette phase vaut aussi pour une session qui reprend la tâche à ce stade.
+Une fois la PR ouverte, la tâche attend une review, une CI ou un merge.
 
 - **À la reprise :** lis l'état de la PR (commentaires, reviews, CI, conflits avec sa branche cible) et les commits qu'elle a reçus, puis dis ce qui la bloque.
 - **Branche cible :** si la PR est en conflit avec elle, ou si je le demande, fusionne-la dans celle de la tâche comme au point 1 de [closing.md](closing.md), puis relance les checks.
