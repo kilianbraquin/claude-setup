@@ -29,7 +29,7 @@ Cinq phases après le cadrage : design (optionnel), plan, exécution, clôture, 
 - Avant de découper, cherche les améliorations de qualité liées au changement, au sens de mes instructions globales : la logique qu'il recopierait, les noms qu'il rendrait faux ou ambigus, le code qu'il rendrait inutile. Chacune a son étape, placée avant le changement qu'elle facilite, avec son propre commit (`refactor:` en Conventional Commits) et sans changement de comportement. Si elle demande un choix de design ou pèse plus lourd que la tâche, donne son coût et laisse-moi trancher à l'arrêt du plan.
 - Chaque étape donne son titre, pourquoi elle existe (la part du problème qu'elle règle, ou l'étape suivante qui en a besoin), ce qu'elle change et le contrat qu'elle fixe pour la suivante (colonnes, forme d'une route, types exportés), assez précisément pour que je vérifie à sa review que le code s'y conforme.
 - Marque les arrêts : un à la fin de chaque scope, et sur une sous-étape seulement quand une erreur y coûterait cher plus tard. J'en ajoute ou j'en retire en validant le plan.
-- Marque d'une review (`code-review`) une étape risquée et isolée (migration de données, changement de schéma) : une fois l'étape validée et committée, sa review se confie à un sous-agent neuf comme celle de la clôture, avec la variante « Review d'une étape » de [review-agent.md](review-agent.md), et l'étape suivante attend ses corrections. Le reste du diff attend la clôture.
+- Marque d'une review (`code-review`) une étape risquée et isolée (migration de données, changement de schéma) : une fois l'étape validée et committée, sa review se confie à un sous-agent neuf comme celle de la clôture, avec la variante « Review d'une étape » de [review-agent.md](review-agent.md), et l'étape suivante attend ses corrections. Ses constats se traitent comme au point 5 de la clôture, sauf que les points à discuter et les remarques écartées se présentent au prochain arrêt, sans attendre le bilan. Le reste du diff attend la clôture.
 - Une tâche d'une seule étape garde un plan de quelques lignes, sans arrêt intermédiaire.
 - Le plan reste dans la conversation : ne l'écris ni dans un fichier ni dans la tâche Hopla.
 - ⏸ jusqu'à ma validation du plan. Elle vaut demande explicite de committer chacune de ses étapes, pas de pousser ni d'ouvrir une PR.
@@ -75,7 +75,7 @@ Dans cet ordre :
    - sinon : au bilan, parmi les points à discuter, avec son coût.
 4. Fais relire la branche par un sous-agent neuf, avec la consigne de [review-agent.md](review-agent.md). Dis-le en une ligne, puis termine ton tour : ses constats te réveillent.
    - Tout doit être committé avant, car la review porte sur les commits de la branche.
-   - Si le sous-agent échoue ou finit sans rendre la review, ⏸ et donne-moi la commande à lancer dans une nouvelle session, seule dans un bloc de code et avec le nom réel de la branche (`/code-review high kb-add-archive-tag-filter --include-nits`).
+   - Si le sous-agent échoue ou finit sans rendre la review, ⏸ et donne-moi la commande à lancer dans une nouvelle session, seule dans un bloc de code et avec le nom réel de la branche (`/code-review high kb-add-archive-tag-filter --include-nits --max-findings all`).
 5. Traite les constats sans attendre mon accord, qu'ils viennent du sous-agent ou que je te les colle : vérifie chacun dans le code, donne-lui son niveau avec l'échelle de [importance.md](importance.md), puis corrige les points importants dans un commit à part. Une convention du projet non respectée ou un nom à changer se corrige aussi, sans passer par l'échelle, tant que la correction n'ajoute pas de complexité. Un constat de qualité lié au changement suit la règle du point 3. Ne corrige pas un point à discuter : il attend ma décision au bilan. ⏸ avant une correction qui change un comportement que j'ai validé.
 6. Si une correction du point 5 change un comportement, relis le diff de ces seules corrections en cherchant ce qu'elles cassent : aucune review ne passe après elles. Relance ensuite tous les checks si un commit a suivi ceux du point 2.
 7. ⏸ avec le bilan, et propose d'ouvrir la PR :
@@ -84,6 +84,7 @@ Dans cet ordre :
    - ce qui a changé dans le code depuis ma dernière validation (corrections de `simplify` et de la review, fusion de la branche cible), avec le hash de chaque commit et ce qu'il change en une ligne ;
    - les points à discuter, de la review ou vus en route, chacun avec la situation qui le déclenche et ce que coûterait sa correction, en disant lesquels sortent du périmètre : ceux-là ne deviennent une tâche que si je le demande ;
    - les remarques de la review que tu écartes, chacune avec la raison ;
+   - le titre de la PR et sa description en entier, selon mes instructions globales (le titre seul quand elles ne prévoient pas de description), pour que mon accord porte sur ce texte précis ;
    - en dernier, le bloc « Tâches créées » de [SKILL.md](SKILL.md) avec toutes celles de la session, y compris pour un point important de la review qui sort du périmètre.
 
 ## 5. Suivi de la PR

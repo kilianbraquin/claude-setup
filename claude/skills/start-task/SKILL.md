@@ -75,3 +75,4 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 
 - Ma demande prime sur le titre de la tâche : « explore » fait d'une tâche d'implémentation une exploration.
 - Si le type reste ambigu, pose la question à l'arrêt du cadrage.
+- Après un résumé de la conversation (compaction), relis le fichier du parcours avant de continuer : Claude Code ne rattache que ce fichier-ci. Pour une implémentation dont le plan est validé, redonne aussi les étapes qui restent, avec leurs arrêts et leurs contrats, puis continue sans nouvel arrêt. Si le résumé n'a pas gardé le plan en entier, refais-le comme à la reprise d'une tâche, avec son arrêt.

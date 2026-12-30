@@ -12,7 +12,7 @@ Consigne à donner au sous-agent neuf qui relit la branche pour `start-task`. Re
 ```
 Relis la branche `<branche>` avec un regard neuf, dans le worktree <chemin du worktree>. Elle réalise une tâche terminée, qui attend une review avant sa PR vers `<branche de base>`. Objectif de la tâche, en une phrase : <objectif>.
 
-- Lance le skill `code-review` avec les arguments `high <branche> --include-nits`. La branche est locale, sans doute pas poussée : lis-la par ses commits.
+- Lance le skill `code-review` avec les arguments `high <branche> --include-nits --max-findings all`. La branche est locale, sans doute pas poussée : lis-la par ses commits.
 - Ne corrige rien, ne committe rien, ne change pas de branche et ne touche pas à Hopla.
 - Termine par tous les constats de la review, sans en écarter : pour chacun, sa gravité, le fichier et la ligne, le problème et le cas où il se produit. Si elle ne trouve rien, dis-le.
 ```
@@ -24,5 +24,5 @@ Pour une étape que le plan marque d'une review, seuls ses commits sont à relir
 ```
 Relis une étape de la branche `<branche>` avec un regard neuf, dans le worktree <chemin du worktree>. La tâche est en cours, et seule l'étape « <étape> » est à relire : les commits `<commit avant l'étape>..<dernier commit de l'étape>`. Objectif de l'étape, en une phrase : <objectif>. Les étapes suivantes ne sont pas écrites : <ce qu'elles ajouteront, en une ligne>.
 
-- Lance le skill `code-review` avec les arguments `high <commit avant l'étape>..<dernier commit de l'étape> --include-nits`. Ne rends que les constats qui portent sur ces commits, et ne signale pas ce que les étapes suivantes ajouteront.
+- Lance le skill `code-review` avec les arguments `high <commit avant l'étape>..<dernier commit de l'étape> --include-nits --max-findings all`. Ne rends que les constats qui portent sur ces commits, et ne signale pas ce que les étapes suivantes ajouteront.
 ```

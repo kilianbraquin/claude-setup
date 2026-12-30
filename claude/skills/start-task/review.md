@@ -21,7 +21,7 @@ Fais tout ce qui suit avant de t'arrêter.
    - Les moyens non suivis tiennent ensemble en une seule ligne, parmi les points écartés (« Non suivi : tests unitaires »).
    - Ce que la PR fait sans que le ticket le demande ne remonte que si ça change un comportement.
    - Sans ticket, pars de la description de la PR et dis-le.
-2. **Les régressions et les autres problèmes :** lance le skill `code-review` avec les arguments `high <numéro de la PR>`, jamais avec une option qui poste ou corrige (`--comment`, `--post`, `--fix`). Il cherche déjà les comportements supprimés et les appelants cassés, mais il ne confirme pas ses constats et ne dit pas lesquels sont des régressions. Ensuite :
+2. **Les régressions et les autres problèmes :** lance le skill `code-review` avec les arguments `high <numéro de la PR> --include-nits`, jamais avec une option qui poste ou corrige (`--comment`, `--post`, `--fix`). Il cherche déjà les comportements supprimés et les appelants cassés, mais il ne confirme pas ses constats et ne dit pas lesquels sont des régressions. Ensuite :
    - vérifie chaque constat, en suivant le code jusqu'au cas qui casse ou en lançant les tests existants, et retire ceux qui ne tiennent pas ;
    - classe-le : une régression si ça marchait avant et que le ticket ne demande pas ce changement, un autre problème sinon ;
    - donne-lui son niveau avec l'échelle de [importance.md](importance.md), régression ou non ;
