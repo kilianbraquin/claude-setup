@@ -8,6 +8,11 @@ et prime en cas de conflit.
 - Mon username GitHub est `kilianbraquin`.
 - Jamais de tiret cadratin (—) ni de demi-cadratin (–), nulle part (code, commits, PRs,
   doc, conversation) : utilise des parenthèses ou une virgule.
+- Ma configuration Claude Code (`~/.claude` : `CLAUDE.md`, `rules/`, `skills/`) est
+  publiée dans un dépôt public : ses exemples ne citent ni mon employeur, ni ses
+  produits, ni une URL, un ticket, une personne ou un identifiant de code réels.
+  Transpose-les dans un domaine neutre (boutique, catalogue) en gardant ce que l'exemple
+  démontre.
 
 ## Langue
 

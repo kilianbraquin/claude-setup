@@ -21,7 +21,7 @@ Tickets are written in English, whatever the language of the conversation, at a 
 - State the expected outcome with "should" or "must": "Preview deploys should no longer purge the CDN cache."
 - Describe behavior, not implementation: no plan, no list of files, no code. The exception is a ticket that is technical by nature (dependency upgrade, refactor), where naming the pieces is the content.
 - Prefer a concrete example (URL, value, identifier) that a reader can check on the product without context. Never quote internal values (log output, counts, state) that only make sense to whoever debugged the issue. Identifiers, parameters and values go in backticks.
-- Write an example as a concrete case, not an abstract list: "with `10:00 – 12:00`, the first column shows the title `At 10:00`" rather than "(e.g. `At 10:00` and `10:00 to 12:00`, then `Next`)". In a table, a row label is short and names the case ("Time slot selected"), never a generic phrase like "Any page with a time slot".
+- Write an example as a concrete case, not an abstract list: "with `10:00 to 12:00` selected, the first column shows the title `At 10:00`" rather than "(e.g. `At 10:00` and `10:00 to 12:00`, then `Next`)". In a table, a row label is short and names the case ("Time slot selected"), never a generic phrase like "Any page with a time slot".
 - Describe what the user sees, in plain words ("invisible", "an empty area"), not the CSS or code that causes it. Never state a visual impact that was inferred from the code and not seen on screen: ask for it.
 - Mention the user impact or a side effect only when it is not obvious, in one sentence: "Production is not affected."
 - Leave out user stories ("As a user..."), history, root-cause speculation, alternatives, hedging, greetings, "please" and exclamations.
@@ -105,15 +105,15 @@ Build task (`Shop > Catalog > Redirects`):
 >
 > * The US store redirects, which are unchanged.
 
-Bug (`Seeking forward in the last 15 seconds of a video started from a playlist shows an endless loader`):
+Bug (`Seeking forward in the last 15 seconds of a video started from a Mix shows an endless loader`):
 
 > **Context**
 >
-> A playlist is the list of videos shown next to the player.
+> A Mix is a playlist generated from the videos the user has already watched.
 >
 > **Steps to reproduce**
 >
-> 1. Open a playlist and click on a video
+> 1. Open a Mix and click on a video
 > 2. Let the video play until fewer than 15 seconds remain
 > 3. Seek forward with the right arrow key
 >

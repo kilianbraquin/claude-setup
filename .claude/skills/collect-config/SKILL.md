@@ -28,6 +28,7 @@ La copie écrase `claude/` et supprime de `claude/rules` et `claude/skills` ce q
 
 - ⏸ s'il y en a : montre ce que la copie ferait perdre et propose, pour chaque fichier, de l'installer, de fusionner ou de l'abandonner. Écris le résultat dans `~/.claude`, avant la copie et pour ce fichier seulement (`cp claude/<fichier> ~/.claude/<fichier>` pour installer). Jamais `mise run install`, qui écraserait les autres modifications locales, ni une fusion dans `claude/`, que la copie écraserait.
 - ⏸ si une différence contient un secret (clé, token, mot de passe) : cite le fichier et la ligne, jamais la valeur.
+- ⏸ si une différence contient un nom propre à mon employeur ou à un projet privé (produit, URL, ticket, personne, identifiant de code) : cite le fichier et la ligne, et propose une version neutre qui démontre la même chose, à écrire dans `~/.claude` avant la copie.
 
 ## 2. Copier
 

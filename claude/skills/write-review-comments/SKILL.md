@@ -57,7 +57,7 @@ More reference comments:
 
 > `getCurrentTab()` never returns a closed tab (`#currentTab` is reset on `close`), so `#onCurrentTab` can be removed (same for `#getActiveTab` in `router.ts`).
 
-> Detecting plans with URL regexes breaks silently when a URL changes, it would be better if the backend provided a tracking id on each item
+> Detecting plans with URL regexes breaks silently when a URL changes, it would be better if the backend provided a tracking id on each plan
 
 > This callback runs at the end of `#destroy()`, so `onDestroy` would be a more accurate name.
 
