@@ -19,12 +19,12 @@ Besoin, que j'ai confirmé : <le besoin tel que je l'ai confirmé, corrections c
 - Agents d'idées : <cas ouvert, retouche ou refusés>. Suis la section « Agents d'idées » de `~/.claude/skills/start-task/design-fork.md`.
 - Avant d'écrire quoi que ce soit, crée ton propre worktree jetable, avec `EnterWorktree` et `name: "<nom du worktree>"`, sans en renommer la branche.
 - <Si la branche de la tâche a déjà des commits : récupère-la avec `git merge --no-edit <branche>`.> Installe ensuite les dépendances.
-- Utilise le skill de design du projet s'il en a un, sinon décris deux ou trois variantes dans la conversation.
+- Utilise le skill de design du projet s'il en a un, sinon décris dans la conversation des variantes qui diffèrent vraiment.
 - N'écris que ce que ce skill de design prévoit, et ne committe aucune variante.
 - Garde ce worktree jusqu'à ce que la session d'origine te dise que le design est confirmé, ou que je te dise ici de le supprimer ou que j'abandonne le design. Arrête alors ton instance et supprime-le (`ExitWorktree`, `action: "remove"`, `discard_changes: true`).
 
 [Architecture]
-- Présente deux ou trois approches, chacune avec ce qu'elle coûte et ce qu'elle laisse intact, et dis celle que tu recommandes.
+- Présente les approches qui diffèrent vraiment, chacune avec ce qu'elle coûte et ce qu'elle laisse intact, et dis celle que tu recommandes.
 - N'écris rien dans le dépôt.
 
 Itère avec moi jusqu'à mon choix, sans envoyer de message à la session d'origine entre-temps. Dès que je le confirme, envoie-lui (`<local_... d'origine>`) avec `SendMessage`, sans me le demander, un résumé autonome de la variante retenue :
