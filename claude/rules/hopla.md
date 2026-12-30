@@ -71,10 +71,7 @@ travail :
   de ce worktree dans la description de la tâche. Si `hopla-<id>` existe, dis-le-moi
   avant de continuer : le travail ne se répartit pas sur deux worktrees.
 - Exception : un fork démarré pour le design seul travaille dans son propre worktree
-  jetable, `hopla-<id>-design` (`hopla-<id>-design-<sujet>` si la tâche a plusieurs forks
-  de design), car celui de la tâche est verrouillé par la session d'origine. Il
-  n'en renomme pas la branche, n'y committe aucune variante et le supprime une fois le
-  design confirmé ou abandonné.
+  jetable (`hopla-<id>-design`), selon la consigne qu'il a reçue.
 
 ## Pendant le travail
 
