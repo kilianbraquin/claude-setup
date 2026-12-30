@@ -2,11 +2,11 @@
 
 Quatrième phase d'[implementation.md](implementation.md), de la dernière étape au premier push.
 
-Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Committe tout avant les points 4 et 8, qui partent des commits de la branche.
+Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Committe tout avant les points 3, 4 et 8, qui partent des commits de la branche.
 
 1. Récupère la branche que la PR ciblera (`main` le plus souvent, avec `git fetch origin main`) et, si elle a avancé, fusionne-la dans celle de la tâche, sans rebase : la review et les checks portent alors sur ce qui sera mergé. ⏸ si un conflit oblige à choisir entre deux comportements.
 2. Lance tous les checks du projet.
-3. Lance le skill `simplify` sur le diff complet de la branche et committe ses corrections. Une remarque liée au changement ne s'écarte pas parce qu'elle touche un fichier hors du diff :
+3. Lance le skill `simplify` sur le diff complet de la branche et committe ses corrections, sauf si elle modifie une douzaine de lignes au plus, ajouts et suppressions compris (`git diff --shortstat origin/<branche cible>...HEAD`) : la review du point 4 suffit alors. Une remarque liée au changement ne s'écarte pas parce qu'elle touche un fichier hors du diff :
    - simple (mécanique, vérifiée par les checks, sans revenir sur un choix que j'ai validé) : fais-la dans un commit à part ;
    - sinon : au bilan, parmi les points à discuter, avec son coût.
 4. Fais relire la branche par un sous-agent neuf, avec la consigne de [review-agent.md](review-agent.md). Dis-le en une ligne, puis termine ton tour : ses constats te réveillent.
@@ -30,7 +30,7 @@ Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Commi
    - Vérifie que `git status` est propre et que `git diff <branche>-before-split` est vide. Sinon, corrige avant de continuer, ou ⏸ si tu n'y arrives pas.
 9. ⏸ avec le bilan, et propose d'ouvrir la PR. C'est là que je lis le code, pour la première fois :
    - en premier, le problème de départ et l'avant/après, en quelques phrases qui se comprennent sans relire la conversation ;
-   - ce qui est livré, avec la raison de ce qui ne va pas de soi, et le résultat des derniers checks ;
+   - ce qui est livré, avec la raison de ce qui ne va pas de soi, le résultat des derniers checks, et `simplify` s'il a été sauté ;
    - ce qui a changé dans le comportement depuis mon essai (`simplify`, review, fusion de la branche cible), donc ce qu'il faut réessayer, ou que rien n'a changé ;
    - le guide de lecture, commit par commit et dans l'ordre : le hash de chacun, ce qu'il faut y regarder, ceux à survoler et ceux à lire ensemble. Dis lesquels montrent la direction (la structure et les ajouts, chacun avec son besoin), en signalant les ajouts que le plan ne prévoyait pas. Si les commits n'ont pas pu être redécoupés, guide-moi dans le diff final (`git diff origin/<branche cible>...HEAD`), par intention. Ouvre le premier commit à côté si l'app le permet ;
    - les points à discuter, de la review ou vus en route, chacun avec la situation qui le déclenche et ce que coûterait sa correction, en disant lesquels sortent du périmètre : ceux-là ne deviennent une tâche que si je le demande ;
