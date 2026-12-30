@@ -29,6 +29,16 @@ Relis une étape de la branche `<branche>` avec un regard neuf, dans le worktree
 - Lance le skill `code-review` avec les arguments `high <commit avant l'étape>..<dernier commit de l'étape> --include-nits --max-findings all`. Ne rends que les constats qui portent sur ces commits, et ne signale pas ce que les étapes suivantes ajouteront.
 ```
 
+## Review des corrections
+
+Pour les corrections committées depuis la dernière review (point 7 de [closing.md](closing.md)), le reste de la branche est déjà relu. Choisis le `<niveau>` avec la même règle que pour la branche, appliquée à ces seuls commits (`git diff --shortstat <dernier commit relu>..HEAD`). Reprends la section « Consigne » en remplaçant son premier paragraphe et la ligne qui lance `code-review` par ceux-ci :
+
+```
+Relis des corrections de la branche `<branche>` avec un regard neuf, dans le worktree <chemin du worktree>. Le reste de la branche est déjà relu, et seuls les commits `<dernier commit relu>..<dernier commit>` sont à relire. Objectif de la tâche, en une phrase : <objectif>. Ce que ces commits doivent changer, en une phrase : <changement voulu>.
+
+- Lance le skill `code-review` avec les arguments `<niveau> <dernier commit relu>..<dernier commit> --include-nits --max-findings all`. Ne rends que les constats que ces commits causent, y compris quand ils cassent du code qu'ils ne modifient pas.
+```
+
 ## Lecture des noms
 
 Démarre un autre sous-agent neuf, avec les mêmes options, sauf l'effort que tu laisses par défaut. Donne-lui les noms ajoutés par la branche (fonctions, variables, props, types, constantes, colonnes), chacun avec l'endroit où il se trouve et sa déclaration seule. Ne joins ni le corps, ni les commentaires, ni l'objectif de la tâche, ni ce que le nom veut dire. Laisse de côté les noms qu'une bibliothèque impose. Saute cette lecture si la branche n'ajoute aucun nom.
