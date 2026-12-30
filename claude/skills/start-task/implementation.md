@@ -34,9 +34,11 @@ Rien ne repart tout seul après un compact. Sous la commande, hors de son bloc d
 - Des sujets de design indépendants peuvent avoir chacun leur fork, avec son propre nom de worktree.
 - ⏸ jusqu'au résumé de chaque fork, envoyé une fois mon choix confirmé : ses messages d'avant ne sont que des étapes.
 - Au retour du design, que le résumé vienne du fork ou de moi, montre ce que tu en retiens puis le plan dans le même message : ma validation du plan confirme aussi le design. Le message d'une autre session ne vaut pas mon accord, donc rien ne s'exécute avant elle. Si le résumé laisse un choix ouvert dont le plan dépend, ⏸ sur ce choix avant d'écrire le plan.
-- Une fois le plan validé, note le design retenu en `**Décision :**` dans la tâche Hopla, et dis au fork de supprimer son worktree (`SendMessage`), ou rappelle-le-moi si tu ne peux pas le joindre.
+- Une fois le plan ou le découpage validé, note le design retenu en `**Décision :**` dans la tâche Hopla, et dis au fork de supprimer son worktree (`SendMessage`), ou rappelle-le-moi si tu ne peux pas le joindre.
 
 ## 2. Plan
+
+Estime d'abord la taille du diff : s'il s'annonce trop gros pour être lu en une fois, présente un découpage à la place du plan (voir « Découpage en sous-tâches »).
 
 Le plan reste dans la conversation : ne l'écris ni dans un fichier ni dans la tâche Hopla. Une tâche d'une seule étape le garde à quelques lignes. Il donne, dans cet ordre :
 
@@ -44,9 +46,9 @@ Le plan reste dans la conversation : ne l'écris ni dans un fichier ni dans la t
 2. **Les ajouts** (fichier, dépendance, composant, état, réglage, abstraction), une ligne chacun : pourquoi la tâche en a besoin et l'option plus simple que tu écartes. Un ajout dont tu ne peux pas nommer le besoin sort du plan.
 3. **Les noms** des nouveaux concepts et de ce que plusieurs fichiers partagent (colonnes, routes, types, props, fonctions exportées), chacun avec le mot du dépôt qu'il reprend, ou la raison d'un mot nouveau : un mot se corrige ici avant de se répandre.
 4. **Les étapes**, chacune avec son titre, pourquoi elle existe (la part du problème qu'elle règle, ou l'étape suivante qui en a besoin), ce qu'elle change et le contrat qu'elle fixe pour la suivante (colonnes, forme d'une route, types exportés), assez précisément pour que je juge la structure sans attendre le code.
-5. **La taille attendue du diff**, en ordre de grandeur. S'il s'annonce trop gros pour être lu en une fois, propose de le découper en plusieurs PRs, chacune avec sa clôture et ma lecture.
+5. **La taille attendue du diff**, en ordre de grandeur.
 
-Pour découper :
+Pour découper en étapes :
 
 - Une étape par scope que la tâche touche, dans l'ordre que donne le `CLAUDE.md` du projet, sinon dans l'ordre des dépendances (base de données, backend, client). Un scope n'a de sous-étapes que là où la suite s'appuie sur ce qui précède (les types, le mapping et le state avant l'UI).
 - Une documentation ou un fichier d'instructions qu'une étape rend faux se corrige dans cette étape. La documentation n'a son étape que si elle est autonome (une section du README, un guide).
@@ -69,6 +71,17 @@ Marque ensuite les arrêts. Aucun ne sert à relire tout le code, et il n'y en a
 ```
 
 ⏸ jusqu'à ma validation du plan, avec la commande du compact si le seuil est dépassé. Ma validation vaut demande explicite de committer chacune de ses étapes et de mener la clôture jusqu'au bilan, pas de pousser ni d'ouvrir une PR. Elle t'autorise aussi à réécrire les commits de la branche de la tâche, elle seule et avant son premier push, comme le décrit [closing.md](closing.md).
+
+### Découpage en sous-tâches
+
+Chaque PR devient une sous-tâche, réalisée dans sa propre session avec un contexte neuf.
+
+- Présente la liste ordonnée des PRs, sans leurs étapes, car la première change souvent la suite. Pour chacune : le résultat visé, pourquoi elle peut être livrée seule, les PRs dont elle dépend et la raison, et si elle est facultative. Donne aussi les choix de structure communs à plusieurs PRs.
+- ⏸ jusqu'à ma validation du découpage. Si je le refuse, fais ici le plan complet.
+- Ma validation vaut demande de créer les sous-tâches et de les débuter : crée en `NEXT` celles qui sont nécessaires, même bloquées, et en `BACKLOG` celles qui sont facultatives.
+- Note les choix communs et les dépendances dans la tâche parente (`**Décision :**`, `**Contrainte :**`), et dans chaque sous-tâche les choix qui lui sont propres et ce qui la bloque (`**Attente :**`). Ne note l'ordre complet nulle part : il devient faux à chaque ajout ou abandon.
+- La tâche découpée ne porte plus de code : supprime son worktree et sa branche s'ils sont vides, sinon ⏸ avec ce qu'ils contiennent. Donne ensuite la commande de la première sous-tâche (`/start-task Hopla#<id>`), seule dans un bloc de code, et arrête-toi là.
+- Si la tâche à découper est déjà une sous-tâche, elle garde la première PR, avec un titre et une description réduits à ce résultat, et les autres PRs deviennent ses sœurs. Continue alors ici, dans son worktree, avec le plan de cette première PR et son arrêt.
 
 ## 3. Exécution
 
@@ -115,4 +128,4 @@ Une fois la PR ouverte, la tâche attend une review, une CI ou un merge.
 - **Commentaires reçus :** vérifie chacun dans le code, puis ⏸ avec, pour chacun, s'il tient, la correction que tu proposes et ce qu'elle coûte, ou la raison de ne rien changer, et la réponse à poster en entier. Demande dans la même question si je valide les corrections seules, ou aussi le push et les réponses. Dis lesquels remettent en cause un choix que j'ai validé.
 - **Corrections :** un commit à part, jamais de réécriture d'historique, avec les checks du projet. Avant de pousser, fais-les relire selon le tableau du point 7 de [closing.md](closing.md), en partant du dernier commit qui les précède. Si cette relecture amène un commit ou un point à discuter, ⏸ : mon accord ne le couvrait pas. Si une correction change ce que fait la PR, propose aussi sa description corrigée.
 - ⏸ avant de pousser ou de poster une réponse, sauf si je l'ai déjà demandé pour ces corrections ou ces réponses précises. La PR n'est jamais mergée sans ma demande.
-- **Après le merge :** arrête l'instance de développement, puis termine par le bloc « Tâches créées » de [SKILL.md](SKILL.md). Propose de conclure la tâche et de supprimer son worktree, ou fais-le si les règles du projet le prévoient. Si la tâche n'est livrée qu'une fois déployée, dis ce qu'il reste à attendre.
+- **Après le merge :** arrête l'instance de développement. Si la tâche est une sous-tâche, donne la commande de la prochaine à débuter. Termine par le bloc « Tâches créées » de [SKILL.md](SKILL.md). Propose de conclure la tâche et de supprimer son worktree, ou fais-le si les règles du projet le prévoient. Si la tâche n'est livrée qu'une fois déployée, dis ce qu'il reste à attendre.
