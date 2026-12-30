@@ -13,6 +13,17 @@ Pour une tâche déjà commencée, lis aussi les commits de sa branche (`git log
 - le plan n'est écrit nulle part : refais-le pour les seules étapes qui restent, avec son arrêt ;
 - une PR déjà ouverte se reprend au suivi de la PR, sans refaire de plan.
 
+## Compact
+
+Quand le contexte dépasse 300k tokens, donne-moi la commande `/compact` déjà remplie, seule dans un bloc de code : tu ne peux pas la lancer toi-même. Mesure-le avec `get_usage` (`session_id: "self"`). Sans cet outil, considère le seuil dépassé avec quatre étapes ou plus, ou une phase de design. Propose-la à deux moments seulement, jamais au milieu d'une étape, entre la review et le bilan, ou pendant ma lecture du code :
+
+- **avec le plan :** sous le plan, avant la question. Je compacte puis je valide, ou je valide directement. À garder : le plan entier, mot pour mot, le design retenu, les options écartées, mes décisions, les tâches créées et les fichiers à relire ;
+- **avant la clôture :** une fois la dernière étape committée, ⏸ avec la commande au lieu d'enchaîner. À garder : l'objectif, les choix et ajouts validés, les écarts au plan, les points à discuter, les tâches créées et l'adresse de l'application.
+
+La commande nomme aussi la tâche, sa branche et la suite (le plan à valider, ou la clôture avec [closing.md](closing.md)).
+
+Rien ne repart tout seul après un compact. Sous la commande, hors de son bloc de code, écris donc la phrase à t'envoyer une fois qu'il est terminé : « Je valide le plan » (ou ma correction, si je veux encore le changer), ou « Lance la clôture ».
+
 ## 1. Design (optionnel)
 
 - Fais cette phase quand je la demande. Propose-la à l'arrêt du cadrage quand la tâche crée ou refond un élément d'interface, ou admet plusieurs approches dont le coût diffère.
@@ -54,7 +65,7 @@ Marque ensuite les arrêts. Aucun ne sert à relire tout le code, et il n'y en a
    3c. Empty and loading states                          ⏸ try it
 ```
 
-⏸ jusqu'à ma validation du plan. Elle vaut demande explicite de committer chacune de ses étapes et de mener la clôture jusqu'au bilan, pas de pousser ni d'ouvrir une PR. Elle t'autorise aussi à réécrire les commits de la branche de la tâche, elle seule et avant son premier push, comme le décrit [closing.md](closing.md).
+⏸ jusqu'à ma validation du plan, avec la commande du compact si le seuil est dépassé. Ma validation vaut demande explicite de committer chacune de ses étapes et de mener la clôture jusqu'au bilan, pas de pousser ni d'ouvrir une PR. Elle t'autorise aussi à réécrire les commits de la branche de la tâche, elle seule et avant son premier push, comme le décrit [closing.md](closing.md).
 
 ## 3. Exécution
 
@@ -64,6 +75,10 @@ Marque ensuite les arrêts. Aucun ne sert à relire tout le code, et il n'y en a
   - donne l'adresse de la page à essayer et ce qu'il y a à y voir à chaque arrêt, clôture et ouverture de la PR comprises, même si elle n'a pas changé ;
   - avant de redonner l'adresse, vérifie que l'instance répond et sert le code actuel, et relance-la sinon ;
   - garde-la en marche jusqu'au merge de la PR ou à l'abandon de la tâche, puis arrête-la.
+- Teste toi-même dans le navigateur le cas central de ton changement. Confie les vérifications longues et répétitives à un seul sous-agent, avec l'adresse de la page et le résultat attendu de chaque cas, et ne change pas le code pendant qu'il teste :
+  - il travaille dans son propre onglet, le ferme à la fin et ne corrige rien ;
+  - il dit pour chaque cas ce qu'il a vu, avec une capture pour chaque échec, ou « pas pu vérifier » : le vrai risque est un faux succès ;
+  - reproduis chaque échec avant de corriger.
 - Avant de committer une étape ou de t'arrêter sur elle, relis son diff sur ce que la review relève le plus souvent :
   - un nom nouveau pour un concept que le dépôt nomme déjà (cherche-le) ;
   - un nom ajouté qui ne correspond pas à sa valeur : relis chaque nouveau nom avec sa seule déclaration, y compris dans le code repris d'un sous-agent ou de `simplify` ;
@@ -77,10 +92,10 @@ Marque ensuite les arrêts. Aucun ne sert à relire tout le code, et il n'y en a
 
 - Un commit par étape (un par intention pour une suite de retouches), avec un message qui suit la convention du projet. Une correction que je demande entre dans le commit de l'étape en cours, ou fait un nouveau commit si l'étape est déjà committée.
 - Une étape sans arrêt est committée dès que ses checks passent. Une étape avec arrêt ne l'est qu'après ma validation, et ma demande de la committer (dont le bouton de l'app, « Commit the working tree changes with a sensible message ») en est une.
-- Enchaîne ensuite dans le même tour avec l'étape suivante, ou avec la clôture après la dernière, sans me demander si tu continues.
+- Enchaîne ensuite dans le même tour avec l'étape suivante, ou avec la clôture après la dernière, sans me demander si tu continues, sauf pour l'arrêt du compact.
 - À un arrêt, ⏸ avec, en premier, l'avant/après en une ou deux phrases (ce que l'utilisateur vivait et ce qu'il vit maintenant, ou ce que l'étape rend possible si rien ne se voit encore), puis tout écart au plan et le résultat des checks (dont ceux que tu n'as pas lancés). Ne détaille pas le code, sauf si je le demande. Selon l'arrêt, ajoute :
   - **direction :** un extrait court (les types, les signatures et la fonction centrale), le choix à juger et ce que les étapes suivantes en feront, sans les détails que la clôture changera ;
-  - **essai :** les cas à essayer et ce que tu as déjà vérifié toi-même ;
+  - **essai :** les cas à essayer et ce qui a déjà été vérifié, par toi ou par un sous-agent ;
   - **difficile à défaire :** ce que l'étape change, les données touchées et comment revenir en arrière.
 
 ## 4. Clôture
