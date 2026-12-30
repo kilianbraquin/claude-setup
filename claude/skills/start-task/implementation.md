@@ -51,7 +51,7 @@ Pour découper :
 
 - Une étape par scope que la tâche touche, dans l'ordre que donne le `CLAUDE.md` du projet, sinon dans l'ordre des dépendances (base de données, backend, client). Un scope n'a de sous-étapes que là où la suite s'appuie sur ce qui précède (les types, le mapping et le state avant l'UI).
 - Une documentation ou un fichier d'instructions qu'une étape rend faux se corrige dans cette étape. La documentation n'a son étape que si elle est autonome (une section du README, un guide).
-- Cherche d'abord les améliorations de qualité liées au changement, au sens de mes instructions globales : la logique qu'il recopierait, les noms qu'il rendrait faux ou ambigus, le code qu'il rendrait inutile. Chacune a son étape, placée avant le changement qu'elle facilite, avec son propre commit (`refactor:` en Conventional Commits) et sans changement de comportement. Si elle demande un choix de design ou pèse plus lourd que la tâche, donne son coût et laisse-moi trancher à l'arrêt du plan.
+- Cherche d'abord les améliorations de qualité liées au changement, au sens de mes instructions globales. Chacune a son étape, avant le changement qu'elle facilite, et celle qui demande mon choix se tranche à l'arrêt du plan.
 - Une suite de petites retouches (la finition d'une interface) est une seule étape avec un arrêt d'essai à la fin : fais chaque retouche que je demande et vérifie-la à l'écran, sans nouveau plan ni commit jusqu'à ma validation. La clôture reste complète.
 
 Marque ensuite les arrêts. Aucun ne sert à relire tout le code, et il n'y en a que de trois sortes, que j'ajoute ou retire en validant le plan :
