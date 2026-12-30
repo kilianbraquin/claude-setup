@@ -52,7 +52,7 @@ Une tâche citée au milieu d'un message passe inaperçue. Annonce donc toute t�
 - Détermine l'état de la tâche d'après ses traces (branche, modifications non committées, PR, description), car son statut seul ne le dit pas, puis son type (voir Parcours), et lis le fichier de ce parcours, lui seul. L'état décide de la suite :
   - **Neuve :** fais le cadrage complet ci-dessous.
   - **Commencée :** dis en quelques lignes où elle en est, ce qui a changé depuis et ce qui reste, puis reprends son parcours à cette phase. Ne reviens sur le problème et sa valeur que si un changement les remet en cause.
-  - **PR de la tâche ouverte :** va droit au suivi de la PR ([implementation.md](implementation.md)), ou à la suite de la review ([review.md](review.md)) si c'est celle de quelqu'un d'autre que tu as déjà relue.
+  - **PR de la tâche ouverte :** va droit au suivi de la PR ([implementation.md](implementation.md)), ou à la suite de la review ([review.md](review.md)) si c'est celle de quelqu'un d'autre que tu as déjà relue et que sa branche `kb-review-<numéro>` existe encore. Sans cette branche, la review repart de sa préparation, même si des commentaires sont déjà postés sur la PR : la première a été remise à zéro.
 
 ### Cadrage complet
 
