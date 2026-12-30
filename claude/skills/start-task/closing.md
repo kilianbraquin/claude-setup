@@ -29,9 +29,9 @@ Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Commi
 
    | Corrections depuis la dernière review | Relecture |
    | --- | --- |
-   | Renommage, texte, commentaire ou déplacement, quelle que soit la taille | aucune, les checks suffisent |
-   | Comportement changé, une douzaine de lignes au plus (`git diff --shortstat <dernier commit relu>..HEAD`) | review ciblée |
-   | Comportement changé, plus d'une douzaine de lignes | `simplify` ciblé, puis review ciblée |
+   | Renommage (sauf d'une donnée enregistrée ou d'un contrat utilisé hors du dépôt), texte, commentaire ou déplacement, quelle que soit la taille | aucune, les checks suffisent |
+   | Tout autre changement, refactoring compris, une douzaine de lignes au plus (`git diff --shortstat <dernier commit relu>..HEAD`) | review ciblée |
+   | Tout autre changement, plus d'une douzaine de lignes | `simplify` ciblé, puis review ciblée |
    | Approche remplacée | clôture complète, à partir du point 1 |
 
    - « Ciblé » veut dire limité aux commits `<dernier commit relu>..HEAD`. La review ciblée suit la section « Review des corrections » de [review-agent.md](review-agent.md), et se lance comme au point 4.
