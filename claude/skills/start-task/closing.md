@@ -6,7 +6,7 @@ Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Commi
 
 1. Récupère la branche que la PR ciblera (`main` le plus souvent, avec `git fetch origin main`) et, si elle a avancé, fusionne-la dans celle de la tâche, sans rebase : la review et les checks portent alors sur ce qui sera mergé. ⏸ si un conflit oblige à choisir entre deux comportements.
 2. Lance tous les checks du projet.
-3. Lance le skill `simplify` sur le diff complet de la branche et committe ses corrections, sauf si elle modifie une douzaine de lignes au plus, ajouts et suppressions compris (`git diff --shortstat origin/<branche cible>...HEAD`) : la review du point 4 suffit alors. Une remarque dans le périmètre, au sens de mes instructions globales, ne s'écarte pas parce qu'elle touche un fichier hors du diff ou du code qui existait déjà :
+3. Lance le skill `simplify` sur le diff complet de la branche et committe ses corrections, sauf si elle modifie une douzaine de lignes au plus, ajouts et suppressions compris (`git diff --shortstat origin/<branche cible>...HEAD`) : la review du point 4 suffit alors. Une remarque dans le périmètre, au sens de mes instructions globales, se traite ainsi :
    - simple (mécanique, vérifiée par les checks, sans revenir sur un choix que j'ai validé) : fais-la dans un commit à part ;
    - sinon : parmi les points à discuter, avec son coût, selon la règle du point 5.
 
@@ -55,7 +55,7 @@ Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Commi
    - ce qui a changé dans le comportement depuis mon essai (`simplify`, review, fusion de la branche cible), donc ce qu'il faut réessayer, ou que rien n'a changé ;
    - le guide de lecture, commit par commit et dans l'ordre : le hash de chacun, ce qu'il faut y regarder, ceux à survoler et ceux à lire ensemble. Dis lesquels montrent la direction (la structure et les ajouts, chacun avec son besoin), en signalant les ajouts que le plan ne prévoyait pas. Si les commits n'ont pas pu être redécoupés, guide-moi dans le diff final (`git diff origin/<branche cible>...HEAD`), par intention. Ouvre le premier commit à côté si l'app le permet ;
    - les points à discuter que tu as corrigés sans attendre ma décision, chacun avec le hash de son commit, la situation qui le déclenche et ce que change la correction ;
-   - les points à discuter qui restent, de la review ou vus en route, chacun avec la situation qui le déclenche et ce que coûterait sa correction, en disant lesquels sortent du périmètre : ceux-là ne se font, ou ne deviennent une tâche, que si je le demande. Pour une amélioration de qualité hors du périmètre que tu recommandes, donne aussi son gain et suggère de la faire maintenant ou de créer une tâche, selon [SKILL.md](SKILL.md) ;
+   - les points à discuter qui restent, de la review ou vus en route, chacun avec la situation qui le déclenche et ce que coûterait sa correction, en disant lesquels sortent du périmètre : ceux-là ne se font, ou ne deviennent une tâche, que si je le demande ;
    - les remarques de la review que tu écartes, chacune avec la raison ;
    - le titre de la PR et sa description en entier, selon mes instructions globales (le titre seul quand elles ne prévoient pas de description), pour que mon accord porte sur ce texte précis ;
    - en dernier, le bloc « Tâches créées » de [SKILL.md](SKILL.md) avec toutes celles de la session, y compris pour un point important de la review qui sort du périmètre.
