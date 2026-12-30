@@ -19,24 +19,14 @@ Relis la branche `<branche>` avec un regard neuf, dans le worktree <chemin du wo
 - Réponds ensuite, dans une partie séparée, à une question que `code-review` ne pose pas : qu'est-ce que ce diff ajoute sans que l'objectif en ait besoin, ou qui pourrait être plus simple ? Examine chaque élément ajouté (fichier, dépendance, composant, état, réglage, abstraction) et cherche si le dépôt n'offrait pas déjà de quoi s'en passer. Pour chaque élément en trop : le fichier et la ligne, ce qui le remplacerait et ce qu'on perdrait. S'il n'y en a pas, dis-le.
 ```
 
-## Review d'une étape
+## Review ciblée
 
-Pour une étape que le plan marque d'une review, seuls ses commits sont à relire : la tâche n'est pas finie, et le reste de la branche attend la clôture. Reprends la consigne ci-dessus en remplaçant son premier paragraphe et la ligne qui lance `code-review` par ceux-ci :
-
-```
-Relis une étape de la branche `<branche>` avec un regard neuf, dans le worktree <chemin du worktree>. La tâche est en cours, et seule l'étape « <étape> » est à relire : les commits `<commit avant l'étape>..<dernier commit de l'étape>`. Objectif de l'étape, en une phrase : <objectif>. Les étapes suivantes ne sont pas écrites : <ce qu'elles ajouteront, en une ligne>.
-
-- Lance le skill `code-review` avec les arguments `high <commit avant l'étape>..<dernier commit de l'étape> --include-nits --max-findings all`. Ne rends que les constats qui portent sur ces commits, et ne signale pas ce que les étapes suivantes ajouteront.
-```
-
-## Review des corrections
-
-Pour les corrections committées depuis la dernière review (point 7 de [closing.md](closing.md)), le reste de la branche est déjà relu. Choisis le `<niveau>` avec la même règle que pour la branche, appliquée à ces seuls commits (`git diff --shortstat <dernier commit relu>..HEAD`). Reprends la section « Consigne » en remplaçant son premier paragraphe et la ligne qui lance `code-review` par ceux-ci :
+Pour une étape que le plan marque d'une review, ou pour les corrections committées depuis la dernière review (point 7 de [closing.md](closing.md)), seuls ces commits sont à relire. Pour des corrections, choisis le `<niveau>` avec la règle ci-dessus, appliquée à ces seuls commits. Reprends la section « Consigne » en remplaçant son premier paragraphe et la ligne qui lance `code-review` par ceux-ci :
 
 ```
-Relis des corrections de la branche `<branche>` avec un regard neuf, dans le worktree <chemin du worktree>. Le reste de la branche est déjà relu, et seuls les commits `<dernier commit relu>..<dernier commit>` sont à relire. Objectif de la tâche, en une phrase : <objectif>. Ce que ces commits doivent changer, en une phrase : <changement voulu>.
+Relis une partie de la branche `<branche>` avec un regard neuf, dans le worktree <chemin du worktree> : les commits `<commit d'avant>..<dernier commit>`, eux seuls. Objectif de la tâche, en une phrase : <objectif>. Ce que ces commits doivent changer, en une phrase : <changement voulu>. <Pour des corrections : Le reste de la branche est déjà relu.> <Pour une étape : Les étapes suivantes ne sont pas écrites : ce qu'elles ajouteront, en une ligne.>
 
-- Lance le skill `code-review` avec les arguments `<niveau> <dernier commit relu>..<dernier commit> --include-nits --max-findings all`. Ne rends que les constats que ces commits causent, y compris quand ils cassent du code qu'ils ne modifient pas.
+- Lance le skill `code-review` avec les arguments `<niveau> <commit d'avant>..<dernier commit> --include-nits --max-findings all`. Ne rends que les constats que ces commits causent, y compris quand ils cassent du code qu'ils ne modifient pas, et ne signale pas ce qu'une étape suivante ajoutera.
 ```
 
 ## Lecture des noms

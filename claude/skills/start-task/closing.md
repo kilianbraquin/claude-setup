@@ -34,7 +34,7 @@ Suis cet ordre, sans t'arrêter avant le bilan, hors des cas marqués ⏸. Commi
    | Tout autre changement, plus d'une douzaine de lignes | `simplify` ciblé, puis review ciblée |
    | Approche remplacée | clôture complète, à partir du point 1 |
 
-   - « Ciblé » veut dire limité aux commits `<dernier commit relu>..HEAD`. La review ciblée suit la section « Review des corrections » de [review-agent.md](review-agent.md), et se lance comme au point 4.
+   - « Ciblé » veut dire limité aux commits `<dernier commit relu>..HEAD`. La review ciblée suit la section « Review ciblée » de [review-agent.md](review-agent.md), et se lance comme au point 4.
    - Leurs remarques se traitent comme aux points 3 et 5, puis les checks repassent si un commit a suivi.
    - Ne fais relire ces nouvelles corrections, selon le même tableau, que si la review ciblée a trouvé un point important. Sinon, continue.
 8. Redécoupe les commits de la branche, pour que je ne lise que du code définitif. Saute ce point si elle n'a qu'un commit, ou si elle a déjà été poussée : ses commits ne se réécrivent plus.

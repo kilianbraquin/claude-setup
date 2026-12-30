@@ -58,7 +58,7 @@ Marque ensuite les arrêts. Aucun ne sert à relire tout le code, et il n'y en a
 
 - **direction :** seulement quand la tâche crée un nouveau mécanisme (une façon de faire que le dépôt n'a pas encore), à l'étape qui en pose la structure et avant celles qui s'appuient dessus ;
 - **essai :** quand il y a quelque chose à voir ou à essayer, une seule fois si possible, à l'étape où le résultat est assez complet pour être jugé ;
-- **difficile à défaire :** une étape dont une erreur coûterait cher ensuite (migration de données, changement de schéma). Si elle est isolée, marque-la aussi d'une review : une fois l'étape validée et committée, confie-la à un sous-agent neuf avec la variante « Review d'une étape » de [review-agent.md](review-agent.md), et attends ses corrections avant l'étape suivante. Ses constats se traitent comme au point 5 de [closing.md](closing.md), mais les points à discuter, y compris ceux que tu as déjà corrigés, et les remarques écartées se présentent dès le prochain arrêt.
+- **difficile à défaire :** une étape dont une erreur coûterait cher ensuite (migration de données, changement de schéma). Si elle est isolée, marque-la aussi d'une review : une fois l'étape validée et committée, confie-la à un sous-agent neuf avec la section « Review ciblée » de [review-agent.md](review-agent.md), et attends ses corrections avant l'étape suivante. Ses constats se traitent comme au point 5 de [closing.md](closing.md), mais les points à discuter, y compris ceux que tu as déjà corrigés, et les remarques écartées se présentent dès le prochain arrêt.
 
 ```
 1. Database: add the column and its migration            ⏸ hard to undo
