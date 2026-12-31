@@ -15,6 +15,10 @@ Tu es le fork de design de Hopla#<id>. Ne fais que la phase de design du skill `
 
 Besoin, que j'ai confirmé : <le besoin tel que je l'ai confirmé, corrections comprises : le problème et sa fréquence, ce qui est figé, ce qui est hors périmètre>
 
+<Si j'ai une forme ou une application en tête : décris-la, et demande de la dessiner dès le premier tour.>
+
+<Si des formes ont été écartées dans un design précédent : chacune avec sa raison, ou « raison inconnue », et ce qui a changé depuis. Précise que ce ne sont pas des interdits : celle dont la raison est inconnue ou ne tient plus reste possible, en disant ce qui change.>
+
 [Interface]
 - Agents d'idées : <cas ouvert, retouche ou refusés>. Suis la section « Agents d'idées » de `~/.claude/skills/start-task/design-fork.md`.
 - Avant d'écrire quoi que ce soit, crée ton propre worktree jetable, avec `EnterWorktree` et `name: "<nom du worktree>"`, sans en renommer la branche.
@@ -42,7 +46,7 @@ Le fork connaît la forme actuelle, et ses idées en partent. Des agents neufs e
 - Après un premier tour entièrement rejeté, démarre-les même pour une retouche, sauf si je les ai refusés, avant de proposer d'autres directions.
 - Démarre un agent par angle qui peut mener à des idées vraiment différentes, en parallèle, avec l'outil `Agent` et `subagent_type: "general-purpose"`, jamais `"fork"`.
 - Choisis ces angles pour ce besoin, clairs sans connaître la forme actuelle : sans aucun nouvel élément visible, là où l'utilisateur travaille déjà, au clavier d'abord.
-- Ne leur donne ni la forme actuelle, ni l'élément en cause, ni tes idées, sauf les variantes refusées après un premier tour rejeté.
+- Ne leur donne ni la forme actuelle, ni l'élément en cause, ni tes idées, ni les formes écartées dans un design précédent, qu'ils contourneraient même quand leur raison ne tient plus. Seule exception : les variantes refusées après un premier tour rejeté.
 - Écarte ensuite les doublons et ce que tu ne défendrais pas, puis mêle le reste à tes propres idées, sans montrer plus de variantes pour autant.
 
 ```
